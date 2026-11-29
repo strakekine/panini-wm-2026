@@ -118,17 +118,6 @@ DESCRIPTION:LALUX Indoor Cup\, 1. Runde\, Gruppe L\nMit US Berdorf-Consdorf
  “. Danach diesen alten Kalender löschen.
 END:VEVENT
 BEGIN:VEVENT
-UID:umzug-20261128@fc-koeppchen
-DTSTAMP:20261030T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:⚠️ FC Koeppchen: Kalender bitte neu abonnieren
-DESCRIPTION:⚠️ Dieser Kalender zieht um und wird nur noch bis Ende 2026
-  aktualisiert. Bitte neu abonnieren: App öffnen (https://fckoeppchen.gith
- ub.io/)\, Mannschaft antippen\, „📅 … im Kalender abonnieren“. Dan
- ach diesen alten Kalender löschen.
-END:VEVENT
-BEGIN:VEVENT
 UID:umzug-20261213@fc-koeppchen
 DTSTAMP:20261030T000000Z
 DTSTART;VALUE=DATE:20261213

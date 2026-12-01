@@ -166,9 +166,9 @@ END:VEVENT
 BEGIN:VEVENT
 UID:flf-6345052@fc-koeppchen
 DTSTAMP:20260701T000000Z
-DTSTART:20261211T230001Z
-DTEND:20261212T004501Z
-SUMMARY:⚽ Koeppchen MIN 1 – CS Grevenmacher I · Uhrzeit offen
+DTSTART:20261212T140000Z
+DTEND:20261212T154500Z
+SUMMARY:⚽ Koeppchen MIN 1 – CS Grevenmacher I
 LOCATION:Am Ga (Wormeldange\, synth.)
 DESCRIPTION:U13 Minimes Cl3 S2 Phase 2\, Spieltag 5\n\n⚠️ Dieser Kalend
  er zieht um und wird nur noch bis Ende 2026 aktualisiert. Bitte neu abonni
@@ -202,10 +202,10 @@ DESCRIPTION:⚠️ Dieser Kalender zieht um und wird nur noch bis Ende 2026
  ach diesen alten Kalender löschen.
 END:VEVENT
 BEGIN:VEVENT
-UID:umzug-20261211@fc-koeppchen
+UID:umzug-20261212@fc-koeppchen
 DTSTAMP:20261030T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
 SUMMARY:⚠️ FC Koeppchen: Kalender bitte neu abonnieren
 DESCRIPTION:⚠️ Dieser Kalender zieht um und wird nur noch bis Ende 2026
   aktualisiert. Bitte neu abonnieren: App öffnen (https://fckoeppchen.gith

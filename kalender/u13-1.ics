@@ -177,6 +177,20 @@ DESCRIPTION:U13 Minimes Cl3 S2 Phase 2\, Spieltag 5\n\n⚠️ Dieser Kalend
  hen.
 END:VEVENT
 BEGIN:VEVENT
+UID:flf-8000000009@fc-koeppchen
+DTSTAMP:20260701T000000Z
+DTSTART:20261213T133000Z
+DTEND:20261213T171500Z
+SUMMARY:⚽ Koeppchen MIN 1+2 – Hallenturnier: Koeppchen Christmas Youth 
+ Cup
+LOCATION:Am Ga (Wormeldange\, synth.)
+DESCRIPTION:Vom Trainer eingetragen\nbis ca. 18:15\nKoeppchen Christmas You
+ th Cup\n\n⚠️ Dieser Kalender zieht um und wird nur noch bis Ende 2026 
+ aktualisiert. Bitte neu abonnieren: App öffnen (https://fckoeppchen.githu
+ b.io/)\, Mannschaft antippen\, „📅 … im Kalender abonnieren“. Dana
+ ch diesen alten Kalender löschen.
+END:VEVENT
+BEGIN:VEVENT
 UID:flf-72027010313@fc-koeppchen
 DTSTAMP:20260701T000000Z
 DTSTART:20270103T130000Z
@@ -213,10 +227,10 @@ DESCRIPTION:⚠️ Dieser Kalender zieht um und wird nur noch bis Ende 2026
  ach diesen alten Kalender löschen.
 END:VEVENT
 BEGIN:VEVENT
-UID:umzug-20270103@fc-koeppchen
+UID:umzug-20261213@fc-koeppchen
 DTSTAMP:20261030T000000Z
-DTSTART;VALUE=DATE:20270103
-DTEND;VALUE=DATE:20270104
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
 SUMMARY:⚠️ FC Koeppchen: Kalender bitte neu abonnieren
 DESCRIPTION:⚠️ Dieser Kalender zieht um und wird nur noch bis Ende 2026
   aktualisiert. Bitte neu abonnieren: App öffnen (https://fckoeppchen.gith

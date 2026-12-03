@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>WCSPT 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#0f1c2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WCSPT">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+:root{--bg:#0f1c2e;--card:#172840;--card2:#1d3350;--line:#27405f;--tx:#e8eef6;--mut:#8ea3bd;--gold:#c9a24a;--teal:#2f9aa8;--sky:#7fc4d6;--r0:var(--gold);--r1:var(--teal);--r2:var(--sky)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:40px}
+.wrap{max-width:640px;margin:0 auto;padding:0 12px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 12px 8px;border-bottom:1px solid var(--line)}
+.tools{margin-top:10px!important}
+header .in{max-width:640px;margin:0 auto}
+h1{font-size:17px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;letter-spacing:.3px}
+h1 small{font-weight:400;color:var(--mut);font-size:12px}
+.tabs{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:6px}
+.tabs button{font:inherit;font-size:14px;font-weight:600;background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:9px 2px;touch-action:manipulation}
+.tabs button.on{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+.tools{margin-top:8px;display:flex;gap:6px;align-items:center}
+.tools input{flex:1;min-width:0;font:inherit;font-size:16px;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.tools input::placeholder{color:var(--mut)}
+.chips{display:flex;gap:6px;margin-top:8px}
+.chips button{flex:1;font:inherit;font-size:13px;font-weight:600;background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 4px;touch-action:manipulation}
+.chips button.on{color:#0f1c2e;border-color:transparent}
+.chips button[data-r="-1"].on{background:var(--tx)}
+.chips button[data-r="0"].on{background:var(--r0)}
+.chips button[data-r="1"].on{background:var(--r1)}
+.chips button[data-r="2"].on{background:var(--r2)}
+.ghost{font:inherit;font-size:13px;background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:8px 10px;touch-action:manipulation;white-space:nowrap}
+main{padding-top:12px}
+.bh{display:flex;align-items:baseline;gap:8px;margin:18px 0 8px;color:var(--mut);font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.bh .t{color:var(--tx);font-variant-numeric:tabular-nums}
+.bh::after{content:"";flex:1;height:1px;background:var(--line)}
+.bh.now .t{color:var(--gold)}
+.ev{display:flex;gap:10px;align-items:center;background:transparent;border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;color:var(--mut);font-size:14px}
+.ev b{color:var(--tx);font-variant-numeric:tabular-nums;font-weight:600;min-width:84px}
+.ev.social{border-style:solid;border-color:#5a4a2a;background:#241f14;color:#e6d6a8}
+.ev.social b{color:#f1e1b3}
+.ev .sub{display:block;font-size:12px;opacity:.85}
+.ev.now{border-color:var(--gold)}
+.s{background:var(--card);border-radius:12px;margin:8px 0;border-left:5px solid var(--c);overflow:hidden}
+.s.r0{--c:var(--r0)}.s.r1{--c:var(--r1)}.s.r2{--c:var(--r2)}
+.sh{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;cursor:pointer}
+.sh .rm{font-size:11px;font-weight:800;color:var(--c);text-transform:uppercase;letter-spacing:.6px;min-width:50px;padding-top:2px}
+.sh .tt{flex:1}
+.sh .tt b{display:block;font-size:16px;line-height:1.25}
+.sh .tt span{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.sh .ar{color:var(--mut);padding-top:1px;font-size:14px;transition:transform .15s}
+.s.open .ar{transform:rotate(90deg)}
+.tl{display:none;border-top:1px solid var(--line)}
+.s.open .tl,.s.flat .tl{display:block}
+.s.flat .sh{cursor:default}.s.flat .ar{display:none}
+.t{display:flex;gap:10px;padding:9px 6px 9px 12px;border-top:1px solid rgba(255,255,255,.04)}
+.t:first-child{border-top:0}
+.t .tm{width:46px;flex:none;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;padding-top:2px}
+.t .bd{flex:1;min-width:0}
+.t .ti{font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.t .sp{font-size:13px;color:var(--sky);margin-top:2px}
+.t .xt{font-size:12px;color:var(--mut);margin-top:2px}
+.t.q .ti{color:var(--mut);font-size:14px}
+.t.live{background:rgba(201,162,74,.14)}
+.t.live .tm{color:var(--gold);font-weight:700}
+.star{flex:none;width:40px;height:40px;margin:-4px 0;background:none;border:0;color:var(--mut);font-size:22px;touch-action:manipulation}
+.star.on{color:var(--gold)}
+.badge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.5px;padding:1px 6px;border-radius:5px;margin-right:6px;vertical-align:1px}
+.badge.live{background:var(--gold);color:#1a1405}
+.badge.vid{background:var(--line);color:var(--mut)}
+.hero{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.hero .big{font-size:20px;font-weight:700}
+.hero .sm{color:var(--mut);font-size:14px;margin-top:3px}
+.rc{background:var(--card);border-radius:14px;margin:10px 0;border-left:5px solid var(--c);padding:12px}
+.rc.r0{--c:var(--r0)}.rc.r1{--c:var(--r1)}.rc.r2{--c:var(--r2)}
+.rc .rn{font-size:12px;font-weight:800;color:var(--c);text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px}
+.rc .lab{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:10px 0 2px}
+.rc .lab:first-of-type{margin-top:0}
+.rc .tt{font-size:17px;font-weight:650;line-height:1.28;overflow-wrap:anywhere}
+.rc .ss{font-size:13.5px;color:var(--sky);margin-top:2px}
+.rc .mm{font-size:12.5px;color:var(--mut);margin-top:2px}
+.rc .nx{font-size:14.5px}
+.rc .nx .tm{color:var(--gold);font-variant-numeric:tabular-nums;font-weight:600;margin-right:6px}
+.rc .row{display:flex;gap:8px;align-items:flex-start}
+.rc .row>div{flex:1;min-width:0}
+.bar{height:4px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c)}
+.empty{color:var(--mut);text-align:center;padding:30px 10px;font-size:15px}
+.res .rt{font-size:12px;color:var(--mut);margin:12px 2px 2px;font-weight:700}
+.warn{font-size:12.5px;color:#f0b36a;margin-top:3px}
+footer{color:var(--mut);font-size:12px;text-align:center;margin:26px 12px 0}
+footer a{color:var(--sky)}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1><span>WCSPT 2026 · Bern</span><small id="clock"></small></h1>
+<div class="tabs" id="tabs"></div>
+</div></header>
+<div class="wrap"><div class="tools">
+<input id="q" type="search" placeholder="Suche: Thema oder Person" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+<button class="ghost" id="fold" style="display:none">Alle auf</button>
+</div>
+<div class="chips" id="chips"></div></div>
+<div class="wrap"><main id="main"></main>
+<footer>Daten aus dem offiziellen Programm („WCSPT Programme FULL v4“, 3.12.2026).<br>
+Änderungen und Räume bitte immer am <a href="https://wcspt.com/" target="_blank" rel="noopener">Original</a> gegenprüfen.<br>
+<span id="fassung"></span></footer></div>
+<script>
+const FASSUNG = "03.12.2026 a";
+const DATA = [{"date":"2026-12-04","short":"Fr 4.12.","long":"Freitag, 4. Dezember","blocks":[{"kind":"plenary","s":"07:30","e":"10:20","sessions":[{"room":0,"title":"Plenum","chairs":"","talks":[{"s":"07:30","e":"08:25","t":"Doors Open","p":"","v":false},{"s":"08:25","e":"08:40","t":"Official Welcome (Sportfisio, ISEPA), Presented by Ladina Ziani","p":"Mario Bizzini & Suzanne Gard","v":false},{"s":"08:40","e":"08:55","t":"Opening Keynote: Protecting and Promoting the Health of the Athlete, the IOC Approach","p":"Dr. Jane Thornton (IOC)","v":true},{"s":"08:55","e":"09:10","t":"The Evolution of Sports Rehabilitation: A Worldwide Perspective","p":"Dr. Francesco Della Villa (ITA)","v":true},{"s":"09:10","e":"09:35","t":"Leadership in Sports PT","p":"Phil Glasgow (UK)","v":false},{"s":"09:35","e":"10:00","t":"The “Sport Comp” Project: Updating the 11 Competencies","p":"Sanna Paasu-Hynynen (FIN)","v":false},{"s":"10:00","e":"10:20","t":"Sports Physiotherapy Competency 11: Ethical, Legal and Cultural Practice","p":"Maria Constantinou (AUS)","v":false}]}]},{"kind":"break","s":"10:20","e":"11:00","t":"Pause"},{"kind":"parallel","s":"11:00","e":"12:30","sessions":[{"room":0,"title":"Injury Prevention Update","chairs":"Chair: Andrea Mosler","talks":[{"s":"11:05","e":"11:20","t":"How Do We Best Support Implementation?","p":"Martin Hägglund (SWE)","v":false},{"s":"11:20","e":"11:35","t":"Every Injury Tells a Different Story: Listening to Athletes Along Their Road Back","p":"Caroline Bolling (BRA/NL)","v":false},{"s":"11:35","e":"11:50","t":"Q&A","p":"","v":false}]},{"room":0,"title":"Muscle Update","chairs":"Chair: Kristian Thorborg","talks":[{"s":"11:50","e":"12:05","t":"Muscle Healing: The Latest from the Lab","p":"Monika Bayer (DK)","v":false},{"s":"12:05","e":"12:20","t":"The Latest in Hamstring Rehab","p":"Caroline Princé (SUI)","v":false},{"s":"12:20","e":"12:30","t":"Q&A","p":"","v":false}]},{"room":1,"title":"Knee","chairs":"Chairs: Barb Hoogenboom & Loïc Bel","talks":[{"s":"11:05","e":"11:20","t":"Persistence of Neuromuscular Deficits After Anterior Cruciate Ligament Reconstruction","p":"Florian Forelli (FRA)","v":false},{"s":"11:20","e":"11:50","t":"Leveling the Playing Field: Considering Gender in Sports Medicine","p":"Christina Le (CAN/UK)","v":false}]},{"room":1,"title":"Ankle","chairs":"Chairs: Bruno Tassignon & Kathrin Dettling","talks":[{"s":"11:50","e":"12:05","t":"Why Current Ankle Sprain Rehab Fails (and How to Fix It)","p":"Jente Wagemans (BEL)","v":false},{"s":"12:05","e":"12:30","t":"Returning to Sport After Lateral Ankle Sprain: Keys to Prevent Recurrence","p":"Brice Picot (FRA)","v":false}]},{"room":2,"title":"Shoulder","chairs":"Chairs: Karl Lochner & Anne-Sarah Dysli","talks":[{"s":"11:05","e":"11:20","t":"Shoulder Injuries: When Costa 1 Matters","p":"Behnam Liaghat (DK)","v":false},{"s":"11:20","e":"11:35","t":"Return to Play After a Shoulder Injury: Making Decisions With and Without Information","p":"Pablo Policastro (ARG)","v":false},{"s":"11:35","e":"11:50","t":"Restoring Function: Is Pattern Correction the Right Target?","p":"Silvia Ortega (ESP)","v":false}]},{"room":2,"title":"Hip / Groin","chairs":"Chairs: Liran Lifshitz & Jackie Whittaker","talks":[{"s":"11:50","e":"12:05","t":"Youth and Female Athletes With Hip/Groin Pain","p":"Andrea Mosler (AUS)","v":false},{"s":"12:05","e":"12:30","t":"Assessment and Treatment of Apophyseal Injuries in Youth Football Players","p":"Havard Moksnes (NOR)","v":false}]}]},{"kind":"break","s":"12:30","e":"13:15","t":"Mittagessen"},{"kind":"poster","s":"13:15","e":"14:00","t":"Posters in the Exhibit Hall"},{"kind":"parallel","s":"14:00","e":"15:30","sessions":[{"room":0,"title":"Tendon Update","chairs":"Chair: Luciana de Michelis","talks":[{"s":"14:05","e":"14:20","t":"The Latest in Achilles Tendon Rehab","p":"Ebonie Rio (AUS)","v":false},{"s":"14:20","e":"14:35","t":"Current Concepts in the Management of Patellar Tendinopathy in Athletes","p":"Rodrigo Scattone (BRA)","v":false},{"s":"14:35","e":"14:50","t":"Q&A","p":"","v":false}]},{"room":0,"title":"Pelvic Floor and RTS","chairs":"Chair: Anna Stitelmann","talks":[{"s":"14:50","e":"15:05","t":"Informing Return to Sport: Understanding Pelvic Floor Dysfunction and Determining Pelvic Floor Load Capacity","p":"Grainne Donnelly (UK)","v":false},{"s":"15:05","e":"15:20","t":"Pelvic Floor Dysfunction and Return to Sport","p":"Jenna Schulz (CAN)","v":false},{"s":"15:20","e":"15:30","t":"Q&A","p":"","v":false}]},{"room":1,"title":"Best Case Reports","chairs":"Chairs: Karim Khan & Mina Samukawa","talks":[{"s":"14:05","e":"14:15","t":"Integrating Women’s Health in Elite Sports Physiotherapy: Persistent Pain Beyond a Musculoskeletal Cause","p":"Ana Mali (SLO)","v":false},{"s":"14:15","e":"14:25","t":"Biomechanically Guided Heavy Loading and Metabolic Management in Crush Injury Rehabilitation","p":"Patryk Sala (POL)","v":false},{"s":"14:25","e":"14:35","t":"Bridging the Gap: Twelve-Month Perceived Exertion-Guided Prehabilitation for Total Knee Arthroplasty in a High-Risk Post Clinical Death","p":"Patryk Sala (POL)","v":false},{"s":"14:35","e":"14:45","t":"Ankle Function, Postural Control and Proprioception Following ACL Reconstruction Using a Peroneus Longus Tendon Autograft: A Case Reporty","p":"Dudu Ozdemir (CAN/TUR)","v":false},{"s":"14:45","e":"15:30","t":"Progressive Resistance Training Following Multiple Anterior Cruciate Ligament Graft Failures in Hypermobile Ehlers-Danlos Syndrome: A Case Report","p":"Martin Vejlin (DEN)","v":false}]},{"room":2,"title":"Sport Emergency Course – Part 1","chairs":"","talks":[{"s":"14:00","e":"14:10","t":"Introduction","p":"Mario Bizzini (SUI) & Jeff Konin (USA)","v":false},{"s":"14:10","e":"14:25","t":"The UK Perspective","p":"Nicki Phillips (UK)","v":false},{"s":"14:25","e":"14:40","t":"The Africa Perspective","p":"Maurice Douryang (CAM)","v":false},{"s":"14:40","e":"14:55","t":"The USA Perspective","p":"Ron Courson (USA)","v":false},{"s":"14:55","e":"15:10","t":"Emergency Preparedness in Sport","p":"Ron Courson (USA)","v":false},{"s":"15:10","e":"15:30","t":"Sports Concussion: Recognition, Evaluation, and Management","p":"Ron Courson (USA)","v":false}]}]},{"kind":"break","s":"15:30","e":"16:00","t":"Pause"},{"kind":"parallel","s":"16:00","e":"18:00","sessions":[{"room":0,"title":"Best Abstract: Young Researcher","chairs":"Chairs: Clare Ardern & Behnam Liaghat","talks":[{"s":"16:00","e":"16:10","t":"Discriminative Validity of the Calf Raise Test in Patients With Lateral Ankle Sprain","p":"Claudine Bürgi (SUI)","v":false},{"s":"16:10","e":"16:20","t":"Acute Effects of a Single Session of Neuroathletic Training on Static and Dynamic Postural Stability: A Randomized Crossover Study","p":"Julian Schmid (SUI)","v":false},{"s":"16:20","e":"16:30","t":"Deficits in Upper Extremity Performance Measures in the Return to Sport Phase After Shoulder Stabilization Procedure in Athletes","p":"Jasper Stubbe (BEL)","v":false},{"s":"16:30","e":"16:40","t":"Menstrual Cycle Symptoms and Their Perceived Impact on Training in Elite Alpine Ski Racers: A Mixed-Methods Study","p":"Tanya Hauswirth (SUI)","v":false},{"s":"16:40","e":"16:55","t":"More Than Fear of Reinjury: Understanding Athletes’ Multidimensional Experience of Reinjury Concerns After ACL Injury","p":"Cobie Starcevich (AUS)","v":false}]},{"room":0,"title":"Best Abstract: Open","chairs":"Chairs: Noe Mkumbuzi & Andrea Mosler","talks":[{"s":"16:55","e":"17:05","t":"Effectiveness of a Multifactorial, Individualized Prevention Program on Hamstring Strain Injuries in Professional Football: A Three-Season Cohort Study","p":"Jun Sakata (JAP)","v":false},{"s":"17:05","e":"17:15","t":"Periacetabular Osteotomy Followed by Progressive Resistance Training Compared to Progressive Resistance Training as Non-Surgical Treatment in Patients With Hip Dysplasia: A Randomised Controlled Trial","p":"Lisa Ulrup Tønning (DEN)","v":false},{"s":"17:15","e":"17:25","t":"Kinetic Chain Intervention Versus Heavy Slow Resistance Training in Athletes With Patellar Tendinopathy: A Blind Randomised Controlled Trial With 6-Month Follow-Up","p":"Rodrigo Scattone Silva (BRA)","v":false},{"s":"17:25","e":"17:35","t":"Clinical and Performance Outcomes After Kettlebell-Based Rehabilitation in Overhead Athletes With Rotator Cuff Related Shoulder Pain: A Randomized Controlled Trial","p":"Isiklar Cagdas (TUR)","v":false},{"s":"17:35","e":"17:45","t":"The Benefits of Digital Treatment Monitoring During Rehabilitation: A Mixed-Method Cohort Study","p":"Andreas Alt (SUI)","v":false}]},{"room":1,"title":"The 11 International Sports Physiotherapy Competencies: Application to Practice","chairs":"Chair: Carlo Ramponi","talks":[{"s":"16:00","e":"16:50","t":"The 11 International Sports Physiotherapy Competencies","p":"Maria Constantinou (AUS)","v":false}]},{"room":1,"title":"From Research to the Field. Translating Evidence into Sports Physiotherapy Practice","chairs":"Chairs: Despoina Ignatoglou & Florian Forelli","talks":[{"s":"16:50","e":"17:00","t":"Introduction: Why does the research–practice gap persist?","p":"","v":false},{"s":"17:00","e":"17:10","t":"Research That Matters: Connecting Science with Clinical Needs","p":"Florian Forelli (FRA)","v":false},{"s":"17:10","e":"17:20","t":"Bridging Research and Clinical Practice: From Evidence to Decision-Making","p":"Loïc Bel (SUI)","v":false},{"s":"17:20","e":"17:30","t":"From Evidence to the Field: Applying Sports Physiotherapy Competencies","p":"Despoina Ignatoglou (GRE)","v":false},{"s":"17:30","e":"17:45","t":"Interactive discussion and Q&A","p":"","v":false}]},{"room":2,"title":"Sport Emergency Course – Part 2","chairs":"","talks":[{"s":"16:00","e":"17:00","t":"Spine Injuries (incl. Concussion)","p":"Ron Courson (USA)","v":false},{"s":"17:00","e":"17:55","t":"Fractures and Dislocations","p":"Ron Courson (USA)","v":false},{"s":"17:55","e":"18:00","t":"Closing Remarks","p":"","v":false}]}]},{"kind":"social","s":"17:45","e":"18:30","t":"Apéro in the Exhibit & Poster Area"},{"kind":"social","s":"18:30","e":"19:30","t":"Presentation of the 4 Awards","p":"Best Poster, Best Case Report, Best Young Researcher and Best Overall · DJ Party"},{"kind":"social","s":"19:30","e":"23:00","t":"Swiss Night","p":"Schweizerhof Hotel, Downtown Bern"}]},{"date":"2026-12-05","short":"Sa 5.12.","long":"Samstag, 5. Dezember","blocks":[{"kind":"plenary","s":"07:30","e":"09:00","sessions":[{"room":0,"title":"Plenum","chairs":"","talks":[{"s":"07:30","e":"08:15","t":"Doors Open","p":"","v":false},{"s":"08:15","e":"08:20","t":"Welcome Day 2, Presented by Ladina Ziani","p":"Mario Bizzini & Suzanne Gard","v":false},{"s":"08:20","e":"08:30","t":"ISEPA Update","p":"Suzanne Gard (ISEPA President)","v":false},{"s":"08:30","e":"09:00","t":"Keynote: Beyond Injury: Addressing Mental Health and REDs in Sports Physiotherapy","p":"Margo Mountjoy (CAN)","v":true}]}]},{"kind":"parallel","s":"09:00","e":"10:30","sessions":[{"room":0,"title":"Behavior Change in Sports PT","chairs":"Chair: Behnam Liaghat","talks":[{"s":"09:05","e":"09:20","t":"Vortrag (Titel im Programm nicht angegeben)","p":"Nikos Ntoumanis (GRE/DK)","v":false},{"s":"09:20","e":"09:35","t":"Panel Discussion","p":"Behnam Liaghat (DEN) & Andrea Mosler (AUS)","v":false},{"s":"09:35","e":"09:50","t":"Q&A","p":"","v":false}]},{"room":0,"title":"ACL: New Frontiers","chairs":"Chair: Angela Blasimann","talks":[{"s":"09:50","e":"10:05","t":"Reconsidering Attention: A New Frontier in ACLR Rehabilitation","p":"Meredith Chaput (USA)","v":false},{"s":"10:05","e":"10:20","t":"ACL: The Latest in RTS Testing","p":"Roula Kotsifaki (QA)","v":false},{"s":"10:20","e":"10:30","t":"Q&A","p":"","v":false}]},{"room":1,"title":"Safeguarding: The Role of Sports PT","chairs":"Chairs: Suzanne Gard & Nicki Phillips","talks":[{"s":"09:05","e":"09:20","t":"Athlete Safeguarding in Sport: The Role of the Physiotherapist","p":"Margo Mountjoy (CAN)","v":true},{"s":"09:20","e":"09:50","t":"Supporting Vulnerable Athletes","p":"Nicki Phillips (UK)","v":false}]},{"room":1,"title":"Youth Athletes","chairs":"Chairs: Eva Ursej & Simon Trachsel","talks":[{"s":"09:50","e":"10:05","t":"Health Problems in Female Academy-Level Adolescent Football Players: #ReadyToPlay Jr.","p":"Havard Moksnes (NOR)","v":false},{"s":"10:05","e":"10:30","t":"Optimizing Recovery in Pediatric Athletes","p":"Dai Sugimoto (JAP)","v":false}]},{"room":2,"title":"Oral Presentations","chairs":"Chairs: Ron Clijsen & Anne-Sarah Dysli","talks":[{"s":"09:00","e":"09:10","t":"Agility and Psychological Readiness Are Associated With Return to Performance After ACL Reconstruction in Elite Alpine Skiers","p":"Brice Picot (FRA)","v":false},{"s":"09:10","e":"09:20","t":"Limited Evidence for Flexibility as an Independent Predictor of Health Outcomes in Adults: A Systematic Review and Meta-Analysis of Prospective Studies","p":"Lewis Ingram (AUS)","v":false},{"s":"09:20","e":"09:30","t":"Preventing Hospital-Associated Disability in Older Adults: A Delphi Study on Resistance Exercise Programme Development","p":"Sophie Wist (SUI)","v":false},{"s":"09:30","e":"09:40","t":"How to Support Injury Prevention Training in Girls’ Community Soccer in British Columbia, Canada: A Concept Mapping Approach","p":"Allison M. Ezzat (CAN)","v":false},{"s":"09:40","e":"09:50","t":"Neurocognitive Dual-Task Hop Tests for Return-to-Sport Assessment: Development, Reliability, and Cognitive Load Effects","p":"Eleftherios Iliadis (GRE)","v":false},{"s":"09:50","e":"10:00","t":"The Jefferson Curl Activates the Erector Spinae and Biceps Femoris More Than the Romanian Deadlift at Matched Load: A Surface-EMG Study in Resistance-Trained Adults","p":"Tomer Yona (GER)","v":false},{"s":"10:00","e":"10:10","t":"Do Athlete Characteristics Modify Dual-Task Movement Performance During Baseline Dual-Task Screening in High School and Division I Athletes? A Pilot Study","p":"Samuel Singleton (USA)","v":false},{"s":"10:10","e":"10:30","t":"Development of ActiveBack: A Criteria-Based Rehabilitation Protocol for Adolescent Football Players With Low Grade Lumbar Spondylolysis","p":"David Tovi (NOR)","v":false}]}]},{"kind":"break","s":"10:30","e":"11:00","t":"Pause"},{"kind":"parallel","s":"11:00","e":"12:30","sessions":[{"room":0,"title":"Performance","chairs":"Chair: Nicola Maffiuletti","talks":[{"s":"11:05","e":"11:20","t":"Optimizing Ballistic Performance After ACL Reconstruction","p":"Luca Maestroni (ITA)","v":false},{"s":"11:20","e":"11:35","t":"From Prevention to Performance: The Building Blocks of the PSG Academy","p":"Tanushree Pillay (FRA)","v":false},{"s":"11:35","e":"11:45","t":"Q&A","p":"","v":false}]},{"room":0,"title":"Physical Activity","chairs":"Chair: Pablo Policastro","talks":[{"s":"11:45","e":"12:15","t":"Assessment, Prescription, and Promotion of Physical Activity in Clinical Practice: An Expert Consensus Study","p":"Kristian Thorborg (DK) & Alessio Bricca (DK)","v":false},{"s":"12:15","e":"12:30","t":"Q&A","p":"","v":false}]},{"room":1,"title":"Neurocognition","chairs":"Chairs: Bruno Tassignon & Florian Forelli","talks":[{"s":"11:05","e":"11:20","t":"Neuroplasticity: The Moving Target for Neurocognitive Interventions","p":"Meredith Chaput (USA)","v":false},{"s":"11:20","e":"11:45","t":"Strong Knee, Unready Brain?","p":"Alli Gokeler (NL)","v":false}]},{"room":1,"title":"The FAIR Consensus","chairs":"Chairs: Derya Ozer & Martin Hägglund","talks":[{"s":"11:45","e":"12:00","t":"Female, Woman and Girl Athlete Injury pRevention (FAIR) Consensus","p":"Jackie Whittaker (CAN)","v":false},{"s":"12:00","e":"12:30","t":"Female, Woman and Girl Athlete Injury pRevention (FAIR) Consensus","p":"Jenna Schulz (CAN)","v":false}]},{"room":2,"title":"Oral Presentations","chairs":"Chairs: Barb Hoogenboom & Loïc Bel","talks":[{"s":"11:00","e":"11:10","t":"Effects of Different Cognitive Tasks on Lower Limb Biomechanics During Jump Landing in Individuals With Chronic Ankle Instability","p":"Yuta Koshino (JPN)","v":false},{"s":"11:10","e":"11:20","t":"Physical Activity for the Management of Obesity in Children up to the Age of 9 Years: A Cochrane Systematic Review","p":"Andrés F. Loaiza-Betancur (AUS)","v":false},{"s":"11:20","e":"11:30","t":"Peroneus Longus Tendon Autografts Preserve Knee Extensor and Flexor Strength and Performance After ACL Reconstruction Compared With Bone Patellar Tendon Bone and Hamstring Tendon Autografts","p":"Peter Edwards (AUS)","v":false},{"s":"11:30","e":"11:40","t":"Virtual Reality and Exergaming in Sports Rehabilitation: A Systematic Review and Meta-Analysis","p":"Wesam Al Attar (KSA)","v":false},{"s":"11:40","e":"11:50","t":"Female Athlete Injury Epidemiology Spanning 41 Court- and Field-Based Sports: A Scoping Review of 288 Studies","p":"Clare Ardern (CAN)","v":false},{"s":"11:50","e":"12:00","t":"Comparison of Trunk-Shoulder Joint Coordination in Opposite-Leg vs. Normal Tackles in Rugby Using a Markerless Motion Capture System","p":"Tomoya Uchida (JPN)","v":false},{"s":"12:00","e":"12:20","t":"Pain Sensitivity, Psychological Factors, and Muscle Function in Male Athletes With Long-Standing Groin Pain and Matched Controls","p":"Mathias Fabricius Nielsen (DEN)","v":false}]},{"room":2,"title":"Sportfisio Swiss PT Student Award","chairs":"Chair: Lara Allet (SUI)","talks":[{"s":"12:20","e":"12:25","t":"Best BSc, Swiss Universities of Applied Sciences: Neurocognitive Tests Reported in the Literature for Athletes With Anterior Cruciate Ligament Injury in the Context of Return to Sport: A Scoping Review","p":"Daniel Silva Pereiras & Jessica Parente Frasco","v":false},{"s":"12:25","e":"12:30","t":"Best MSc, Bern University of Applied Sciences: Comparison of Time to Stabilisation and Muscle Activation During Jump Landings in Individuals With ACL Reconstruction Versus a Healthy Control Group","p":"Syra Schmid","v":false}]}]},{"kind":"break","s":"12:30","e":"13:15","t":"Mittagessen"},{"kind":"parallel","s":"12:35","e":"13:45","sessions":[{"room":1,"title":"SSPA General Meeting","chairs":"","talks":[{"s":"12:35","e":"13:15","t":"SSPA General Meeting (nur Mitglieder)","p":"","v":false}]},{"room":2,"title":"Writing Workshop","chairs":"","talks":[{"s":"13:00","e":"13:45","t":"Writing Workshop","p":"Karim Khan & Clare Ardern","v":false}]}]},{"kind":"poster","s":"13:15","e":"14:00","t":"Posters in the Exhibit & Poster Area"},{"kind":"parallel","s":"14:00","e":"15:30","sessions":[{"room":0,"title":"Innovations in Sports PT","chairs":"Chair: Jente Wagemans","talks":[{"s":"14:05","e":"14:20","t":"Integrating Technology to Optimise Rehab Outcomes","p":"Enda King (QA)","v":false},{"s":"14:20","e":"14:35","t":"The Latest Tools for Training","p":"Chris Napier (CAN)","v":false},{"s":"14:35","e":"15:20","t":"Q&A","p":"","v":false}]},{"room":0,"title":"Making Sports Physiotherapy Research Relevant for Stakeholders in Sport","chairs":"Chair: Noe Mkumbuzi","talks":[{"s":"14:05","e":"14:20","t":"Panel Discussion","p":"Host: Noe Mkumbuzi (ZWI/UK) · Panel: Allison Ezzat (CAN), Eric Banda (SUI/ZIM) & Seraina Friedli (SUI)","v":false},{"s":"15:20","e":"15:30","t":"Q&A","p":"","v":false}]},{"room":1,"title":"Parasport","chairs":"Chairs: Karen Litzy & Kathrin Dettling","talks":[{"s":"14:05","e":"14:20","t":"Para Sport Medicine: Same, Same, but Different?","p":"Kristina Fagher (SWE)","v":false},{"s":"14:20","e":"14:50","t":"Concussion in Para Sport: Matching Our Tools to the Needs of Our Athletes","p":"Osman Ahmed (UK)","v":false}]},{"room":1,"title":"Around Pain","chairs":"Chairs: Pablo Policastro & Anita Zwahlen","talks":[{"s":"14:50","e":"15:05","t":"Dealing with Pain in Rehab","p":"Ebonie Rio (AUS)","v":false},{"s":"15:05","e":"15:30","t":"Cannabis & Pain Control: What Are the Facts?","p":"Jeff Konin (USA)","v":false}]},{"room":2,"title":"Oral Presentations","chairs":"Chairs: Behnam Liaghat & Anna Stitelmann","talks":[{"s":"14:00","e":"14:10","t":"Biering Sørensen Test Performance: A Multimodal Analysis Using Magnetic Resonance Imaging, Electromyography, and Dynamometry","p":"Jana Frangi (SUI)","v":false},{"s":"14:10","e":"14:20","t":"Normative Eccentric Hip Adductor and Abductor Strength Values in Male Non-Professional Football Players: A Cross-Sectional Study","p":"Giulio Leonardi (ITA)","v":false},{"s":"14:20","e":"14:30","t":"Corticospinal Excitability of Hamstring Muscles in Athletes After Anterior Cruciate Ligament Reconstruction: Preliminary Study","p":"Jerome Riera (FRA)","v":false},{"s":"14:30","e":"14:40","t":"Quantitative Sensory Testing, Pain Sensitivity and Patient-Reported Outcomes in Adolescents With Patellofemoral Pain During Rehabilitation: A Secondary Analysis of a Prospective Cohort Study","p":"Mathias Fabricius Nielsen (DEN)","v":false},{"s":"14:40","e":"14:50","t":"Maximal Isometric Muscle Strength in Femoroacetabular Impingement Syndrome: A Systematic Review and Meta-Analysis of Affected vs. Healthy Hips and Controls","p":"Rahel Caliesch (SUI)","v":false},{"s":"14:50","e":"15:00","t":"A Progressive Mindful Running Intervention Reduces Pain-Related Fear and Knee Pain/Disability in Recreational Athletes With Patellofemoral Pain: The Mindful Miles Pilot Study","p":"Hana Marmura (USA)","v":false},{"s":"15:00","e":"15:10","t":"Percussive Therapy and Its Acute Effects on Microcirculation and Oxygenation Saturation in the Thigh Muscle","p":"Vanessa Wellauer (SUI)","v":false},{"s":"15:10","e":"15:30","t":"The Overlooked Importance of Mental Fatigue Within the Topic of Sport Injury Risk: A Narrative Synthesis With Recommendations for Research and Practice","p":"Jelle Habay (BEL)","v":false}]}]},{"kind":"break","s":"15:30","e":"16:00","t":"Pause"},{"kind":"parallel","s":"16:00","e":"16:40","sessions":[{"room":0,"title":"The Power of Athletes’ Voices: What Can We Learn by Listening to the Athletes","chairs":"Chair: Caroline Bolling","talks":[{"s":"16:00","e":"16:40","t":"Panel Discussion and Q&A","p":"Host: Caroline Bolling (BRA/NL) · Panel: Osman Ahmed (UK), Martin Hägglund (SWE), & Seraina Friedli (SUI)","v":false}]},{"room":1,"title":"Physical Activity & Joint Health","chairs":"Chairs: Kristian Thorborg & Jenna Schulz","talks":[{"s":"16:00","e":"16:15","t":"The Optimal Components of Digital Interventions for Physical Activity in People With Chronic Conditions","p":"Alessio Bricca (DK)","v":false},{"s":"16:15","e":"16:40","t":"Breaking the Injury-Inactivity Cycle: Physical Activity for Lifelong Knee Health","p":"Jackie Whittaker (CAN)","v":false}]},{"room":2,"title":"Sports Physiotherapy Competency 11","chairs":"Chair: Despoina Ignatoglou","talks":[{"s":"16:00","e":"16:40","t":"Ethical, Legal and Cultural Practice","p":"Maria Constantinou (AUS)","v":false}]}]},{"kind":"plenary","s":"16:40","e":"17:30","sessions":[{"room":0,"title":"Abschluss","chairs":"","talks":[{"s":"16:40","e":"17:00","t":"Three Main Takeaways (präsentiert von Ladina Ziani)","p":"Clare Ardern (CAN), Suzanne Gard (SUI) & Karim Khan (CAN)","v":false},{"s":"17:00","e":"17:30","t":"Closing Ceremony","p":"Ladina Ziani, Mario Bizzini & Suzanne Gard","v":false}]}]}]}];
+const ROOMS = ["Plenum","Raum 1","Raum 2"];
+const KEY = "wcspt_v1";
+/* ---------- Zustand ---------- */
+let S = {tab:"jetzt", room:-1, stars:[], open:{}};
+try{ const j=JSON.parse(localStorage.getItem(KEY)||"{}"); if(j&&typeof j==="object"){ if(["jetzt","0","1","plan"].includes(String(j.tab)))S.tab=String(j.tab); if(Array.isArray(j.stars))S.stars=j.stars.filter(x=>typeof x==="string").slice(0,300); if([-1,0,1,2].includes(j.room))S.room=j.room; } }catch(e){}
+let Q = "";
+let allOpen = false;
+function persist(){ try{ localStorage.setItem(KEY,JSON.stringify({tab:S.tab,room:S.room,stars:S.stars})); }catch(e){} }
+/* ---------- Zeit (Bern) ---------- */
+function nowBern(){
+  const p = new URLSearchParams(location.search).get("jetzt");  // Test: ?jetzt=2026-12-04T11:10
+  if(p && /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(p)) return {date:p.slice(0,10), min:(+p.slice(11,13))*60+(+p.slice(14,16))};
+  const f = new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Zurich",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const g = k=>f.find(x=>x.type===k).value;
+  return {date:g("year")+"-"+g("month")+"-"+g("day"), min:(+g("hour")%24)*60+(+g("minute"))};
+}
+const m = t=>{const a=t.split(":");return +a[0]*60+ +a[1];};
+const fm = x=>String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0");
+/* Position in der Veranstaltung: Tag-Index + Minute, davor/danach */
+function pos(){
+  const n = nowBern();
+  const di = DATA.findIndex(d=>d.date===n.date);
+  if(di>=0){
+    const last = Math.max(...DATA[di].blocks.map(b=>m(b.e)));
+    if(n.min>last+30 && di<DATA.length-1) return {state:"zwischen",d:di+1,min:0,n};
+    if(n.min>last+30) return {state:"vorbei",d:di,min:n.min,n};
+    return {state:"laeuft",d:di,min:n.min,n};
+  }
+  if(n.date<DATA[0].date) return {state:"vorher",d:0,min:0,n};
+  if(n.date>DATA[DATA.length-1].date) return {state:"vorbei",d:DATA.length-1,min:1440,n};
+  return {state:"zwischen",d:1,min:0,n};
+}
+/* ---------- Helfer ---------- */
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const isQ = t=>/^q&a$/i.test(t.t.trim());
+const id = (d,r,t)=>d+"|"+r+"|"+t.s+"|"+t.t.slice(0,18);
+const starred = i=>S.stars.includes(i);
+function flatRoom(d,r){ // alle Beiträge eines Raums an einem Tag
+  const o=[];
+  DATA[d].blocks.forEach(b=>(b.sessions||[]).forEach(s=>{ if(s.room===r) s.talks.forEach(t=>o.push({t,s,b})); }));
+  return o.sort((a,b)=>m(a.t.s)-m(b.t.s));
+}
+function talkHtml(d,s,t,p,showWhere){
+  const i=id(d,s.room,t), live = p && p.state==="laeuft" && p.d===d && m(t.s)<=p.min && p.min<m(t.e);
+  const q=isQ(t);
+  return '<div class="t'+(q?" q":"")+(live?" live":"")+'" data-id="'+esc(i)+'"><div class="tm">'+t.s+'</div><div class="bd"><div class="ti">'+
+    (live?'<span class="badge live">LÄUFT</span>':'')+(t.v?'<span class="badge vid">VIDEO</span>':'')+esc(t.t)+'</div>'+
+    (t.p?'<div class="sp">'+esc(t.p)+'</div>':'')+
+    (showWhere?'<div class="xt">'+showWhere+'</div>':'')+'</div>'+
+    (q?'':'<button class="star'+(starred(i)?" on":"")+'" data-star="'+esc(i)+'" aria-label="Merken">'+(starred(i)?"★":"☆")+'</button>')+'</div>';
+}
+function matches(q,s,t){
+  if(!q) return true;
+  const h=(t.t+" "+t.p+" "+s.title+" "+s.chairs).toLowerCase();
+  return q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>h.includes(w));
+}
+/* ---------- Ansichten ---------- */
+function viewJetzt(){
+  const p=pos(); let h="";
+  const dd=DATA[p.d];
+  if(p.state==="vorbei"){ return '<div class="hero"><div class="big">Der Kongress ist vorbei</div><div class="sm">Das Programm bleibt unter „Fr“ und „Sa“ abrufbar.</div></div>'; }
+  if(p.state==="vorher"||p.state==="zwischen"){
+    h+='<div class="hero"><div class="big">'+(p.state==="vorher"?"Los geht’s: ":"Weiter geht’s: ")+esc(dd.long)+'</div><div class="sm">Türen auf um '+fm(m(dd.blocks[0].s))+' Uhr. Unten siehst Du, womit es beginnt.</div></div>';
+  } else {
+    // aktueller Block / Pause
+    const cur=dd.blocks.find(b=>m(b.s)<=p.min&&p.min<m(b.e));
+    let line="";
+    if(cur){
+      if(cur.sessions) line=(cur.kind==="plenary"?"Plenum":"Parallelsessions")+" bis "+cur.e+" Uhr";
+      else line=cur.t+" bis "+cur.e+" Uhr";
+    } else {
+      const nx=dd.blocks.find(b=>m(b.s)>p.min);
+      line=nx?"Als Nächstes um "+nx.s+" Uhr":"Programm für heute zu Ende";
+    }
+    h+='<div class="hero"><div class="big">'+fm(p.min)+' Uhr</div><div class="sm">'+esc(dd.long)+' · '+esc(line)+'</div></div>';
+  }
+  const evNow=dd.blocks.filter(b=>!b.sessions&&m(b.s)<=p.min&&p.min<m(b.e));
+  evNow.forEach(e=>{ h+='<div class="ev now"><b>'+e.s+'–'+e.e+'</b><span>'+esc(e.t)+(e.p?'<span class="sub">'+esc(e.p)+'</span>':'')+'</span></div>'; });
+  for(let r=0;r<3;r++){
+    if(S.room!==-1&&S.room!==r) continue;
+    const list=flatRoom(p.d,r), cur=list.filter(x=>m(x.t.s)<=p.min&&p.min<m(x.t.e)), nxt=list.filter(x=>m(x.t.s)>p.min);
+    h+='<div class="rc r'+r+'"><div class="rn">'+ROOMS[r]+'</div>';
+    if(cur.length){
+      const x=cur[0], len=m(x.t.e)-m(x.t.s), done=p.min-m(x.t.s), left=m(x.t.e)-p.min;
+      h+='<div class="lab">Jetzt</div><div class="row"><div><div class="tt">'+(x.t.v?'<span class="badge vid">VIDEO</span>':'')+esc(x.t.t)+'</div>'+(x.t.p?'<div class="ss">'+esc(x.t.p)+'</div>':'')+
+        '<div class="mm">'+esc(x.s.title)+' · '+x.t.s+'–'+x.t.e+' · noch '+left+' Min.</div></div>'+
+        (isQ(x.t)?'':'<button class="star'+(starred(id(p.d,r,x.t))?" on":"")+'" data-star="'+esc(id(p.d,r,x.t))+'">'+(starred(id(p.d,r,x.t))?"★":"☆")+'</button>')+'</div><div class="bar"><i style="width:'+Math.max(2,Math.min(100,done/len*100))+'%"></i></div>';
+    } else {
+      h+='<div class="lab">Jetzt</div><div class="mm" style="font-size:14px">Gerade läuft hier nichts.</div>';
+    }
+    const nn=nxt.filter(x=>!isQ(x.t)).slice(0,2);
+    if(nn.length){ h+='<div class="lab">Danach</div>'; nn.forEach(x=>{ h+='<div class="nx"><span class="tm">'+x.t.s+'</span>'+esc(x.t.t)+(x.t.p?' <span style="color:var(--sky);font-size:13px">· '+esc(x.t.p)+'</span>':'')+'</div>'; }); }
+    h+='</div>';
+  }
+  return h;
+}
+function viewTag(d){
+  const p=pos(); let h="", any=false; const hasQ=!!Q;
+  DATA[d].blocks.forEach(b=>{
+    const live = p.state==="laeuft"&&p.d===d&&m(b.s)<=p.min&&p.min<m(b.e);
+    if(!b.sessions){
+      if(hasQ||S.room!==-1) return;
+      any=true;
+      h+='<div class="ev '+(b.kind==="social"?"social":"")+(live?" now":"")+'"><b>'+b.s+'–'+b.e+'</b><span>'+esc(b.t)+(b.p?'<span class="sub">'+esc(b.p)+'</span>':'')+'</span></div>';
+      return;
+    }
+    const ss=b.sessions.filter(s=>S.room===-1||s.room===S.room);
+    let body="";
+    ss.forEach(s=>{
+      const ts=s.talks.filter(t=>matches(Q,s,t)); if(!ts.length) return;
+      const many=s.talks.length>1;
+      const hasLive=ts.some(t=>p.state==="laeuft"&&p.d===d&&m(t.s)<=p.min&&p.min<m(t.e));
+      const hasStar=ts.some(t=>starred(id(d,s.room,t)));
+      const key=d+"|"+s.room+"|"+b.s+"|"+s.title;
+      const open = allOpen || hasQ || hasLive || hasStar || b.kind==="plenary" || S.open[key]===true;
+      const firstT=s.talks[0].s, lastT=s.talks[s.talks.length-1].e;
+      body+='<div class="s r'+s.room+(many?(open?" open":""):" flat")+'" data-key="'+esc(key)+'"><div class="sh"><div class="rm">'+ROOMS[s.room]+'</div><div class="tt"><b>'+esc(s.title==="Plenum"?"Plenum":s.title)+'</b>'+
+        '<span>'+(s.chairs?esc(s.chairs)+' · ':'')+(many?s.talks.filter(t=>!isQ(t)).length+' Beiträge · ':'')+firstT+'–'+lastT+'</span></div><div class="ar">▸</div></div><div class="tl">'+ts.map(t=>talkHtml(d,s,t,p)).join("")+'</div></div>';
+      any=true;
+    });
+    if(!body) return;
+    h+='<div class="bh'+(live?" now":"")+'"><span class="t">'+b.s+'–'+b.e+'</span><span>'+(b.kind==="plenary"?"Plenum":"Parallel")+'</span></div>'+body;
+  });
+  return any?h:'<div class="empty">Nichts gefunden.</div>';
+}
+function viewSuche(){
+  const p=pos(); let h="", n=0;
+  DATA.forEach((dd,d)=>{
+    let part="";
+    dd.blocks.forEach(b=>(b.sessions||[]).forEach(s=>{
+      if(S.room!==-1&&s.room!==S.room) return;
+      s.talks.forEach(t=>{ if(!isQ(t)&&matches(Q,s,t)){ n++; part+=talkHtml(d,s,t,p,'<span style="color:var(--r'+s.room+')">'+ROOMS[s.room]+'</span> · '+esc(s.title)+' · bis '+t.e); } });
+    }));
+    if(part) h+='<div class="rt">'+esc(dd.long.toUpperCase())+'</div>'+part;
+  });
+  return n?'<div class="res">'+h+'</div>':'<div class="empty">Nichts gefunden für „'+esc(Q)+'“.</div>';
+}
+function viewPlan(){
+  const p=pos(); let h="", n=0;
+  DATA.forEach((dd,d)=>{
+    const list=[];
+    dd.blocks.forEach(b=>(b.sessions||[]).forEach(s=>s.talks.forEach(t=>{ if(starred(id(d,s.room,t))) list.push({s,t}); })));
+    list.sort((a,b)=>m(a.t.s)-m(b.t.s)||a.s.room-b.s.room);
+    if(!list.length) return;
+    h+='<div class="rt" style="font-size:12px;color:var(--mut);font-weight:700;margin:14px 2px 4px">'+esc(dd.long.toUpperCase())+'</div>';
+    list.forEach(x=>{
+      n++;
+      const clash=list.filter(y=>y!==x&&m(y.t.s)<m(x.t.e)&&m(x.t.s)<m(y.t.e));
+      h+='<div class="s r'+x.s.room+' flat" style="margin:6px 0"><div class="tl">'+talkHtml(d,x.s,x.t,p,'<span style="color:var(--r'+x.s.room+')">'+ROOMS[x.s.room]+'</span> · '+x.t.s+'–'+x.t.e)+
+        (clash.length?'<div class="warn" style="padding:0 12px 9px">⚠ gleichzeitig: '+clash.map(y=>esc(y.t.t.length>46?y.t.t.slice(0,46)+"…":y.t.t)+" ("+ROOMS[y.s.room]+")").join("; ")+'</div>':'')+'</div></div>';
+    });
+  });
+  return n?'<div class="res">'+h+'</div>':'<div class="empty">Noch nichts gemerkt.<br>Tippe in den Tagen auf ☆ neben einem Beitrag.</div>';
+}
+/* ---------- Rendern ---------- */
+const main=document.getElementById("main");
+function tabs(){
+  const p=pos();
+  const L=[["jetzt","Jetzt"],["0",DATA[0].short],["1",DATA[1].short],["plan","★ "+S.stars.length]];
+  document.getElementById("tabs").innerHTML=L.map(x=>'<button data-tab="'+x[0]+'" class="'+(S.tab===x[0]&&!Q?"on":"")+'">'+x[1]+'</button>').join("");
+  document.getElementById("chips").innerHTML=[["-1","Alle"],["0","Plenum"],["1","Raum 1"],["2","Raum 2"]].map(x=>'<button data-r="'+x[0]+'" class="'+(String(S.room)===x[0]?"on":"")+'">'+x[1]+'</button>').join("");
+  document.getElementById("chips").style.display=(S.tab==="plan"&&!Q)?"none":"flex";
+  const f=document.getElementById("fold");
+  f.style.display=((S.tab==="0"||S.tab==="1")&&!Q)?"":"none"; f.textContent=allOpen?"Alle zu":"Alle auf";
+}
+function render(){
+  tabs();
+  let h;
+  if(Q) h=viewSuche();
+  else if(S.tab==="jetzt") h=viewJetzt();
+  else if(S.tab==="plan") h=viewPlan();
+  else h=viewTag(+S.tab);
+  main.innerHTML=h;
+  const n=nowBern(), p=pos();
+  document.getElementById("clock").textContent=n.date.slice(8)+"."+n.date.slice(5,7)+". "+fm(n.min);
+}
+/* ---------- Eingaben ---------- */
+document.addEventListener("click",e=>{
+  const st=e.target.closest("[data-star]");
+  if(st){ const i=st.dataset.star; const k=S.stars.indexOf(i); if(k>=0)S.stars.splice(k,1); else S.stars.push(i); persist(); render(); return; }
+  const tb=e.target.closest("[data-tab]");
+  if(tb){ S.tab=tb.dataset.tab; Q=""; document.getElementById("q").value=""; persist(); render(); scrollTo(0,0); if(S.tab==="0"||S.tab==="1")jumpNow(); return; }
+  const ch=e.target.closest("[data-r]");
+  if(ch){ S.room=+ch.dataset.r; persist(); render(); return; }
+  if(e.target.id==="fold"){ allOpen=!allOpen; render(); return; }
+  const sh=e.target.closest(".s:not(.flat) .sh");
+  if(sh){ const s=sh.parentNode, key=s.dataset.key; const open=!s.classList.contains("open"); s.classList.toggle("open",open); S.open[key]=open; }
+});
+document.getElementById("q").addEventListener("input",e=>{ Q=e.target.value.trim(); render(); });
+function jumpNow(){ // zum laufenden Block springen
+  const p=pos(); if(p.state!=="laeuft"||String(p.d)!==S.tab) return;
+  const el=document.querySelector(".bh.now,.ev.now"); if(el){ const y=el.getBoundingClientRect().top+scrollY-70; scrollTo(0,Math.max(0,y)); }
+}
+document.getElementById("fassung").textContent="Fassung "+FASSUNG;
+/* Beim Start: auf dem laufenden Tag öffnen, sonst Jetzt */
+(function(){ const p=pos(); if(p.state==="laeuft"&&!sessionStorage.getItem("wcspt_start")){ S.tab="jetzt"; } sessionStorage.setItem("wcspt_start","1"); })();
+render();
+setInterval(()=>{ if(document.activeElement&&document.activeElement.id==="q")return; const y=scrollY; render(); scrollTo(0,y); },30000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ const y=scrollY; render(); scrollTo(0,y); } });
+/* Offline: Service Worker nur für diese Seite */
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("wcspt-sw.js",{scope:"./wcspt.html"}).catch(()=>{});
+}
+</script>
+</body>
+</html>

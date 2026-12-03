@@ -11,6 +11,7 @@ in dieser Liste.
 | **Teigplaner** — Pizzateig-Rechner und Gärplaner | `pizza.html` | [öffnen](https://strakekine.github.io/panini-wm-2026/pizza.html) |
 | **Brotplaner** — Backvorgang, Anstellgut, Rückwärtsplanung | `brot.html` | [öffnen](https://strakekine.github.io/panini-wm-2026/brot.html) |
 | **Vokabeltrainer** — Französisch für Emil und Leo | `vokabeln.html` | [öffnen](https://strakekine.github.io/panini-wm-2026/vokabeln.html) |
+| **WCSPT 2026** — übersichtliches Kongressprogramm (Bern, 4./5.12.2026) | `wcspt.html` | [öffnen](https://strakekine.github.io/panini-wm-2026/wcspt.html) |
 | **Einmaleins** — umgezogen ins eigene Repo [strakekine/einmaleins](https://github.com/strakekine/einmaleins) | `einmaleins.html` = Umzugsseite | [neue App](https://strakekine.github.io/einmaleins/) |
 | **FC Koeppchen** — Spiele, Tabellen, Kalender, Liveticker, automatisch von der FLF | `fussball.html` | [öffnen](https://strakekine.github.io/panini-wm-2026/fussball.html) |
 | **Pine-Script-Indikatoren** für TradingView | `pine/` | siehe [`pine/README.md`](pine/README.md) |

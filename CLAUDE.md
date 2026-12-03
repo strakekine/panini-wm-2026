@@ -1,6 +1,6 @@
 # panini-wm-2026
 
-Acht voneinander unabhängige Dinge (eins davon nur noch als Umzugsseite) (Übersicht für Menschen: `README.md`) liegen in diesem Repo, alle auf `main`:
+Neun voneinander unabhängige Dinge (eins davon nur noch als Umzugsseite) (Übersicht für Menschen: `README.md`) liegen in diesem Repo, alle auf `main`:
 
 - **`panini*.html`** — Sticker-Tracker für die Panini WM 2026 (Emil, Leo, generisch).
   Reine Einzeldatei-Webapps, kein Build, kein Framework.
@@ -28,6 +28,13 @@ Acht voneinander unabhängige Dinge (eins davon nur noch als Umzugsseite) (Über
   Lektionen kommen aus eingescannten PDFs, die Claude abtippt. Einzeldatei. Details unten.
 - **`einmaleins.html`** — nur noch **Umzugsseite**: der Einmaleins-Trainer liegt seit 23.11.2026 im eigenen
   Repo **`strakekine/einmaleins`** (https://strakekine.github.io/einmaleins/), dort steht alles Weitere.
+- **`wcspt.html`** — Kongressprogramm WCSPT 2026 (Bern, Fr 4. / Sa 5.12.2026), vom Nutzer aus dem unübersichtlichen
+  Programm-PDF (`wcspt.com/wp-content/uploads/2026/12/WCSPT-Programme-FULL.pdf`, „FULL v4“, 2 Seiten, Plenum/Raum 1/Raum 2)
+  gemacht. Einzeldatei, Daten als `DATA` eingebettet (aus dem PDF per `pdftotext -bbox-layout` und Spaltenposition
+  gelesen, von Hand nachgebessert: Beitrag 09:05 Sa ohne Titel im PDF, Preisverleihung, Abendprogramm). Ansichten: Jetzt (was läuft
+  je Raum, danach), Fr, Sa (Sessions aufklappbar), ★ Merkliste mit Überschneidungswarnung, Suche. Zeit in Europa/Zürich,
+  Test mit `?jetzt=2026-12-04T11:10`. `wcspt-sw.js` = Service Worker nur für diese Seite (offline). **Neue PDF-Fassung → Daten neu
+  einlesen**, Merkliste-Schlüssel hängen an Tag|Raum|Zeit|Titelanfang (ändern sich Titel, sind Sterne weg). Am iPhone nicht ausprobiert.
 - **`pine/`** — TradingView Pine-Script-Indikatoren. Eigener Kontext, eigene Regeln:
   siehe **`pine/CLAUDE.md`**, bevor dort etwas geändert wird.
 - **`fussball.html`** — „FC Koeppchen“: Tabelle, Ergebnisse und nächste Spiele der Jugend

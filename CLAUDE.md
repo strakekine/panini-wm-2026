@@ -31,8 +31,9 @@ Neun voneinander unabhängige Dinge (eins davon nur noch als Umzugsseite) (Über
 - **`wcspt.html`** — Kongressprogramm WCSPT 2026 (Bern, Fr 4. / Sa 5.12.2026), vom Nutzer aus dem unübersichtlichen
   Programm-PDF (`wcspt.com/wp-content/uploads/2026/12/WCSPT-Programme-FULL.pdf`, „FULL v4“, 2 Seiten, Plenum/Raum 1/Raum 2)
   gemacht. Einzeldatei, Daten als `DATA` eingebettet (aus dem PDF per `pdftotext -bbox-layout` und Spaltenposition
-  gelesen, von Hand nachgebessert: Beitrag 09:05 Sa ohne Titel im PDF, Preisverleihung, Abendprogramm). Ansichten: Fr, Sa (Sessions aufklappbar, runde Pfeil-Knöpfe), ★ Merkliste mit Überschneidungswarnung, Suche. Den Reiter „Jetzt“ (nach Uhrzeit)
-  hat der Nutzer am 4.12. entfernt: der Kongress lief mit Verspätung, die Uhrzeit-Anzeige verwirrte. „LÄUFT“-Marken in den Tagen gehen weiter nach Uhrzeit. Zeit in Europa/Zürich,
+  gelesen, von Hand nachgebessert: Beitrag 09:05 Sa ohne Titel im PDF, Preisverleihung, Abendprogramm). Ansichten: Jetzt (was läuft
+  je Raum, danach), Fr, Sa (Sessions aufklappbar, runde Pfeil-Knöpfe), ★ Merkliste mit Überschneidungswarnung, Suche. Die gelbe Marke „LÄUFT“
+  an Beiträgen hat der Nutzer am 4.12. entfernt (Kongress lief mit Verspätung, nach Uhrzeit war sie falsch); der Reiter „Jetzt“ bleibt. Zeit in Europa/Zürich,
   Test mit `?jetzt=2026-12-04T11:10`. `wcspt-sw.js` = Service Worker nur für diese Seite (offline). **Neue PDF-Fassung → Daten neu
   einlesen**, Merkliste-Schlüssel hängen an Tag|Raum|Zeit|Titelanfang (ändern sich Titel, sind Sterne weg). Am iPhone nicht ausprobiert.
 - **`pine/`** — TradingView Pine-Script-Indikatoren. Eigener Kontext, eigene Regeln:

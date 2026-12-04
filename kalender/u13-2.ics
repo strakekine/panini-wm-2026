@@ -88,6 +88,19 @@ DESCRIPTION:LALUX Indoor Cup\, 1. Runde\, Gruppe K\nMit Victoria Rosport\,
  en alten Kalender löschen.
 END:VEVENT
 BEGIN:VEVENT
+UID:flf-8000000011@fc-koeppchen
+DTSTAMP:20260701T000000Z
+DTSTART:20270124T130000Z
+DTEND:20270124T170000Z
+SUMMARY:⚽ Hallenturnier: Aspelt – Koeppchen MIN 1+2
+LOCATION:Aspelt
+DESCRIPTION:Vom Trainer eingetragen\nbis ca. 18:00\n\n⚠️ Dieser Kalende
+ r zieht um und wird nur noch bis Ende 2026 aktualisiert. Bitte neu abonnie
+ ren: App öffnen (https://fckoeppchen.github.io/)\, Mannschaft antippen\, 
+ „📅 … im Kalender abonnieren“. Danach diesen alten Kalender lösch
+ en.
+END:VEVENT
+BEGIN:VEVENT
 UID:umzug-20261213@fc-koeppchen
 DTSTAMP:20261030T000000Z
 DTSTART;VALUE=DATE:20261213
@@ -103,6 +116,17 @@ UID:umzug-20270103@fc-koeppchen
 DTSTAMP:20261030T000000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
+SUMMARY:⚠️ FC Koeppchen: Kalender bitte neu abonnieren
+DESCRIPTION:⚠️ Dieser Kalender zieht um und wird nur noch bis Ende 2026
+  aktualisiert. Bitte neu abonnieren: App öffnen (https://fckoeppchen.gith
+ ub.io/)\, Mannschaft antippen\, „📅 … im Kalender abonnieren“. Dan
+ ach diesen alten Kalender löschen.
+END:VEVENT
+BEGIN:VEVENT
+UID:umzug-20270124@fc-koeppchen
+DTSTAMP:20261030T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
 SUMMARY:⚠️ FC Koeppchen: Kalender bitte neu abonnieren
 DESCRIPTION:⚠️ Dieser Kalender zieht um und wird nur noch bis Ende 2026
   aktualisiert. Bitte neu abonnieren: App öffnen (https://fckoeppchen.gith

@@ -43,7 +43,17 @@ Zehn voneinander unabhängige Dinge (eins davon nur noch als Umzugsseite) (Über
   zwischen min und max, Sichtdauer (0 = bis zum nächsten), Anzahl (0 = endlos), Countdown, optional Piepton
   (Stopp tiefer). Vorlagen setzen Reize und Takt. Antippen = Pause (Leertaste am Computer), Wake Lock,
   Vollbild wo möglich (iPhone kann es nicht). Speicher `motorik_v1`. Logik zwischen `Reiz-Bausteine` und
-  `Ende Logik` fasst kein DOM an. `FASSUNG` bei jeder Änderung hochzählen. Am Gerät nicht ausprobiert.
+  `Ende Logik` fasst kein DOM an (Test: `node test/motorik.mjs`, mit Gegenprobe). `FASSUNG` bei jeder Änderung
+  hochzählen. Am Gerät nicht ausprobiert.
+  **Zwei Übungen** (`S.modus`, Fassung b, vom Nutzer nach einem Vortrag am WCSPT — Motor Learning Institute, Knöbel &
+  Lautenbach 2023, 3-back im Fußball): **Reize** wie oben, dazu **Farbe → Richtung**: je gewählter Farbe eine Richtung
+  (`S.richtung`, `RICHTUNGEN`: links/rechts/vorne/hinten/schräg), Zuordnung groß im Countdown und in der Pause,
+  auf Wunsch klein oben während der Übung (`legendeImmer`, aus = der Patient muss sie sich merken).
+  **Symbol-Gedächtnis (N-Back)**: Emoji-Symbole (`SYMBOLE`, eigene Auswahl, nicht die Bilder aus dem Vortrag) laufen ab,
+  gleich wie vor n (1–4) = Aktion (Text frei, z. B. „Ball kicken“). `nbackNaechster`: Trefferanteil einstellbar,
+  sonst nie dasselbe wie n zurück und bei n ≥ 2 nie dasselbe wie direkt davor (wäre ein Schein-Treffer).
+  Am Ende Auswertung: ganze Folge, Treffer rot markiert — zum Abgleich mit dem, was der Patient gemacht hat; die App
+  erfasst keine Reaktionen. Derselbe Reiz zweimal hintereinander bei „bis zum nächsten“ → 250 ms leer dazwischen.
 - **`pine/`** — TradingView Pine-Script-Indikatoren. Eigener Kontext, eigene Regeln:
   siehe **`pine/CLAUDE.md`**, bevor dort etwas geändert wird.
 - **`fussball.html`** — „FC Koeppchen“: Tabelle, Ergebnisse und nächste Spiele der Jugend

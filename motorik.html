@@ -35,6 +35,14 @@
   .big{display:block;width:100%;padding:18px;font-size:22px;font-weight:700;letter-spacing:1px;border:0;border-radius:14px;background:var(--acc);color:#04121f;cursor:pointer}
   .warn{color:#ffb454;font-size:14px;margin-top:8px;min-height:1em}
   .foot{color:var(--mut);font-size:12px;text-align:center;margin:20px 0 30px}
+  body[data-modus=nback] .m-reize, body[data-modus=reize] .m-nback{display:none}
+  .chips.gross .chip{font-size:17px;padding:12px 18px}
+  .zu{display:flex;align-items:center;gap:10px;margin:6px 0}
+  .zu .dot{width:22px;height:22px;border-radius:50%;flex:none}
+  .zu span{flex:1}
+  select{font-size:16px;padding:7px;border-radius:8px;border:1px solid var(--line);background:#0f1318;color:var(--tx)}
+  .symbole{font-size:30px;letter-spacing:6px;margin-top:6px}
+  input[type=text]{font-size:16px;padding:8px;border-radius:8px;border:1px solid var(--line);background:#0f1318;color:var(--tx);flex:1 1 160px}
   input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
 
   /* Vollbild-Anzeige */
@@ -53,6 +61,19 @@
   #weiter{background:var(--acc);color:#04121f}
   #stopp{background:#2a303a;color:#fff}
   #pauseBox .t{color:#aaa;font-size:16px}
+  .lgross{display:flex;flex-wrap:wrap;justify-content:center;gap:3vmin 6vmin;font-size:max(24px,5vmin);font-weight:700;color:#fff;max-width:92vw}
+  .lg{display:flex;align-items:center;gap:1.5vmin}
+  .lg .dot{display:inline-block;border-radius:50%;border:2px solid #fff4;width:6vmin;height:6vmin}
+  #legende{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:16px;font-weight:600;color:#fff;background:rgba(0,0,0,.6);padding:6px 14px;border-radius:999px;max-width:94vw}
+  #legende .dot{width:14px;height:14px}
+  #legende.aus{display:none}
+  .cd{display:flex;flex-direction:column;align-items:center;gap:4vmin;text-align:center}
+  .cd .aufg{font-size:max(22px,5vmin);font-weight:700;color:#fff;max-width:90vw}
+  #reiz .sym{font-size:min(60vh,55vw);line-height:1}
+  #auswertung{max-width:94vw;max-height:55vh;overflow:auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  #auswertung .k{width:64px;text-align:center;font-size:12px;color:#ffb3b3}
+  #auswertung .k b{display:block;font-size:34px;line-height:52px;height:56px;border-radius:12px;background:#1d2330;border:3px solid transparent;font-weight:400}
+  #auswertung .k.ziel b{border-color:#fff;background:#c9302c}
 </style>
 </head>
 <body>
@@ -61,17 +82,27 @@
   <div class="sub">Visuelle Reize für Propriozeption und Sprünge. Einstellen, Start, Bildschirm zum Patienten.</div>
 
   <div class="card">
+    <h2>Übung</h2>
+    <div class="chips gross" id="modi"></div>
+  </div>
+
+  <div class="card">
     <h2>Vorlage</h2>
     <div class="chips" id="vorlagen"></div>
   </div>
 
-  <div class="card">
+  <div class="card m-reize">
     <h2>Reize</h2>
     <div class="hint" style="margin:-4px 0 10px">Mehrere Arten an = jeder Reiz ist zufällig eine davon.</div>
 
     <div class="typ" data-typ="farben">
       <div class="row"><input type="checkbox" id="t_farben"><label for="t_farben"><b>Farben</b> — ganzer Bildschirm</label></div>
-      <div class="sel chips" id="s_farben"></div>
+      <div class="sel">
+        <div class="chips" id="s_farben"></div>
+        <div class="hint" style="margin-top:12px">Richtung je Farbe (optional) — z. B. Ausfallschritt oder Lauf dorthin:</div>
+        <div id="richtungen"></div>
+        <div class="row"><input type="checkbox" id="legendeImmer"><label for="legendeImmer">Zuordnung während der Übung klein oben zeigen</label></div>
+      </div>
     </div>
     <div class="typ" data-typ="pfeile">
       <div class="row"><input type="checkbox" id="t_pfeile"><label for="t_pfeile"><b>Pfeile</b> — Richtung</label></div>
@@ -95,6 +126,16 @@
     </div>
   </div>
 
+  <div class="card m-nback">
+    <h2>Symbol-Gedächtnis (N-Back)</h2>
+    <div class="hint" style="margin:-4px 0 8px">Symbole laufen nacheinander ab. Ist ein Symbol dasselbe wie das von <b>n Schritten vorher</b>, führt der Patient die Aktion aus.</div>
+    <div class="row"><label for="nN">n (wie viele zurück)</label><input type="number" id="nN" inputmode="decimal" min="1" max="4"><span class="unit"></span></div>
+    <div class="row"><label for="nSym">Anzahl verschiedener Symbole</label><input type="number" id="nSym" inputmode="decimal" min="3" max="10"><span class="unit"></span></div>
+    <div class="row"><label for="nZiel">Anteil Treffer</label><input type="number" id="nZiel" inputmode="decimal" min="10" max="60"><span class="unit">%</span></div>
+    <div class="row"><label for="nAktion">Aktion bei Treffer</label><input type="text" id="nAktion" maxlength="40" autocomplete="off"></div>
+    <div class="symbole" id="nVorschau"></div>
+  </div>
+
   <div class="card">
     <h2>Takt</h2>
     <div class="row"><label for="abMin">Abstand zwischen Reizen, von</label><input type="number" id="abMin" inputmode="decimal" step="0.1"><span class="unit">s</span></div>
@@ -102,7 +143,7 @@
     <div class="row"><label for="dauer">Reiz sichtbar (0 = bis zum nächsten)</label><input type="number" id="dauer" inputmode="decimal" step="0.1"><span class="unit">s</span></div>
     <div class="row"><label for="anzahl">Reize pro Durchgang (0 = ohne Ende)</label><input type="number" id="anzahl" inputmode="decimal"><span class="unit"></span></div>
     <div class="row"><label for="vorlauf">Countdown vor dem Start</label><input type="number" id="vorlauf" inputmode="decimal"><span class="unit">s</span></div>
-    <div class="row"><input type="checkbox" id="keineWdh"><label for="keineWdh">Nie zweimal derselbe Reiz hintereinander</label></div>
+    <div class="row m-reize"><input type="checkbox" id="keineWdh"><label for="keineWdh">Nie zweimal derselbe Reiz hintereinander</label></div>
     <div class="row"><input type="checkbox" id="ton"><label for="ton">Piepton bei jedem Reiz</label></div>
     <div class="warn" id="warn"></div>
   </div>
@@ -115,9 +156,11 @@
 
 <div id="stage">
   <div id="reiz"></div>
+  <div id="legende" class="aus"></div>
   <div id="info"><span id="infoL"></span><span id="infoR">antippen = Pause</span></div>
   <div id="pauseBox">
     <div class="t" id="pauseT"></div>
+    <div id="auswertung"></div>
     <button id="weiter">WEITER</button>
     <button id="stopp">BEENDEN</button>
   </div>
@@ -125,7 +168,7 @@
 
 <script>
 "use strict";
-const FASSUNG = "05.12.2026 a";
+const FASSUNG = "05.12.2026 b";
 const KEY = "motorik_v1";
 
 /* ===== Reiz-Bausteine ===== */
@@ -150,24 +193,46 @@ const FELDER = [
   {id:"9",  name:"3 × 3",          n:9},
 ];
 const FELD_FARBE = "#ffd400";
+// Richtung je Farbe (Ausfallschritt/Lauf dorthin)
+const RICHTUNGEN = [
+  {id:"",   name:"—"},
+  {id:"l",  name:"← links"},  {id:"r",  name:"→ rechts"},
+  {id:"v",  name:"↑ vorne"},  {id:"h",  name:"↓ hinten"},
+  {id:"vl", name:"↖ vorne links"}, {id:"vr", name:"↗ vorne rechts"},
+  {id:"hl", name:"↙ hinten links"},{id:"hr", name:"↘ hinten rechts"},
+];
+// Symbole fürs N-Back — gut unterscheidbar, alle als Emoji vorhanden
+const SYMBOLE = ["⚽","🏆","👟","🥅","🧤","📣","⏱️","🚩","🏀","🎯"];
+const MODI = [
+  {id:"reize", name:"Reize"},
+  {id:"nback", name:"Symbol-Gedächtnis (N-Back)"},
+];
 
 const DEF = {
+  modus:"reize",
   typen:{farben:true, pfeile:false, zahlen:false, felder:false, nogo:false},
   farben:["rot","blau","gruen","gelb"],
+  richtung:{},
+  legendeImmer:false,
   pfeile:["l","r","o","u"],
   felder:"4",
   zMax:4, nogoPct:20,
+  nN:3, nSym:6, nZiel:30, nAktion:"Ball kicken",
   abMin:2, abMax:4, dauer:0, anzahl:20, vorlauf:3,
   keineWdh:true, ton:false,
 };
 
+const AUS = {farben:false,pfeile:false,zahlen:false,felder:false,nogo:false};
 const VORLAGEN = [
-  {name:"Proprio ruhig", s:{typen:{farben:true}, farben:["rot","blau","gruen","gelb"], abMin:3, abMax:5, dauer:0, anzahl:20}},
-  {name:"Sprung Richtung", s:{typen:{pfeile:true}, pfeile:["l","r","o","u"], abMin:2, abMax:3.5, dauer:1, anzahl:20}},
-  {name:"Sprung Felder", s:{typen:{felder:true}, felder:"4", abMin:2, abMax:3, dauer:1, anzahl:20}},
-  {name:"Reaktiv schnell", s:{typen:{farben:true, pfeile:true}, farben:["rot","blau"], pfeile:["l","r"], abMin:1, abMax:2, dauer:0.6, anzahl:30}},
-  {name:"Go / No-Go", s:{typen:{pfeile:true, nogo:true}, pfeile:["l","r"], nogoPct:25, abMin:1.5, abMax:3, dauer:1, anzahl:24}},
-  {name:"Zahlen (Dual-Task)", s:{typen:{zahlen:true}, zMax:4, abMin:3, abMax:5, dauer:0, anzahl:15}},
+  {name:"Proprio ruhig", s:{modus:"reize", typen:{farben:true}, farben:["rot","blau","gruen","gelb"], richtung:{}, abMin:3, abMax:5, dauer:0, anzahl:20}},
+  {name:"Farbe → Richtung", s:{modus:"reize", typen:{farben:true}, farben:["rot","blau","gelb"], richtung:{rot:"l", blau:"r", gelb:"v"}, abMin:3, abMax:5, dauer:1.5, anzahl:15, vorlauf:5}},
+  {name:"Sprung Richtung", s:{modus:"reize", typen:{pfeile:true}, pfeile:["l","r","o","u"], abMin:2, abMax:3.5, dauer:1, anzahl:20}},
+  {name:"Sprung Felder", s:{modus:"reize", typen:{felder:true}, felder:"4", abMin:2, abMax:3, dauer:1, anzahl:20}},
+  {name:"Reaktiv schnell", s:{modus:"reize", typen:{farben:true, pfeile:true}, farben:["rot","blau"], richtung:{}, pfeile:["l","r"], abMin:1, abMax:2, dauer:0.6, anzahl:30}},
+  {name:"Go / No-Go", s:{modus:"reize", typen:{pfeile:true, nogo:true}, pfeile:["l","r"], nogoPct:25, abMin:1.5, abMax:3, dauer:1, anzahl:24}},
+  {name:"Zahlen (Dual-Task)", s:{modus:"reize", typen:{zahlen:true}, zMax:4, abMin:3, abMax:5, dauer:0, anzahl:15}},
+  {name:"3-Back Kick", s:{modus:"nback", nN:3, nSym:6, nZiel:30, nAktion:"Ball kicken", abMin:2.5, abMax:2.5, dauer:0, anzahl:20, vorlauf:5}},
+  {name:"2-Back leicht", s:{modus:"nback", nN:2, nSym:5, nZiel:30, abMin:3, abMax:3, dauer:0, anzahl:20, vorlauf:5}},
 ];
 
 /* ===== Logik (ohne DOM) ===== */
@@ -175,12 +240,22 @@ function sanitize(s){
   const o = JSON.parse(JSON.stringify(DEF));
   if(!s || typeof s!=="object") return o;
   const num = (v,lo,hi,d)=>{ v=Number(v); return Number.isFinite(v)? Math.min(hi,Math.max(lo,v)) : d; };
+  if(MODI.some(m=>m.id===s.modus)) o.modus = s.modus;
   if(s.typen) for(const k in o.typen) o.typen[k] = !!s.typen[k];
   if(Array.isArray(s.farben)) o.farben = s.farben.filter(id=>FARBEN.some(f=>f.id===id));
+  if(s.richtung && typeof s.richtung==="object"){
+    o.richtung = {};
+    for(const f of FARBEN){ const r = s.richtung[f.id]; if(r && RICHTUNGEN.some(x=>x.id===r)) o.richtung[f.id] = r; }
+  }
+  if("legendeImmer" in s) o.legendeImmer = !!s.legendeImmer;
   if(Array.isArray(s.pfeile)) o.pfeile = s.pfeile.filter(id=>PFEILE.some(f=>f.id===id));
   if(FELDER.some(f=>f.id===s.felder)) o.felder = s.felder;
   o.zMax = Math.round(num(s.zMax,2,9,o.zMax));
   o.nogoPct = num(s.nogoPct,5,50,o.nogoPct);
+  o.nN = Math.round(num(s.nN,1,4,o.nN));
+  o.nSym = Math.round(num(s.nSym,3,SYMBOLE.length,o.nSym));
+  o.nZiel = num(s.nZiel,10,60,o.nZiel);
+  if(typeof s.nAktion==="string") o.nAktion = s.nAktion.slice(0,40);
   o.abMin = num(s.abMin,0.3,60,o.abMin);
   o.abMax = num(s.abMax,0.3,60,o.abMax);
   if(o.abMax < o.abMin) o.abMax = o.abMin;
@@ -195,6 +270,7 @@ function sanitize(s){
 // Alle möglichen Go-Reize aus den Einstellungen
 function pool(s){
   const p = [];
+  if(s.modus==="nback"){ for(let i=0;i<s.nSym;i++) p.push({art:"sym", id:SYMBOLE[i]}); return p; }
   if(s.typen.farben) for(const id of s.farben) p.push({art:"farbe", id});
   if(s.typen.pfeile) for(const id of s.pfeile) p.push({art:"pfeil", id});
   if(s.typen.zahlen) for(let i=1;i<=s.zMax;i++) p.push({art:"zahl", id:String(i)});
@@ -220,12 +296,37 @@ function naechsterReiz(s, letzter, rnd=Math.random){
   return kand[Math.floor(rnd()*kand.length)];
 }
 
+// N-Back: hist = bisherige Symbole. Treffer = gleich wie hist[len-n].
+// Kein Treffer heißt wirklich keiner (anderes Symbol als n zurück), und bei n ≥ 2 nie
+// dasselbe wie direkt davor — sonst sähe es aus wie ein Treffer und wäre keiner.
+function nbackNaechster(s, hist, rnd=Math.random){
+  const n = s.nN, sym = SYMBOLE.slice(0, s.nSym), i = hist.length;
+  if(i >= n && rnd()*100 < s.nZiel) return {id:hist[i-n], ziel:true};
+  let kand = sym.filter(x => !(i>=n && x===hist[i-n]) && !(n>=2 && i>=1 && x===hist[i-1]));
+  if(!kand.length) kand = sym.filter(x => !(i>=n && x===hist[i-n]));
+  return {id:kand[Math.floor(rnd()*kand.length)], ziel:false};
+}
+function istZiel(hist, i, n){ return i>=n && hist[i]===hist[i-n]; }
+
 function abstand(s, rnd=Math.random){ return s.abMin + rnd()*(s.abMax - s.abMin); }
+
+// Zuordnung Farbe → Richtung, nur gewählte Farben mit Richtung
+function legende(s){
+  if(s.modus!=="reize" || !s.typen.farben) return [];
+  return s.farben.filter(id=>s.richtung[id]).map(id=>({farbe:FARBEN.find(f=>f.id===id), richtung:RICHTUNGEN.find(r=>r.id===s.richtung[id])}));
+}
 
 function pruefen(s){
   const w = [];
+  if(s.modus==="nback"){
+    if(s.nSym < 3) w.push("Mindestens 3 Symbole.");
+    if(s.dauer>0 && s.dauer>=s.abMin) w.push("Reiz sichtbar ist länger als der kürzeste Abstand — dann bleibt er einfach bis zum nächsten stehen.");
+    return w;
+  }
   if(!pool(s).length) w.push("Keine Reize gewählt — mindestens eine Art mit mindestens einem Reiz anhaken.");
   else if(s.keineWdh && pool(s).length===1 && !s.typen.nogo) w.push("Nur ein Reiz gewählt — er kommt trotzdem jedes Mal.");
+  if(s.typen.farben && s.farben.some(id=>s.richtung[id]) && s.farben.some(id=>!s.richtung[id]))
+    w.push("Nicht jede gewählte Farbe hat eine Richtung.");
   if(s.dauer>0 && s.dauer>=s.abMin) w.push("Reiz sichtbar ist länger als der kürzeste Abstand — dann bleibt er einfach bis zum nächsten stehen.");
   return w;
 }
@@ -237,48 +338,73 @@ function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e)
 
 /* ===== Einstellungen ===== */
 const $ = id=>document.getElementById(id);
-const FELDER_NUM = ["zMax","nogoPct","abMin","abMax","dauer","anzahl","vorlauf"];
+const esc = t=>String(t).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const FELDER_NUM = ["zMax","nogoPct","nN","nSym","nZiel","abMin","abMax","dauer","anzahl","vorlauf"];
 
 function chipsBauen(){
+  $("modi").innerHTML = MODI.map(m=>`<span class="chip" data-m="${m.id}">${m.name}</span>`).join("");
   $("s_farben").innerHTML = FARBEN.map(f=>`<span class="chip" data-f="${f.id}"><span class="dot" style="background:${f.c}"></span>${f.name}</span>`).join("");
   $("s_pfeile").innerHTML = PFEILE.map(f=>`<span class="chip" data-p="${f.id}" style="font-size:20px;padding:6px 16px">${f.name}</span>`).join("");
   $("s_felder").innerHTML = FELDER.map(f=>`<span class="chip" data-fe="${f.id}">${f.name}</span>`).join("");
   $("vorlagen").innerHTML = VORLAGEN.map((v,i)=>`<span class="chip" data-v="${i}">${v.name}</span>`).join("");
 }
 
+function richtungenBauen(){
+  const box = $("richtungen");
+  if(box.contains(document.activeElement)) return;   // iPhone: offene Auswahl nicht wegbauen
+  box.innerHTML = S.farben.map(id=>{
+    const f = FARBEN.find(x=>x.id===id);
+    return `<div class="zu"><span class="dot" style="background:${f.c}"></span><span>${f.name}</span>
+      <select data-ri="${id}">${RICHTUNGEN.map(r=>`<option value="${r.id}"${(S.richtung[id]||"")===r.id?" selected":""}>${r.name}</option>`).join("")}</select></div>`;
+  }).join("");
+}
+
 function zeigen(){
+  document.body.dataset.modus = S.modus;
+  document.querySelectorAll("[data-m]").forEach(el=>el.classList.toggle("on", S.modus===el.dataset.m));
   for(const k in S.typen){ $("t_"+k).checked = S.typen[k]; document.querySelector(`.typ[data-typ="${k}"]`).classList.toggle("off", !S.typen[k]); }
   document.querySelectorAll("[data-f]").forEach(el=>el.classList.toggle("on", S.farben.includes(el.dataset.f)));
   document.querySelectorAll("[data-p]").forEach(el=>el.classList.toggle("on", S.pfeile.includes(el.dataset.p)));
   document.querySelectorAll("[data-fe]").forEach(el=>el.classList.toggle("on", S.felder===el.dataset.fe));
+  richtungenBauen();
   for(const k of FELDER_NUM){ const el=$(k); if(document.activeElement!==el) el.value = S[k]; }
-  $("keineWdh").checked = S.keineWdh; $("ton").checked = S.ton;
+  if(document.activeElement!==$("nAktion")) $("nAktion").value = S.nAktion;
+  $("nVorschau").textContent = SYMBOLE.slice(0,S.nSym).join(" ");
+  $("keineWdh").checked = S.keineWdh; $("ton").checked = S.ton; $("legendeImmer").checked = S.legendeImmer;
   $("warn").textContent = pruefen(S).join(" ");
-  $("start").disabled = !pool(S).length;
-  $("start").style.opacity = pool(S).length ? 1 : .4;
+  const ok = pool(S).length > 0;
+  $("start").disabled = !ok; $("start").style.opacity = ok ? 1 : .4;
 }
 
 function umschalten(liste, id){ const i = liste.indexOf(id); if(i<0) liste.push(id); else liste.splice(i,1); }
 
 document.addEventListener("click", e=>{
   const c = e.target.closest(".chip"); if(!c) return;
-  if(c.dataset.f) umschalten(S.farben, c.dataset.f);
+  if(c.dataset.m) S.modus = c.dataset.m;
+  else if(c.dataset.f) umschalten(S.farben, c.dataset.f);
   else if(c.dataset.p) umschalten(S.pfeile, c.dataset.p);
   else if(c.dataset.fe) S.felder = c.dataset.fe;
   else if(c.dataset.v){
     const v = VORLAGEN[+c.dataset.v].s;
-    const typen = {farben:false,pfeile:false,zahlen:false,felder:false,nogo:false, ...v.typen};
-    S = sanitize({...S, ...v, typen});
+    S = sanitize({...S, ...v, typen: v.typen ? {...AUS, ...v.typen} : S.typen});
   }
   persist(); zeigen();
+});
+document.addEventListener("change", e=>{
+  const ri = e.target.dataset && e.target.dataset.ri;
+  if(ri===undefined) return;
+  if(e.target.value) S.richtung[ri] = e.target.value; else delete S.richtung[ri];
+  persist(); $("warn").textContent = pruefen(S).join(" ");
 });
 for(const k in DEF.typen) $("t_"+k).addEventListener("change", e=>{ S.typen[k]=e.target.checked; persist(); zeigen(); });
 for(const k of FELDER_NUM){
   $(k).addEventListener("input", e=>{ if(e.target.value==="") return; const n = sanitize({...S,[k]:e.target.value.replace(",",".")}); S[k]=n[k]; persist(); $("warn").textContent = pruefen(S).join(" "); });
   $(k).addEventListener("change", ()=>{ S = sanitize(S); persist(); zeigen(); });
 }
+$("nAktion").addEventListener("input", e=>{ S.nAktion = e.target.value.slice(0,40); persist(); });
 $("keineWdh").addEventListener("change", e=>{ S.keineWdh=e.target.checked; persist(); zeigen(); });
 $("ton").addEventListener("change", e=>{ S.ton=e.target.checked; persist(); });
+$("legendeImmer").addEventListener("change", e=>{ S.legendeImmer=e.target.checked; persist(); });
 
 /* ===== Anzeige eines Reizes ===== */
 function pfeilSvg(w){
@@ -300,9 +426,27 @@ function reizZeigen(r){
   else if(r.art==="pfeil") el.innerHTML = pfeilSvg(PFEILE.find(p=>p.id===r.id).w);
   else if(r.art==="zahl") el.innerHTML = `<div class="zahl">${r.id}</div>`;
   else if(r.art==="feld") el.innerHTML = feldHtml(r.id);
+  else if(r.art==="sym") el.innerHTML = `<div class="sym">${r.id}</div>`;
   else if(r.art==="stopp") el.innerHTML = `<div class="gross">✋</div>`;
 }
+function legendeHtml(){
+  return legende(S).map(l=>`<span class="lg"><span class="dot" style="background:${l.farbe.c}"></span>${l.richtung.name}</span>`).join("");
+}
+function aufgabeHtml(){
+  if(S.modus==="nback") return `<div class="aufg">Gleiches Symbol wie vor ${S.nN} ${S.nN===1?"Schritt":"Schritten"}<br>→ ${esc(S.nAktion||"Aktion")}</div>`;
+  const lg = legendeHtml();
+  return lg ? `<div class="lgross">${lg}</div>` : "";
+}
+function countdownZeigen(k){
+  $("stage").style.background="#000";
+  $("reiz").innerHTML = `<div class="cd">${aufgabeHtml()}<div class="zahl" style="font-size:min(35vh,28vw)">${k}</div></div>`;
+}
 function grossText(t){ $("stage").style.background="#000"; $("reiz").innerHTML = `<div class="zahl" style="font-size:min(40vh,30vw)">${t}</div>`; }
+function legendeKlein(an){
+  const el = $("legende");
+  const lg = an ? legendeHtml() : "";
+  el.innerHTML = lg; el.className = lg ? "klein" : "aus";
+}
 
 /* ===== Ton ===== */
 let AC = null;
@@ -316,7 +460,7 @@ function piep(f=880, ms=90){
 
 /* ===== Ablauf ===== */
 // Ein Zeitgeber, Pause hält die Restzeit fest.
-const L = {an:false, pause:false, timer:null, faellig:0, rest:0, schritt:null, n:0, letzter:null, phase:"", t0:0, wake:null};
+const L = {an:false, pause:false, timer:null, faellig:0, rest:0, schritt:null, n:0, letzter:null, hist:[], phase:"", t0:0, wake:null};
 
 function planen(ms, fn){ clearTimeout(L.timer); L.schritt=fn; L.faellig=performance.now()+ms; L.timer=setTimeout(()=>{ L.schritt=null; fn(); }, ms); }
 
@@ -326,27 +470,43 @@ function info(){
 }
 
 function countdown(k){
-  L.phase = "vorlauf"; info();
-  if(k<=0){ reizZeigen(null); planen(600, naechster); return; }
-  grossText(k); if(S.ton) piep(600,80);
+  L.phase = "vorlauf"; info(); legendeKlein(false);
+  if(k<=0){ reizZeigen(null); legendeKlein(S.legendeImmer); planen(600, naechster); return; }
+  countdownZeigen(k); if(S.ton) piep(600,80);
   planen(1000, ()=>countdown(k-1));
 }
 
 function naechster(){
   if(S.anzahl && L.n>=S.anzahl){ ende(); return; }
-  L.phase = "reiz";
-  const r = naechsterReiz(S, L.letzter);
+  let r;
+  if(S.modus==="nback"){ const x = nbackNaechster(S, L.hist); L.hist.push(x.id); r = {art:"sym", id:x.id}; }
+  else r = naechsterReiz(S, L.letzter);
+  const gleich = L.letzter && r && L.letzter.art===r.art && L.letzter.id===r.id && L.phase==="reiz";
   L.letzter = r; L.n++;
-  reizZeigen(r); info();
-  if(S.ton) piep(r && r.art==="stopp" ? 330 : 880);
-  const ab = abstand(S)*1000;
-  if(S.dauer>0 && S.dauer*1000 < ab){
-    planen(S.dauer*1000, ()=>{ L.phase="leer"; reizZeigen(null); planen(ab - S.dauer*1000, naechster); });
-  } else planen(ab, naechster);
+  const zeigeJetzt = ()=>{
+    L.phase = "reiz";
+    reizZeigen(r); info();
+    if(S.ton) piep(r && r.art==="stopp" ? 330 : 880);
+    const ab = abstand(S)*1000 - (gleich ? 250 : 0);
+    if(S.dauer>0 && S.dauer*1000 < ab){
+      planen(S.dauer*1000, ()=>{ L.phase="leer"; reizZeigen(null); planen(ab - S.dauer*1000, naechster); });
+    } else planen(ab, naechster);
+  };
+  // Derselbe Reiz direkt nochmal und er stand noch da: kurz leer, sonst sieht man den Wechsel nicht.
+  if(gleich){ L.phase="leer"; reizZeigen(null); planen(250, zeigeJetzt); }
+  else zeigeJetzt();
+}
+
+function auswertungHtml(){
+  if(S.modus!=="nback" || !L.hist.length) return "";
+  return L.hist.map((x,i)=>`<div class="k${istZiel(L.hist,i,S.nN)?" ziel":""}"><b>${x}</b>${istZiel(L.hist,i,S.nN)? esc((S.nAktion||"Treffer").toUpperCase()) : ""}</div>`).join("");
 }
 
 function ende(){
-  L.phase = "ende"; grossText("✓"); if(S.ton) piep(660,250);
+  L.phase = "ende"; legendeKlein(false);
+  if(S.ton) piep(660,250);
+  if(S.modus==="nback"){ reizZeigen(null); pauseAn(true); return; }
+  grossText("✓");
   $("infoL").textContent = `${L.n} Reize · ${dauerText((performance.now()-L.t0)/1000)}`;
   planen(1800, ()=>{ pauseAn(true); });
 }
@@ -362,8 +522,8 @@ function start(){
   if(!pool(S).length) return;
   if(S.ton && !AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
   if(AC && AC.state==="suspended") AC.resume();
-  Object.assign(L, {an:true, pause:false, n:0, letzter:null, t0:performance.now()});
-  $("stage").classList.remove("pause");
+  Object.assign(L, {an:true, pause:false, n:0, letzter:null, hist:[], t0:performance.now()});
+  $("stage").classList.remove("pause"); $("auswertung").innerHTML = "";
   document.body.classList.add("laeuft");
   vollbild(); wachHalten();
   countdown(S.vorlauf);
@@ -372,8 +532,15 @@ function start(){
 function pauseAn(fertig){
   if(!L.an) return;
   L.pause = true; L.rest = Math.max(0, L.faellig - performance.now()); clearTimeout(L.timer);
-  $("pauseT").textContent = fertig || L.phase==="ende" ? `Fertig · ${L.n} Reize` : `Pause · ${L.n}${S.anzahl? " von "+S.anzahl : ""} Reize`;
-  $("weiter").textContent = fertig || L.phase==="ende" ? "NOCHMAL" : "WEITER";
+  const zu = fertig || L.phase==="ende";
+  let t = zu ? `Fertig · ${L.n} Reize` : `Pause · ${L.n}${S.anzahl? " von "+S.anzahl : ""} Reize`;
+  if(zu && S.modus==="nback"){
+    const z = L.hist.filter((x,i)=>istZiel(L.hist,i,S.nN)).length;
+    t = `Fertig · ${L.n} Symbole · ${z}× hätte es heißen müssen: ${esc(S.nAktion||"Aktion")}`;
+  }
+  $("pauseT").innerHTML = t + (zu ? "" : `<div style="margin-top:12px">${aufgabeHtml()}</div>`);
+  $("auswertung").innerHTML = zu ? auswertungHtml() : "";
+  $("weiter").textContent = zu ? "NOCHMAL" : "WEITER";
   $("stage").classList.add("pause");
 }
 function weiter(){
@@ -384,7 +551,7 @@ function weiter(){
 function stopp(){
   clearTimeout(L.timer); L.an=false; L.pause=false;
   $("stage").classList.remove("pause"); document.body.classList.remove("laeuft");
-  reizZeigen(null); vollbildAus();
+  reizZeigen(null); legendeKlein(false); vollbildAus();
   if(L.wake){ L.wake.release().catch(()=>{}); L.wake=null; }
 }
 

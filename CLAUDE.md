@@ -65,6 +65,11 @@ Zehn voneinander unabhängige Dinge (eins davon nur noch als Umzugsseite) (Über
   `einfach|flanker|gegen` (Flanker: nur der mittlere Pfeil zählt; Gegenregel: grüner Rahmen = mit, roter = gegen).
   **Rechnen** (Dual-Task): Zahl oder Plus-Aufgabe bis `rMax`, gerade/ungerade → frei benannte Aktion (`rGerade`/`rUngerade`).
   Vorlagen setzen `VORLAGE_BASIS` zurück, damit nichts von der vorigen hängen bleibt.
+  **Fassung d** (vom Nutzer: „schöner, große Knöpfe je Übung mit Erklärung, darunter die Einstellungen“): vier große
+  Übungsknöpfe (`MODI` mit `ico`, `tag`, `hint`, Farben) untereinander; die Einstellungen (`#einst`) werden per
+  `appendChild` unter den gewählten Knopf gehängt (nicht neu gebaut, Felder bleiben), nochmal tippen klappt zu
+  (`OFFEN`, nicht gespeichert; zu = `#einst` liegt in `#ablage`). Reihenfolge darin: Schnellstart (nur Vorlagen dieser
+  Übung, `data-vm`), Übungs-Einstellungen, Was erscheint, Takt & Ablauf; START klebt unten (`.startleiste`, sticky).
 - **`pine/`** — TradingView Pine-Script-Indikatoren. Eigener Kontext, eigene Regeln:
   siehe **`pine/CLAUDE.md`**, bevor dort etwas geändert wird.
 - **`fussball.html`** — „FC Koeppchen“: Tabelle, Ergebnisse und nächste Spiele der Jugend

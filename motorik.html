@@ -92,7 +92,26 @@
   #legende .regeln{font-size:15px;gap:2px;font-weight:600}
   #legende .lg .dot{width:14px;height:14px}
   #legende{border-radius:14px}
-  .modhint{color:var(--mut);font-size:14px;margin-top:10px}
+  .wrap{max-width:780px}
+  .schritt{color:var(--mut);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:18px 2px 8px}
+  .ueb{display:flex;align-items:center;gap:16px;width:100%;text-align:left;margin:10px 0 0;padding:18px 18px;border-radius:18px;
+       border:2px solid var(--line);background:linear-gradient(135deg,#1a1f28,#141820);color:var(--tx);cursor:pointer;font:inherit;transition:border-color .15s,transform .1s}
+  .ueb:hover{border-color:#3d4654}
+  .ueb:active{transform:scale(.99)}
+  .ueb .ico{flex:none;width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:36px;background:var(--mc,#24303d)}
+  .ueb .tx{flex:1;min-width:0}
+  .ueb .tx b{display:block;font-size:21px;margin-bottom:3px}
+  .ueb .tx .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--mc2,var(--acc));margin-bottom:5px}
+  .ueb .tx span.e{display:block;color:#b4bdc9;font-size:15px;line-height:1.45}
+  .ueb .pf{flex:none;font-size:22px;color:var(--mut);transition:transform .2s}
+  .ueb.on{border-color:var(--mc2,var(--acc));background:linear-gradient(135deg,#1d2633,#151b24);border-bottom-left-radius:6px;border-bottom-right-radius:6px}
+  .ueb.on .pf{transform:rotate(180deg);color:var(--mc2,var(--acc))}
+  .slot{border-left:3px solid var(--mc2,var(--acc));margin:0 0 4px 14px;padding:2px 0 4px 12px}
+  .slot:empty{display:none}
+  .slot .card{margin:10px 0}
+  .vcard{background:#141a22}
+  .startleiste{position:sticky;bottom:0;padding:10px 0 12px;background:linear-gradient(transparent,var(--bg) 30%)}
+  @media (max-width:520px){ .ueb{gap:12px;padding:14px} .ueb .ico{width:50px;height:50px;font-size:28px} .ueb .tx b{font-size:18px} .slot{margin-left:6px;padding-left:8px} }
 </style>
 </head>
 <body>
@@ -100,19 +119,47 @@
   <h1>MOTORIK</h1>
   <div class="sub">Visuelle Reize für Propriozeption und Sprünge. Einstellen, Start, Bildschirm zum Patienten.</div>
 
-  <div class="card">
-    <h2>Übung</h2>
-    <div class="chips gross" id="modi"></div>
-    <div class="modhint" id="modusHint"></div>
-  </div>
+  <div class="schritt">1 · Übung wählen</div>
+  <div id="modi"></div>
 
-  <div class="card">
-    <h2>Vorlage</h2>
+  <div id="einst">
+  <div class="card vcard">
+    <h2>Schnellstart</h2>
+    <div class="hint" style="margin:-4px 0 10px">Vorlage antippen — setzt alles unten passend, danach frei anpassen.</div>
     <div class="chips" id="vorlagen"></div>
   </div>
 
+  <div class="card" data-modi="sprung">
+    <h2>Ansage &amp; Absprung</h2>
+    <div class="hint" style="margin:-4px 0 8px">Ansage „3 – 2 – 1 – LOS“ mit Ton. Auf LOS springt der Patient ab, die Richtung erscheint erst dann — er kann nicht vorplanen.</div>
+    <div class="row"><label for="sBeats">Ansage zählt von</label><input type="number" id="sBeats" inputmode="decimal"><span class="unit"></span></div>
+    <div class="row"><label for="sBeatMs">Takt der Ansage</label><input type="number" id="sBeatMs" inputmode="decimal" step="50"><span class="unit">ms</span></div>
+    <div class="row"><label for="sVerz">Richtung erscheint nach LOS (negativ = vorher, z. B. 250 = in der Luft)</label><input type="number" id="sVerz" step="50"><span class="unit">ms</span></div>
+    <div class="row"><label for="sVorher">Anteil Sprünge mit Richtung schon vor der Ansage (Vergleich: angekündigt)</label><input type="number" id="sVorher" inputmode="decimal"><span class="unit">%</span></div>
+  </div>
+
+  <div class="card" data-modi="folge">
+    <h2>Folge</h2>
+    <div class="hint" style="margin:-4px 0 8px">Die Reize kommen nacheinander, dann „LOS“: der Patient führt die ganze Folge in der richtigen Reihenfolge aus. Danach kurz die Auflösung zum Abgleich.</div>
+    <div class="row"><label for="fLen">Länge der Folge</label><input type="number" id="fLen" inputmode="decimal"><span class="unit"></span></div>
+    <div class="row"><input type="checkbox" id="fSteigend"><label for="fSteigend">Jede Runde ein Reiz mehr</label></div>
+    <div class="row" id="fMaxRow"><label for="fMax">höchstens</label><input type="number" id="fMax" inputmode="decimal"><span class="unit"></span></div>
+    <div class="row"><label for="fAusf">Zeit zum Ausführen</label><input type="number" id="fAusf" inputmode="decimal"><span class="unit">s</span></div>
+    <div class="row"><input type="checkbox" id="fAufl"><label for="fAufl">Auflösung danach zeigen (4 s)</label></div>
+  </div>
+
+  <div class="card" data-modi="nback">
+    <h2>Symbole</h2>
+    <div class="hint" style="margin:-4px 0 8px">Symbole laufen nacheinander ab. Ist ein Symbol dasselbe wie das von <b>n Schritten vorher</b>, führt der Patient die Aktion aus.</div>
+    <div class="row"><label for="nN">n (wie viele zurück)</label><input type="number" id="nN" inputmode="decimal" min="1" max="4"><span class="unit"></span></div>
+    <div class="row"><label for="nSym">Anzahl verschiedener Symbole</label><input type="number" id="nSym" inputmode="decimal" min="3" max="10"><span class="unit"></span></div>
+    <div class="row"><label for="nZiel">Anteil Treffer</label><input type="number" id="nZiel" inputmode="decimal" min="10" max="60"><span class="unit">%</span></div>
+    <div class="row"><label for="nAktion">Aktion bei Treffer</label><input type="text" id="nAktion" maxlength="40" autocomplete="off"></div>
+    <div class="symbole" id="nVorschau"></div>
+  </div>
+
   <div class="card" data-modi="reize sprung folge">
-    <h2>Reize</h2>
+    <h2>Was erscheint</h2>
     <div class="hint" style="margin:-4px 0 10px">Mehrere Arten an = jeder Reiz ist zufällig eine davon.</div>
 
     <div class="typ" data-typ="farben">
@@ -166,37 +213,8 @@
     </div>
   </div>
 
-  <div class="card" data-modi="sprung">
-    <h2>Sprung-Kommando</h2>
-    <div class="hint" style="margin:-4px 0 8px">Ansage „3 – 2 – 1 – LOS“ mit Ton. Auf LOS springt der Patient ab, die Richtung erscheint erst dann — er kann nicht vorplanen.</div>
-    <div class="row"><label for="sBeats">Ansage zählt von</label><input type="number" id="sBeats" inputmode="decimal"><span class="unit"></span></div>
-    <div class="row"><label for="sBeatMs">Takt der Ansage</label><input type="number" id="sBeatMs" inputmode="decimal" step="50"><span class="unit">ms</span></div>
-    <div class="row"><label for="sVerz">Richtung erscheint nach LOS (negativ = vorher, z. B. 250 = in der Luft)</label><input type="number" id="sVerz" step="50"><span class="unit">ms</span></div>
-    <div class="row"><label for="sVorher">Anteil Sprünge mit Richtung schon vor der Ansage (Vergleich: angekündigt)</label><input type="number" id="sVorher" inputmode="decimal"><span class="unit">%</span></div>
-  </div>
-
-  <div class="card" data-modi="folge">
-    <h2>Folge merken</h2>
-    <div class="hint" style="margin:-4px 0 8px">Die Reize kommen nacheinander, dann „LOS“: der Patient führt die ganze Folge in der richtigen Reihenfolge aus. Danach kurz die Auflösung zum Abgleich.</div>
-    <div class="row"><label for="fLen">Länge der Folge</label><input type="number" id="fLen" inputmode="decimal"><span class="unit"></span></div>
-    <div class="row"><input type="checkbox" id="fSteigend"><label for="fSteigend">Jede Runde ein Reiz mehr</label></div>
-    <div class="row" id="fMaxRow"><label for="fMax">höchstens</label><input type="number" id="fMax" inputmode="decimal"><span class="unit"></span></div>
-    <div class="row"><label for="fAusf">Zeit zum Ausführen</label><input type="number" id="fAusf" inputmode="decimal"><span class="unit">s</span></div>
-    <div class="row"><input type="checkbox" id="fAufl"><label for="fAufl">Auflösung danach zeigen (4 s)</label></div>
-  </div>
-
-  <div class="card" data-modi="nback">
-    <h2>Symbol-Gedächtnis (N-Back)</h2>
-    <div class="hint" style="margin:-4px 0 8px">Symbole laufen nacheinander ab. Ist ein Symbol dasselbe wie das von <b>n Schritten vorher</b>, führt der Patient die Aktion aus.</div>
-    <div class="row"><label for="nN">n (wie viele zurück)</label><input type="number" id="nN" inputmode="decimal" min="1" max="4"><span class="unit"></span></div>
-    <div class="row"><label for="nSym">Anzahl verschiedener Symbole</label><input type="number" id="nSym" inputmode="decimal" min="3" max="10"><span class="unit"></span></div>
-    <div class="row"><label for="nZiel">Anteil Treffer</label><input type="number" id="nZiel" inputmode="decimal" min="10" max="60"><span class="unit">%</span></div>
-    <div class="row"><label for="nAktion">Aktion bei Treffer</label><input type="text" id="nAktion" maxlength="40" autocomplete="off"></div>
-    <div class="symbole" id="nVorschau"></div>
-  </div>
-
   <div class="card">
-    <h2>Takt</h2>
+    <h2>Takt &amp; Ablauf</h2>
     <div class="row"><label for="abMin" id="lab_abMin"></label><input type="number" id="abMin" inputmode="decimal" step="0.1"><span class="unit">s</span></div>
     <div class="row"><label for="abMax">bis (zufällig dazwischen)</label><input type="number" id="abMax" inputmode="decimal" step="0.1"><span class="unit">s</span></div>
     <div class="row"><label for="dauer" id="lab_dauer"></label><input type="number" id="dauer" inputmode="decimal" step="0.1"><span class="unit">s</span></div>
@@ -208,11 +226,16 @@
     <div class="warn" id="warn"></div>
   </div>
 
-  <button class="big" id="start">START</button>
-  <div class="hint" style="text-align:center;margin-top:8px">Während des Durchgangs: Leertaste oder Klick = Pause, Esc = Beenden.</div>
+  <div class="startleiste">
+    <button class="big" id="start">START</button>
+    <div class="hint" style="text-align:center;margin-top:6px">Während des Durchgangs: Leertaste oder Klick = Pause, Esc = Beenden.</div>
+  </div>
+  </div>
 
   <div class="foot">Motorik · Fassung <span id="fassung"></span></div>
 </div>
+
+<div id="ablage" hidden></div>
 
 <div id="stage">
   <div id="reiz"></div>
@@ -228,7 +251,7 @@
 
 <script>
 "use strict";
-const FASSUNG = "05.12.2026 c";
+const FASSUNG = "05.12.2026 d";
 const KEY = "motorik_v1";
 
 /* ===== Reiz-Bausteine ===== */
@@ -271,10 +294,14 @@ const RICHTUNGEN = [
 // Symbole fürs N-Back — gut unterscheidbar, alle als Emoji vorhanden
 const SYMBOLE = ["⚽","🏆","👟","🥅","🧤","📣","⏱️","🚩","🏀","🎯"];
 const MODI = [
-  {id:"reize",  name:"Reize",  hint:"Reize im Zufallstakt — Farben, Pfeile, Zahlen, Felder, Rechnen, dazu Stroop, Flanker, Gegenregel und Stopp-Reize."},
-  {id:"sprung", name:"Sprung-Kommando", hint:"„3 – 2 – 1 – LOS“: auf LOS abspringen, die Richtung kommt erst beim Absprung oder in der Luft (unvorhersehbare Landung)."},
-  {id:"folge",  name:"Folge merken", hint:"Eine Folge von Reizen merken und danach als Ganzes ausführen (Arbeitsgedächtnis)."},
-  {id:"nback",  name:"Symbol-Gedächtnis (N-Back)", hint:"Symbole laufen ab; gleich wie vor n Schritten = Aktion."},
+  {id:"reize",  name:"Reize", ico:"🎨", farbe:"#2b3f55", farbe2:"#4fb3ff", tag:"Reaktion · Hemmung · Dual-Task",
+   hint:"Im Zufallstakt erscheint ein Reiz — Farbe, Pfeil, Zahl, Feld oder Rechenaufgabe —, der Patient reagiert sofort. Schwerer mit Stroop, Flanker, Gegenregel und Stopp-Reizen."},
+  {id:"sprung", name:"Sprung-Kommando", ico:"🦘", farbe:"#4a3a1c", farbe2:"#ffb454", tag:"Unvorhersehbare Landung",
+   hint:"„3 – 2 – 1 – LOS“ mit Ton: auf LOS abspringen. Die Richtung erscheint erst beim Absprung oder in der Luft — vorplanen geht nicht."},
+  {id:"folge",  name:"Folge merken", ico:"🧠", farbe:"#3b2a52", farbe2:"#b98cff", tag:"Arbeitsgedächtnis",
+   hint:"Mehrere Reize nacheinander merken, auf LOS die ganze Folge ausführen. Jede Runde kann ein Reiz dazukommen; danach kurz die Auflösung."},
+  {id:"nback",  name:"Symbol-Gedächtnis", ico:"⚽", farbe:"#1f4430", farbe2:"#4cd98a", tag:"N-Back · Dual-Task",
+   hint:"Symbole laufen ab. Ist eines dasselbe wie n Schritte vorher, führt der Patient die Aktion aus — z. B. Ball kicken (3-Back nach Knöbel & Lautenbach)."},
 ];
 const AUS = {farben:false,pfeile:false,zahlen:false,felder:false,rechnen:false,nogo:false};
 
@@ -543,13 +570,17 @@ const LABELS = {
 };
 
 function chipsBauen(){
-  $("modi").innerHTML = MODI.map(m=>`<span class="chip" data-m="${m.id}">${m.name}</span>`).join("");
+  $("modi").innerHTML = MODI.map(m=>`<button class="ueb" data-m="${m.id}" style="--mc:${m.farbe};--mc2:${m.farbe2}">
+      <span class="ico">${m.ico}</span>
+      <span class="tx"><span class="tag">${m.tag}</span><b>${m.name}</b><span class="e">${m.hint}</span></span>
+      <span class="pf">▾</span></button>
+    <div class="slot" data-slot="${m.id}" style="--mc2:${m.farbe2}"></div>`).join("");
   $("s_farben").innerHTML = FARBEN.map(f=>`<span class="chip" data-f="${f.id}"><span class="dot" style="background:${f.c}"></span>${f.name}</span>`).join("");
   $("s_pfeile").innerHTML = PFEILE.map(f=>`<span class="chip" data-p="${f.id}" style="font-size:20px;padding:6px 16px">${f.name}</span>`).join("");
   $("s_pfeilArt").innerHTML = PFEIL_ARTEN.map(a=>`<span class="chip" data-pa="${a.id}">${a.name}</span>`).join("");
   $("s_rArt").innerHTML = R_ARTEN.map(a=>`<span class="chip" data-ra="${a.id}">${a.name}</span>`).join("");
   $("s_felder").innerHTML = FELDER.map(f=>`<span class="chip" data-fe="${f.id}">${f.name}</span>`).join("");
-  $("vorlagen").innerHTML = VORLAGEN.map((v,i)=>`<span class="chip" data-v="${i}">${v.name}</span>`).join("");
+  $("vorlagen").innerHTML = VORLAGEN.map((v,i)=>`<span class="chip" data-v="${i}" data-vm="${v.s.modus}">${v.name}</span>`).join("");
 }
 
 function richtungenBauen(){
@@ -564,8 +595,11 @@ function richtungenBauen(){
 
 function zeigen(){
   document.querySelectorAll("[data-modi]").forEach(el=>{ el.hidden = !el.dataset.modi.split(" ").includes(S.modus); });
-  document.querySelectorAll("[data-m]").forEach(el=>el.classList.toggle("on", S.modus===el.dataset.m));
-  $("modusHint").textContent = MODI.find(m=>m.id===S.modus).hint;
+  document.querySelectorAll("[data-m]").forEach(el=>el.classList.toggle("on", OFFEN && S.modus===el.dataset.m));
+  const slot = document.querySelector(`[data-slot="${OFFEN ? S.modus : ""}"]`);
+  if(slot){ if($("einst").parentNode!==slot) slot.appendChild($("einst")); }
+  else if($("einst").parentNode!==$("ablage")) $("ablage").appendChild($("einst"));
+  document.querySelectorAll("[data-vm]").forEach(el=>el.hidden = el.dataset.vm!==S.modus);
   for(const k in S.typen){ $("t_"+k).checked = S.typen[k]; document.querySelector(`.typ[data-typ="${k}"]`).classList.toggle("off", !S.typen[k]); }
   document.querySelectorAll("[data-f]").forEach(el=>el.classList.toggle("on", S.farben.includes(el.dataset.f)));
   document.querySelectorAll("[data-p]").forEach(el=>el.classList.toggle("on", S.pfeile.includes(el.dataset.p)));
@@ -590,6 +624,14 @@ function zeigen(){
 function umschalten(liste, id){ const i = liste.indexOf(id); if(i<0) liste.push(id); else liste.splice(i,1); }
 
 document.addEventListener("click", e=>{
+  const u = e.target.closest(".ueb");
+  if(u){
+    const neu = u.dataset.m;
+    if(neu===S.modus) OFFEN = !OFFEN; else { S.modus = neu; OFFEN = true; }
+    persist(); zeigen();
+    if(OFFEN) u.scrollIntoView({behavior:"smooth", block:"start"});
+    return;
+  }
   const c = e.target.closest(".chip"); if(!c) return;
   const d = c.dataset;
   if(d.m) S.modus = d.m;
@@ -862,6 +904,7 @@ document.addEventListener("visibilitychange", ()=>{
   if(!document.hidden && L.an) wachHalten();
 });
 
+let OFFEN = true;
 chipsBauen(); zeigen();
 $("fassung").textContent = FASSUNG;
 </script>

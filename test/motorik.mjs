@@ -2,7 +2,7 @@
 import fs from "node:fs";
 const html = fs.readFileSync(new URL("../motorik.html", import.meta.url), "utf8");
 const a = html.indexOf("/* ===== Reiz-Bausteine"), b = html.indexOf("/* ===== Ende Logik");
-const code = html.slice(a, b) + "\nreturn {SYMBOLE, sanitize, pool, naechsterReiz, nbackNaechster, istZiel, legende, pruefen, VORLAGEN};";
+const code = html.slice(a, b) + "\nreturn {SYMBOLE, FARBEN, sanitize, pool, naechsterReiz, nbackNaechster, istZiel, legende, regeln, pruefen, VORLAGEN, VORLAGE_BASIS, AUS, folgeNeu, folgeLaenge, folgeEreignisse, sprungEreignisse};";
 const M = new Function(code)();
 let fehler = 0;
 const ok = (b, t)=>{ if(!b){ fehler++; console.log("✗", t); } };
@@ -57,9 +57,105 @@ for(const n of [1,2,3,4]) for(const nSym of [3,6,10]){
   ok(M.pruefen(t).some(w=>w.includes("Richtung")), "Warnung bei unvollständiger Zuordnung fehlt");
 }
 
+// Stroop: Wort ≠ Farbe im eingestellten Anteil, sonst Wort = Farbe; nur gewählte Farben
+{
+  const s = M.sanitize({typen:{farben:true}, farben:["rot","blau","gelb"], stroop:true, stroopPct:75});
+  const rnd = zufall(11); let ink = 0, n = 0, letzter = null;
+  for(let i=0;i<4000;i++){
+    const r = M.naechsterReiz(s, letzter, rnd); letzter = r; n++;
+    ok(r.art==="stroop", "Stroop: falsche Art "+r.art);
+    ok(s.farben.includes(r.farbe) && s.farben.includes(r.wort), "Stroop: fremde Farbe");
+    if(r.wort!==r.farbe) ink++;
+  }
+  ok(Math.abs(ink/n-0.75) < 0.04, `Stroop-Anteil ${(ink/n).toFixed(3)} statt 0,75`);
+  // „nie zweimal“ gilt für die Schriftfarbe (die zählt), nicht für das Wort
+  const t = M.sanitize({typen:{farben:true}, farben:["rot","blau"], stroop:true}); let l = null, dopp = 0;
+  for(let i=0;i<500;i++){ const r = M.naechsterReiz(t, l, rnd); if(l && l.farbe===r.farbe) dopp++; l = r; }
+  ok(dopp===0, "Stroop: Schriftfarbe zweimal hintereinander");
+}
+
+// Flanker und Gegenregel
+{
+  const f = M.sanitize({typen:{pfeile:true}, pfeile:["l","r"], pfeilArt:"flanker", flankerPct:40});
+  const g = M.sanitize({typen:{pfeile:true}, pfeile:["l","r"], pfeilArt:"gegen", gegenPct:30});
+  const rnd = zufall(5); let a = 0, b = 0, lf = null, lg = null;
+  for(let i=0;i<4000;i++){
+    const x = M.naechsterReiz(f, lf, rnd); lf = x; ok(x.art==="flanker" && ["l","r"].includes(x.pfeil), "Flanker kaputt"); if(x.anders) a++;
+    const y = M.naechsterReiz(g, lg, rnd); lg = y; ok(y.art==="gegen", "Gegenregel kaputt"); if(y.gegen) b++;
+  }
+  ok(Math.abs(a/4000-0.4) < 0.04, `Flanker-Anteil ${a/4000}`);
+  ok(Math.abs(b/4000-0.3) < 0.04, `Gegen-Anteil ${b/4000}`);
+}
+
+// Rechnen: Aufgabe stimmt, Ergebnis im Bereich, gerade/ungerade richtig, beides kommt vor
+for(const rArt of ["zahl","plus"]){
+  const s = M.sanitize({typen:{rechnen:true}, rArt, rMax:12});
+  const rnd = zufall(9); let l = null, gerade = 0;
+  for(let i=0;i<3000;i++){
+    const r = M.naechsterReiz(s, l, rnd);
+    ok(r.art==="rechnen", "Rechnen: falsche Art");
+    const wert = r.text.split("+").reduce((x,y)=>x+Number(y),0);
+    ok(wert===r.wert, `Rechnen: ${r.text} ≠ ${r.wert}`);
+    ok(r.wert>=1 && r.wert<=12, `Rechnen: ${r.wert} außerhalb`);
+    if(rArt==="plus") ok(r.text.split("+").every(x=>Number(x)>=1), "Rechnen: Summand 0");
+    ok(r.gerade === (r.wert%2===0), "Rechnen: gerade falsch");
+    if(l) ok(l.text!==r.text, "Rechnen: zweimal dieselbe Aufgabe");
+    if(r.gerade) gerade++; l = r;
+  }
+  ok(gerade>1200 && gerade<1800, `Rechnen ${rArt}: gerade ${gerade}/3000`);
+}
+
+// Folge merken: Länge, kein direktes Doppel, nur einfache Arten, Zeitplan
+{
+  const s = M.sanitize({modus:"folge", typen:{farben:true, rechnen:true, nogo:true}, farben:["rot","blau"], stroop:true, fLen:3, fSteigend:true, fMax:5});
+  ok(M.pool(s).every(r=>r.art==="farbe"), "Folge: Rechnen im Pool");
+  ok([0,1,2,3,4].map(r=>M.folgeLaenge(s,r)).join()==="3,4,5,5,5", "Folge: Länge steigt falsch");
+  ok(M.folgeLaenge({...s, fSteigend:false}, 4)===3, "Folge: Länge fest falsch");
+  const rnd = zufall(21);
+  for(let k=0;k<300;k++){
+    const f = M.folgeNeu(s, 5, rnd);
+    ok(f.length===5, "Folge: Länge");
+    ok(f.every(r=>r.art==="farbe"), "Folge: Stroop/Stopp in der Folge");
+    for(let i=1;i<f.length;i++) ok(f[i].id!==f[i-1].id, "Folge: direktes Doppel");
+  }
+  const ev = M.folgeEreignisse({...s, dauer:1, fAusf:5, fAufl:true}, 3);
+  const zeig = ev.filter(e=>e.was==="zeig").map(e=>e.t);
+  ok(zeig.join()==="0,1300,2600", "Folge: Zeigezeiten "+zeig);
+  const los = ev.find(e=>e.was==="los");
+  ok(los.t===3*1300+300 && los.rest===5, "Folge: LOS falsch");
+  ok(ev.filter(e=>e.was==="tick").length===4, "Folge: Sekunden-Ticks");
+  ok(ev.find(e=>e.was==="aufl").t===los.t+5000 && ev.at(-1).was==="ende" && ev.at(-1).t===los.t+9000, "Folge: Auflösung/Ende");
+  for(let i=1;i<ev.length;i++) ok(ev[i].t>=ev[i-1].t, "Folge: Zeitplan nicht sortiert");
+}
+
+// Sprung-Kommando: Ansage gleichmäßig, Richtung genau sVerz nach LOS, auch negativ
+for(const sVerz of [0, 250, -300]) for(const vorher of [false, true]){
+  const s = M.sanitize({modus:"sprung", typen:{pfeile:true}, sBeats:3, sBeatMs:700, sVerz, dauer:1.5});
+  const ev = M.sprungEreignisse(s, vorher);
+  const beats = ev.filter(e=>e.was==="beat");
+  ok(beats.map(e=>e.k).join()==="3,2,1", "Sprung: Ansage-Reihenfolge");
+  for(let i=1;i<beats.length;i++) ok(beats[i].t-beats[i-1].t===700, "Sprung: Takt");
+  const los = ev.find(e=>e.was==="los"), reiz = ev.find(e=>e.was==="reiz");
+  ok(los.t - beats.at(-1).t === 700, "Sprung: LOS nicht im Takt");
+  ok(reiz.t - los.t === sVerz, `Sprung: Richtung ${reiz.t-los.t} statt ${sVerz}`);
+  ok(ev.find(e=>e.was==="weg").t - reiz.t === 1500, "Sprung: Sichtdauer");
+  ok(!!ev.find(e=>e.was==="zeigen") === vorher, "Sprung: angekündigt falsch");
+  if(vorher) ok(beats[0].t >= 2000, "Sprung: angekündigt überlappt Ansage");
+  for(let i=1;i<ev.length;i++) ok(ev[i].t>=ev[i-1].t, "Sprung: Zeitplan nicht sortiert");
+  if(sVerz===0) ok(ev.indexOf(los) < ev.indexOf(reiz), "Sprung: LOS nach Richtung");
+}
+ok(M.sanitize({sBeats:3, sBeatMs:700, sVerz:-99999}).sVerz === -2100, "Sprung: sVerz nicht begrenzt");
+
+// Regeln erscheinen zu den Varianten
+{
+  const r = M.regeln(M.sanitize({typen:{farben:true, pfeile:true, rechnen:true, nogo:true}, stroop:true, pfeilArt:"gegen"})).join("|");
+  ok(/SCHRIFTFARBE/.test(r) && /Rahmen/.test(r) && /ungerade/.test(r) && /✋/.test(r), "Regeln unvollständig: "+r);
+  ok(!/SCHRIFTFARBE/.test(M.regeln(M.sanitize({modus:"folge", typen:{farben:true}, stroop:true})).join()), "Folge zeigt Stroop-Regel");
+}
+
 // Vorlagen laufen durch sanitize ohne Warnung über fehlende Reize
 for(const v of M.VORLAGEN){
-  const s = M.sanitize({...v.s, typen: v.s.typen ? {farben:false,pfeile:false,zahlen:false,felder:false,nogo:false, ...v.s.typen} : undefined});
+  const s = M.sanitize({...M.VORLAGE_BASIS, ...v.s, typen: v.s.typen ? {...M.AUS, ...v.s.typen} : undefined});
   ok(M.pool(s).length>0, `Vorlage „${v.name}“ hat keine Reize`);
   ok(!M.pruefen(s).length, `Vorlage „${v.name}“ warnt: ${M.pruefen(s)}`);
 }

@@ -55,6 +55,16 @@ Zehn voneinander unabhängige Dinge (eins davon nur noch als Umzugsseite) (Über
   sonst nie dasselbe wie n zurück und bei n ≥ 2 nie dasselbe wie direkt davor (wäre ein Schein-Treffer).
   Am Ende Auswertung: ganze Folge, Treffer rot markiert — zum Abgleich mit dem, was der Patient gemacht hat; die App
   erfasst keine Reaktionen. Derselbe Reiz zweimal hintereinander bei „bis zum nächsten“ → 250 ms leer dazwischen.
+  **Fassung c** (vom Nutzer, 5.12.2026, nach Recherche „1-4“): vier Übungen (`MODI`: reize, sprung, folge, nback).
+  **Sprung-Kommando**: Countdown-Schläge (`sBeats` × `sBeatMs`), dann LOS; Richtung erscheint `sVerz` ms nach LOS
+  (0 = mit LOS, > 0 = in der Luft, < 0 = vorher), optional schon vorher gezeigt (`sVorher`) — unvorhersehbare Landung.
+  `sprungEreignisse` ist reine Zeitachse. **Folge merken**: Folge zeigen, „LOS ▶“ mit Restzeit (`fAusf`), Auflösung
+  (`fAufl`, 4 s), Länge `fLen`, optional je Runde +1 bis `fMax`; am Ende alle Folgen zum Nachlesen. Nur einfache Reize
+  (kein Rechnen/Stopp/Stroop/Flanker). Pause mitten in einem Sprung/einer Folge → die Wiederholung startet neu.
+  **Hemmung** in Reize: Stroop (Farbwort in anderer Schriftfarbe, `stroopPct`, Schriftfarbe zählt), Pfeil-Arten
+  `einfach|flanker|gegen` (Flanker: nur der mittlere Pfeil zählt; Gegenregel: grüner Rahmen = mit, roter = gegen).
+  **Rechnen** (Dual-Task): Zahl oder Plus-Aufgabe bis `rMax`, gerade/ungerade → frei benannte Aktion (`rGerade`/`rUngerade`).
+  Vorlagen setzen `VORLAGE_BASIS` zurück, damit nichts von der vorigen hängen bleibt.
 - **`pine/`** — TradingView Pine-Script-Indikatoren. Eigener Kontext, eigene Regeln:
   siehe **`pine/CLAUDE.md`**, bevor dort etwas geändert wird.
 - **`fussball.html`** — „FC Koeppchen“: Tabelle, Ergebnisse und nächste Spiele der Jugend

@@ -1,6 +1,6 @@
 # panini-wm-2026
 
-Neun voneinander unabhängige Dinge (eins davon nur noch als Umzugsseite) (Übersicht für Menschen: `README.md`) liegen in diesem Repo, alle auf `main`:
+Zehn voneinander unabhängige Dinge (eins davon nur noch als Umzugsseite) (Übersicht für Menschen: `README.md`) liegen in diesem Repo, alle auf `main`:
 
 - **`panini*.html`** — Sticker-Tracker für die Panini WM 2026 (Emil, Leo, generisch).
   Reine Einzeldatei-Webapps, kein Build, kein Framework.
@@ -36,6 +36,14 @@ Neun voneinander unabhängige Dinge (eins davon nur noch als Umzugsseite) (Über
   an Beiträgen hat der Nutzer am 4.12. entfernt (Kongress lief mit Verspätung, nach Uhrzeit war sie falsch); der Reiter „Jetzt“ bleibt. Zeit in Europa/Zürich,
   Test mit `?jetzt=2026-12-04T11:10`. `wcspt-sw.js` = Service Worker nur für diese Seite (offline). **Neue PDF-Fassung → Daten neu
   einlesen**, Merkliste-Schlüssel hängen an Tag|Raum|Zeit|Titelanfang (ändern sich Titel, sind Sterne weg). Am iPhone nicht ausprobiert.
+- **`motorik.html`** — Motor-Control-App für die Kinepraxis (vom Nutzer, 5.12.2026): visuelle Reize
+  im Vollbild während Propriozeptions- und Sprungübungen. Reizarten Farben (ganzer Bildschirm), Pfeile
+  (8 Richtungen), Zahlen 1–n, Felder (links/rechts, 4 Ecken, 3×3), optional Stopp-Reize ✋ (Go/No-Go, Anteil %).
+  Mehrere Arten an = je Reiz zufällig eine Art, jede Art gleich oft (`naechsterReiz`). Takt: Abstand zufällig
+  zwischen min und max, Sichtdauer (0 = bis zum nächsten), Anzahl (0 = endlos), Countdown, optional Piepton
+  (Stopp tiefer). Vorlagen setzen Reize und Takt. Antippen = Pause (Leertaste am Computer), Wake Lock,
+  Vollbild wo möglich (iPhone kann es nicht). Speicher `motorik_v1`. Logik zwischen `Reiz-Bausteine` und
+  `Ende Logik` fasst kein DOM an. `FASSUNG` bei jeder Änderung hochzählen. Am Gerät nicht ausprobiert.
 - **`pine/`** — TradingView Pine-Script-Indikatoren. Eigener Kontext, eigene Regeln:
   siehe **`pine/CLAUDE.md`**, bevor dort etwas geändert wird.
 - **`fussball.html`** — „FC Koeppchen“: Tabelle, Ergebnisse und nächste Spiele der Jugend

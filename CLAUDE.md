@@ -44,7 +44,8 @@ Zehn voneinander unabhängige Dinge (eins davon nur noch als Umzugsseite) (Über
   (Stopp tiefer). Vorlagen setzen Reize und Takt. Antippen = Pause (Leertaste am Computer), Wake Lock,
   Vollbild wo möglich (iPhone kann es nicht). Speicher `motorik_v1`. Logik zwischen `Reiz-Bausteine` und
   `Ende Logik` fasst kein DOM an (Test: `node test/motorik.mjs`, mit Gegenprobe). `FASSUNG` bei jeder Änderung
-  hochzählen. Am Gerät nicht ausprobiert.
+  hochzählen. Läuft in der Praxis auf dem Arbeits-PC im Browser (vom Nutzer, 5.12.2026): Maus/Tastatur, Leertaste = Pause,
+  Esc = Beenden, Vollbild per Fullscreen-API. Am Gerät noch nicht ausprobiert.
   **Zwei Übungen** (`S.modus`, Fassung b, vom Nutzer nach einem Vortrag am WCSPT — Motor Learning Institute, Knöbel &
   Lautenbach 2023, 3-back im Fußball): **Reize** wie oben, dazu **Farbe → Richtung**: je gewählter Farbe eine Richtung
   (`S.richtung`, `RICHTUNGEN`: links/rechts/vorne/hinten/schräg), Zuordnung groß im Countdown und in der Pause,

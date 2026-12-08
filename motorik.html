@@ -276,7 +276,7 @@
 
 <script>
 "use strict";
-const FASSUNG = "08.12.2026 f";
+const FASSUNG = "08.12.2026 g";
 const KEY = "motorik_v1";
 
 /* ===== Reiz-Bausteine ===== */
@@ -347,12 +347,14 @@ const DEF = {
   sBeats:3, sBeatMs:700, sVerz:0, sVorher:0,
   fLen:3, fSteigend:true, fMax:6, fAusf:8, fAufl:true,
   nN:3, nSym:6, nZiel:30, nAktion:"Ball kicken",
-  abMin:2, abMax:4, dauer:0, anzahl:20, vorlauf:3,
+  abMin:2, abMax:4, dauer:0, anzahl:20, anzJe:{}, vorlauf:3,
   kArt:"kniebeuge", kHMin:0, kHMax:2, kTakt:2, kT2:true, kSprung:25, kWechsel:50,
   keineWdh:true, legendeImmer:false, ton:false,
 };
 
 // Eine Vorlage setzt die Reiz-Varianten zurück, sonst bliebe z. B. Stroop von vorher an.
+// Anzahl je Übung getrennt (S.anzJe); beim ersten Wechsel in eine Übung dieser Startwert, sonst DEF.anzahl
+const ANZ_START = {kniebeuge:6};   // vom Nutzer, Fassung 08.12.2026 g
 const VORLAGE_BASIS = {stroop:false, pfeilArt:"einfach", richtung:{}, sVerz:0, sVorher:0, kArt:"kniebeuge"};
 const VORLAGEN = [
   {name:"Proprio ruhig", s:{modus:"reize", typen:{farben:true}, farben:["rot","blau","gruen","gelb"], abMin:3, abMax:5, dauer:0, anzahl:20}},
@@ -372,12 +374,12 @@ const VORLAGEN = [
   {name:"Rechnen + Bein", s:{modus:"reize", typen:{rechnen:true}, rArt:"plus", rMax:12, rGerade:"linkes Bein", rUngerade:"rechtes Bein", abMin:4, abMax:5, dauer:0, anzahl:12, vorlauf:5}},
   {name:"Folge merken (Farben)", s:{modus:"folge", typen:{farben:true}, farben:["rot","blau","gelb","gruen"], richtung:{rot:"l", blau:"r", gelb:"v", gruen:"h"}, fLen:3, fSteigend:true, fMax:6, fAusf:8, fAufl:true, dauer:1, abMin:3, abMax:3, anzahl:6, vorlauf:6}},
   {name:"Folge merken (Felder)", s:{modus:"folge", typen:{felder:true}, felder:"4", fLen:3, fSteigend:true, fMax:6, fAusf:8, fAufl:true, dauer:1, abMin:3, abMax:3, anzahl:6, vorlauf:5}},
-  {name:"Kniebeuge + Halten", s:{modus:"kniebeuge", typen:{}, kHMin:0, kHMax:3, kTakt:2, kSprung:0, anzahl:12, vorlauf:5}},
-  {name:"Kniebeuge + Sprung", s:{modus:"kniebeuge", typen:{}, kHMin:0, kHMax:2, kTakt:2, kSprung:35, anzahl:12, vorlauf:5}},
-  {name:"Sprung in Farbrichtung", s:{modus:"kniebeuge", typen:{farben:true}, farben:["rot","blau","gelb","gruen"], richtung:{rot:"l", blau:"r", gelb:"v", gruen:"h"}, kHMin:0, kHMax:2, kTakt:2, kSprung:40, anzahl:12, vorlauf:6}},
-  {name:"Ausfallschritt + Halten", s:{modus:"kniebeuge", kArt:"lunge", typen:{}, kHMin:0, kHMax:3, kTakt:2, kSprung:0, anzahl:12, vorlauf:5}},
-  {name:"Ausfallschritt + Sprung", s:{modus:"kniebeuge", kArt:"lunge", typen:{}, kHMin:0, kHMax:2, kTakt:2, kSprung:35, kWechsel:0, anzahl:12, vorlauf:5}},
-  {name:"Ausfallschritt + Wechsel", s:{modus:"kniebeuge", kArt:"lunge", typen:{}, kHMin:0, kHMax:2, kTakt:2, kSprung:40, kWechsel:50, anzahl:12, vorlauf:5}},
+  {name:"Kniebeuge + Halten", s:{modus:"kniebeuge", typen:{}, kHMin:0, kHMax:3, kTakt:2, kSprung:0, anzahl:6, vorlauf:5}},
+  {name:"Kniebeuge + Sprung", s:{modus:"kniebeuge", typen:{}, kHMin:0, kHMax:2, kTakt:2, kSprung:35, anzahl:6, vorlauf:5}},
+  {name:"Sprung in Farbrichtung", s:{modus:"kniebeuge", typen:{farben:true}, farben:["rot","blau","gelb","gruen"], richtung:{rot:"l", blau:"r", gelb:"v", gruen:"h"}, kHMin:0, kHMax:2, kTakt:2, kSprung:40, anzahl:6, vorlauf:6}},
+  {name:"Ausfallschritt + Halten", s:{modus:"kniebeuge", kArt:"lunge", typen:{}, kHMin:0, kHMax:3, kTakt:2, kSprung:0, anzahl:6, vorlauf:5}},
+  {name:"Ausfallschritt + Sprung", s:{modus:"kniebeuge", kArt:"lunge", typen:{}, kHMin:0, kHMax:2, kTakt:2, kSprung:35, kWechsel:0, anzahl:6, vorlauf:5}},
+  {name:"Ausfallschritt + Wechsel", s:{modus:"kniebeuge", kArt:"lunge", typen:{}, kHMin:0, kHMax:2, kTakt:2, kSprung:40, kWechsel:50, anzahl:6, vorlauf:5}},
   {name:"3-Back Kick", s:{modus:"nback", nN:3, nSym:6, nZiel:30, nAktion:"Ball kicken", abMin:2.5, abMax:2.5, dauer:0, anzahl:20, vorlauf:5}},
   {name:"2-Back leicht", s:{modus:"nback", nN:2, nSym:5, nZiel:30, abMin:3, abMax:3, dauer:0, anzahl:20, vorlauf:5}},
 ];
@@ -433,6 +435,10 @@ function sanitize(s){
   if(o.abMax < o.abMin) o.abMax = o.abMin;
   o.dauer = num(s.dauer,0,60,o.dauer);
   o.anzahl = int(s.anzahl,0,999,o.anzahl);
+  if(s.anzJe && typeof s.anzJe==="object"){
+    for(const m of MODI) if(m.id in s.anzJe) o.anzJe[m.id] = int(s.anzJe[m.id],0,999,o.anzahl);
+  }
+  else if(o.modus in ANZ_START && "modus" in s) o.anzahl = ANZ_START[o.modus];   // alter Stand ohne anzJe: einmal mitziehen
   o.vorlauf = int(s.vorlauf,0,30,o.vorlauf);
   return o;
 }
@@ -710,21 +716,26 @@ function zeigen(){
   $("start").disabled = !ok; $("start").style.opacity = ok ? 1 : .4;
 }
 
+// Übung wechseln: Anzahl der alten merken, die der neuen holen
+function modusWechseln(s, neu){
+  s.anzJe[s.modus] = s.anzahl;
+  s.modus = neu;
+  s.anzahl = neu in s.anzJe ? s.anzJe[neu] : (ANZ_START[neu] ?? DEF.anzahl);
+}
 function umschalten(liste, id){ const i = liste.indexOf(id); if(i<0) liste.push(id); else liste.splice(i,1); }
 
 document.addEventListener("click", e=>{
   const u = e.target.closest(".ueb");
   if(u){
     const neu = u.dataset.m;
-    if(neu===S.modus) OFFEN = !OFFEN; else { S.modus = neu; OFFEN = true; }
+    if(neu===S.modus) OFFEN = !OFFEN; else { modusWechseln(S, neu); OFFEN = true; }
     persist(); zeigen();
     if(OFFEN) u.scrollIntoView({behavior:"smooth", block:"start"});
     return;
   }
   const c = e.target.closest(".chip"); if(!c) return;
   const d = c.dataset;
-  if(d.m) S.modus = d.m;
-  else if(d.f) umschalten(S.farben, d.f);
+  if(d.f) umschalten(S.farben, d.f);
   else if(d.p) umschalten(S.pfeile, d.p);
   else if(d.pa) S.pfeilArt = d.pa;
   else if(d.ra) S.rArt = d.ra;

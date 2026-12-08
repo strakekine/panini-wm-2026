@@ -68,7 +68,7 @@ Zehn voneinander unabhängige Dinge (eins davon nur noch als Umzugsseite) (Über
   **Fassung d** (vom Nutzer: „schöner, große Knöpfe je Übung mit Erklärung, darunter die Einstellungen“): vier große
   Übungsknöpfe (`MODI` mit `ico`, `tag`, `hint`, Farben) untereinander; die Einstellungen (`#einst`) werden per
   `appendChild` unter den gewählten Knopf gehängt (nicht neu gebaut, Felder bleiben), nochmal tippen klappt zu
-  (`OFFEN`, nicht gespeichert; zu = `#einst` liegt in `#ablage`). Reihenfolge darin: Schnellstart (nur Vorlagen dieser
+  (`OFFEN`, nicht gespeichert, beim Öffnen alle zu — vom Nutzer, Fassung 08.12.2026 e; zu = `#einst` liegt in `#ablage`). Reihenfolge darin: Schnellstart (nur Vorlagen dieser
   Übung, `data-vm`), Übungs-Einstellungen, Was erscheint, Takt & Ablauf; START klebt unten (`.startleiste`, sticky).
   **Fassung 08.12.2026 a — Kniebeuge & Sprung** (`modus:"kniebeuge"`, Idee vom Nutzer): Strichmännchen von der Seite
   (`figurSvg`: runter/hoch/sprung, mit Wort darunter) geben den Takt; eine Wiederholung = runter, 0…n ✋ (unten halten,

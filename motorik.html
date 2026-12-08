@@ -276,7 +276,7 @@
 
 <script>
 "use strict";
-const FASSUNG = "08.12.2026 d";
+const FASSUNG = "08.12.2026 e";
 const KEY = "motorik_v1";
 
 /* ===== Reiz-Bausteine ===== */
@@ -1046,7 +1046,7 @@ document.addEventListener("visibilitychange", ()=>{
   if(!document.hidden && L.an) wachHalten();
 });
 
-let OFFEN = true;
+let OFFEN = false;   // beim Öffnen sind alle Übungen zugeklappt (vom Nutzer)
 chipsBauen(); zeigen();
 $("fassung").textContent = FASSUNG;
 </script>

@@ -177,12 +177,18 @@ ok(M.sanitize({sBeats:3, sBeatMs:700, sVerz:-99999}).sVerz === -2100, "Sprung: s
         ok(ev[k].t>ev[k-1].t, "Kniebeuge: Zeiten nicht steigend");
         if(ev[k].was==="stopp" && ev[k-1].was==="stopp") ok(false, "Kniebeuge: zwei ✋ ohne Lücke");
       }
-      ok(ev.at(-1).t === 1200*(p.halt+2) + 250*Math.max(0,p.halt-1), "Kniebeuge: Gesamtdauer falsch");
+      ok(ev.at(-1).t === 1200*(p.halt+1) + (p.sprung ? 1000 : 1200) + 250*Math.max(0,p.halt-1), "Kniebeuge: Gesamtdauer falsch");
     }
     ok(Math.abs(spr/N*100 - pct) < 3, `Kniebeuge: Sprunganteil ${spr/N*100} statt ${pct}`);
     ok(halte.size === hMax-hMin+1, "Kniebeuge: nicht jede Haltezahl kommt vor");
   }
   ok(M.sanitize({kHMin:3, kHMax:1}).kHMax === 3, "Kniebeuge: kHMax < kHMin");
+  // Sprung und Wechsel stehen nur 1 s, Aufstehen den ganzen Takt; bei kurzem Takt nie länger als der Takt
+  for(const [kTakt, kArt, plan, soll] of [[2,"kniebeuge",{halt:1,sprung:true},1000],[2,"lunge",{halt:0,sprung:true,wechsel:true},1000],
+                                          [2,"kniebeuge",{halt:1,sprung:false},2000],[0.6,"kniebeuge",{halt:0,sprung:true},600]]){
+    const ev = M.kniebeugeEreignisse(M.sanitize({modus:"kniebeuge", kArt, kTakt}), plan);
+    ok(ev.at(-1).t - ev.at(-2).t === soll, `Kniebeuge: ${ev.at(-2).was} steht ${ev.at(-1).t - ev.at(-2).t} ms statt ${soll}`);
+  }
   ok(M.pool(M.sanitize({modus:"kniebeuge", typen:{}})).length===1, "Kniebeuge: ohne Farben kein Start");
   ok(/Farbe beim Sprung/.test(M.regeln(M.sanitize({modus:"kniebeuge", typen:{farben:true}, kSprung:30})).join()), "Kniebeuge: Farbregel fehlt");
 }

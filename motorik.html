@@ -276,7 +276,7 @@
 
 <script>
 "use strict";
-const FASSUNG = "08.12.2026 e";
+const FASSUNG = "08.12.2026 f";
 const KEY = "motorik_v1";
 
 /* ===== Reiz-Bausteine ===== */
@@ -565,6 +565,7 @@ function kniebeugePlan(s, rnd=Math.random){
   return {halt, sprung, wechsel, farbe};
 }
 const KNIE_LUECKE = 250;   // zwischen zwei ✋ kurz leer, sonst sieht man das zweite nicht
+const KNIE_SPRUNG_MS = 1000;   // Sprung/Wechsel nur 1 s zeigen (vom Nutzer), bei kürzerem Takt der Takt
 function kniebeugeEreignisse(s, plan){
   const T = Math.round(s.kTakt*1000), ev = [{t:0, was:"runter"}];
   let c = T;
@@ -572,7 +573,8 @@ function kniebeugeEreignisse(s, plan){
     if(i){ ev.push({t:c, was:"leer"}); c += KNIE_LUECKE; }
     ev.push({t:c, was:"stopp", i}); c += T;
   }
-  ev.push({t:c, was: plan.wechsel ? "wechsel" : plan.sprung ? "sprung" : "hoch", farbe: plan.farbe}); c += T;
+  ev.push({t:c, was: plan.wechsel ? "wechsel" : plan.sprung ? "sprung" : "hoch", farbe: plan.farbe});
+  c += plan.sprung ? Math.min(T, KNIE_SPRUNG_MS) : T;
   ev.push({t:c, was:"ende"});
   return ev;
 }

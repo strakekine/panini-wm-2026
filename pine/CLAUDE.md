@@ -24,6 +24,14 @@ Der Nutzer handelt hauptsächlich **Krypto auf D/W/M**, nicht intraday. Die Sign
 selben Ordner (`strategy_crypto_intraday.pine`, `indicator_crypto_intraday.pine`) sind auf
 15M–4H getunt und werden **nicht benutzt** — bei Zeitrahmen-Fragen nicht verwechseln.
 
+**Seit Ende 2026 sind Skripte im Free-Plan schreibgeschützt** (vom Nutzer am 08.12.2026 gesehen:
+„Ce script est en lecture seule. Upgradez votre abonnement pour modifier vos scripts et en
+enregistrer de nouveaux.“). Die gespeicherten Skripte laufen weiter, Änderungen am Code erreichen
+den Chart aber nicht mehr, solange der Nutzer kein Abo hat. Gespeicherte Namen in TV: Slot 1 =
+„Multi-Indicator“ (vermutet), Slot 2 = „MACD“ (am Screenshot bestätigt). Die Repo-Fassung von
+Slot 2 (Vorwoche auf M ausgeblendet) ist darum **neuer als die in TV**. Ersatz dort: in den
+Einstellungen „Vorwoche Hoch/Tief“ auf dem M-Chart von Hand abhaken.
+
 ## Leitprinzipien
 
 1. **Signalfrei.** Keine Buy/Sell-Labels, kein Score, keine `alertcondition`, keine

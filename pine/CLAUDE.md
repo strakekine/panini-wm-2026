@@ -77,6 +77,9 @@ vorgeschlagen. „Rtg" meint das **Histogramm**, nicht die MACD-Linie.
 
 **Preislevel per `force_overlay`** — Vorwoche H/T, Vormonat H/T, Jahres-Open. Default
 `Nur Zahl am rechten Rand`, ausdrücklich weil der Chart schon genug Linien trägt.
+Vorwoche wird auf dem M-Chart **ausgeblendet**, Vormonat über 1M (`lvlWeekOk`/`lvlMonthOk`,
+vom Nutzer, 08.12.2026: auf M stimmte die Vorwoche nicht). Kein Widerspruch zur Tabellenregel
+unten: dort wäre Ausgrauen ein Verlust auf dem D-Chart, hier ist der Wert auf M schlicht falsch.
 
 ## Pine-Fallstricke, die hier aufgetreten sind
 

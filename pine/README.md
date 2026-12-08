@@ -267,6 +267,11 @@ Beschriftung sitzt auf der richtigen Kurshöhe und nennt den Wert im Klartext
 (`Vorwoche H  62450.00`), liefert also dieselbe Information ohne einen einzigen zusätzlichen
 Strich. Alternativ `Linie + Zahl` oder `Nur Linie`.
 
+**Ausgeblendet, wo sie nicht stimmen können:** Die Vorwoche fehlt auf dem Monatschart, der
+Vormonat auf Charts über 1M (3M, 6M, 12M). Aus einer Monatskerze lässt sich die einzelne Woche
+nicht bestimmen, die Werte waren dort falsch. Anders als bei der Tabelle geht hier nichts
+Richtiges verloren, darum ausblenden statt Hinweis.
+
 Auf Vortages-Level wurde bewusst verzichtet — auf einem Tageschart wäre das die letzte Kerze.
 
 ### Die Tabelle im Pane

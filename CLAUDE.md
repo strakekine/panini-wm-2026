@@ -76,6 +76,12 @@ Zehn voneinander unabhängige Dinge (eins davon nur noch als Umzugsseite) (Über
   Aufstehen** — so kommt er nur aus der Hocke (vom Nutzer gefordert, Test prüft es). Jedes Zeichen `kTakt` s.
   Farben an = beim Sprung färbt sich der Bildschirm, Richtung aus `S.richtung` (Karte heißt dann „Farbe beim Sprung“,
   nur der Farben-Teil sichtbar). `kniebeugePlan`/`kniebeugeEreignisse` sind reine Logik. Ende: „n Kniebeugen, davon m mit Sprung“.
+  **Fassung 08.12.2026 b — Ausfallschritt** (vom Nutzer): Übung heißt jetzt „Kniebeuge & Ausfallschritt“, Haltung
+  `kArt` = kniebeuge|lunge (Chips oben in der Karte, `VORLAGE_BASIS` setzt kniebeuge). Im Ausfallschritt eigene Männchen
+  (runter, hoch in Schrittstellung, Sprung mit gegrätschten Beinen, WECHSEL mit ⇄-Pfeil) und zusätzlich der
+  **Wechselsprung** (Lunge-Switch: springen, anderes Bein nach vorn), `kWechsel` % **der Sprünge**; Wechsel nur im
+  Ausfallschritt und nur als Sprung (Test prüft beides, mit Gegenprobe). Farben gehen bei Sprung und Wechsel. Unten
+  steht „Ausfallschritt n / m“, Ende „… davon x mit Sprung (y mit Wechsel)“.
 - **`pine/`** — TradingView Pine-Script-Indikatoren. Eigener Kontext, eigene Regeln:
   siehe **`pine/CLAUDE.md`**, bevor dort etwas geändert wird.
 - **`fussball.html`** — „FC Koeppchen“: Tabelle, Ergebnisse und nächste Spiele der Jugend

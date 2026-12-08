@@ -161,13 +161,15 @@
   </div>
 
   <div class="card" data-modi="kniebeuge">
-    <h2>Kniebeuge</h2>
+    <h2>Haltung</h2>
+    <div class="chips gross" id="s_kArt" style="margin-bottom:12px"></div>
     <div class="kvor" id="kVorschau"></div>
-    <div class="row"><label for="kHMin">Halten unten — ✋-Zeichen pro Kniebeuge, mindestens</label><input type="number" id="kHMin" inputmode="decimal"><span class="unit"></span></div>
+    <div class="row"><label for="kHMin">Halten unten — ✋-Zeichen pro Wiederholung, mindestens</label><input type="number" id="kHMin" inputmode="decimal"><span class="unit"></span></div>
     <div class="row"><label for="kHMax">höchstens (zufällig dazwischen)</label><input type="number" id="kHMax" inputmode="decimal"><span class="unit"></span></div>
     <div class="row"><label for="kTakt">Dauer je Zeichen (runter, ✋, hoch)</label><input type="number" id="kTakt" inputmode="decimal" step="0.1"><span class="unit">s</span></div>
     <div class="row"><label for="kSprung">Anteil Sprünge statt Aufstehen</label><input type="number" id="kSprung" inputmode="decimal"><span class="unit">%</span></div>
-    <div class="hint">Gesprungen wird immer aus der Hocke — der Sprung ersetzt das Aufstehen. Schwerer: mehr ✋-Zeichen, längere Dauer, mehr Sprünge, Farben unten an.</div>
+    <div class="row" id="kWechselRow"><label for="kWechsel">davon Sprung mit Beinwechsel (Lunge-Switch)</label><input type="number" id="kWechsel" inputmode="decimal"><span class="unit">%</span></div>
+    <div class="hint">Gesprungen wird immer aus der unteren Position — der Sprung ersetzt das Aufstehen. Schwerer: mehr ✋-Zeichen, längere Dauer, mehr Sprünge, Farben unten an.</div>
   </div>
 
   <div class="card" data-modi="nback">
@@ -274,7 +276,7 @@
 
 <script>
 "use strict";
-const FASSUNG = "08.12.2026 a";
+const FASSUNG = "08.12.2026 b";
 const KEY = "motorik_v1";
 
 /* ===== Reiz-Bausteine ===== */
@@ -325,9 +327,10 @@ const MODI = [
    hint:"Mehrere Reize nacheinander merken, auf LOS die ganze Folge ausführen. Jede Runde kann ein Reiz dazukommen; danach kurz die Auflösung."},
   {id:"nback",  name:"Symbol-Gedächtnis", ico:"⚽", farbe:"#1f4430", farbe2:"#4cd98a", tag:"N-Back · Dual-Task",
    hint:"Symbole laufen ab. Ist eines dasselbe wie n Schritte vorher, führt der Patient die Aktion aus — z. B. Ball kicken (3-Back nach Knöbel & Lautenbach)."},
-  {id:"kniebeuge", name:"Kniebeuge & Sprung", ico:"🏋️", farbe:"#4a2230", farbe2:"#ff6b8b", tag:"Kraft · Halten · Landung",
-   hint:"Ein Männchen gibt den Takt: in die Hocke, ✋ = unten bleiben, aufstehen — oder statt aufstehen aus der Hocke springen. Mit Farben: beim Sprung in die Richtung der Farbe."},
+  {id:"kniebeuge", name:"Kniebeuge & Ausfallschritt", ico:"🏋️", farbe:"#4a2230", farbe2:"#ff6b8b", tag:"Kraft · Halten · Landung",
+   hint:"Ein Männchen gibt den Takt: runter, ✋ = unten bleiben, hoch — oder statt aufstehen aus der unteren Position springen. Im Ausfallschritt auch Sprung mit Beinwechsel; mit Farben in die Richtung der Farbe."},
 ];
+const K_ARTEN = [{id:"kniebeuge", name:"Kniebeuge"}, {id:"lunge", name:"Ausfallschritt"}];
 const AUS = {farben:false,pfeile:false,zahlen:false,felder:false,rechnen:false,nogo:false};
 
 const DEF = {
@@ -345,12 +348,12 @@ const DEF = {
   fLen:3, fSteigend:true, fMax:6, fAusf:8, fAufl:true,
   nN:3, nSym:6, nZiel:30, nAktion:"Ball kicken",
   abMin:2, abMax:4, dauer:0, anzahl:20, vorlauf:3,
-  kHMin:0, kHMax:2, kTakt:1.5, kSprung:25,
+  kArt:"kniebeuge", kHMin:0, kHMax:2, kTakt:1.5, kSprung:25, kWechsel:50,
   keineWdh:true, legendeImmer:false, ton:false,
 };
 
 // Eine Vorlage setzt die Reiz-Varianten zurück, sonst bliebe z. B. Stroop von vorher an.
-const VORLAGE_BASIS = {stroop:false, pfeilArt:"einfach", richtung:{}, sVerz:0, sVorher:0};
+const VORLAGE_BASIS = {stroop:false, pfeilArt:"einfach", richtung:{}, sVerz:0, sVorher:0, kArt:"kniebeuge"};
 const VORLAGEN = [
   {name:"Proprio ruhig", s:{modus:"reize", typen:{farben:true}, farben:["rot","blau","gruen","gelb"], abMin:3, abMax:5, dauer:0, anzahl:20}},
   {name:"Farbe → Richtung", s:{modus:"reize", typen:{farben:true}, farben:["rot","blau","gelb"], richtung:{rot:"l", blau:"r", gelb:"v"}, abMin:3, abMax:5, dauer:1.5, anzahl:15, vorlauf:5}},
@@ -372,6 +375,9 @@ const VORLAGEN = [
   {name:"Kniebeuge + Halten", s:{modus:"kniebeuge", typen:{}, kHMin:0, kHMax:3, kTakt:1.5, kSprung:0, anzahl:12, vorlauf:5}},
   {name:"Kniebeuge + Sprung", s:{modus:"kniebeuge", typen:{}, kHMin:0, kHMax:2, kTakt:1.5, kSprung:35, anzahl:12, vorlauf:5}},
   {name:"Sprung in Farbrichtung", s:{modus:"kniebeuge", typen:{farben:true}, farben:["rot","blau","gelb","gruen"], richtung:{rot:"l", blau:"r", gelb:"v", gruen:"h"}, kHMin:0, kHMax:2, kTakt:1.5, kSprung:40, anzahl:12, vorlauf:6}},
+  {name:"Ausfallschritt + Halten", s:{modus:"kniebeuge", kArt:"lunge", typen:{}, kHMin:0, kHMax:3, kTakt:1.5, kSprung:0, anzahl:12, vorlauf:5}},
+  {name:"Ausfallschritt + Sprung", s:{modus:"kniebeuge", kArt:"lunge", typen:{}, kHMin:0, kHMax:2, kTakt:1.5, kSprung:35, kWechsel:0, anzahl:12, vorlauf:5}},
+  {name:"Ausfallschritt + Wechsel", s:{modus:"kniebeuge", kArt:"lunge", typen:{}, kHMin:0, kHMax:2, kTakt:1.5, kSprung:40, kWechsel:50, anzahl:12, vorlauf:5}},
   {name:"3-Back Kick", s:{modus:"nback", nN:3, nSym:6, nZiel:30, nAktion:"Ball kicken", abMin:2.5, abMax:2.5, dauer:0, anzahl:20, vorlauf:5}},
   {name:"2-Back leicht", s:{modus:"nback", nN:2, nSym:5, nZiel:30, abMin:3, abMax:3, dauer:0, anzahl:20, vorlauf:5}},
 ];
@@ -417,6 +423,8 @@ function sanitize(s){
   o.kHMax = int(s.kHMax,o.kHMin,8,Math.max(o.kHMax,o.kHMin));
   o.kTakt = num(s.kTakt,0.5,6,o.kTakt);
   o.kSprung = num(s.kSprung,0,100,o.kSprung);
+  o.kWechsel = num(s.kWechsel,0,100,o.kWechsel);
+  if(K_ARTEN.some(a=>a.id===s.kArt)) o.kArt = s.kArt;
   o.abMin = num(s.abMin,0.3,60,o.abMin);
   o.abMax = num(s.abMax,0.3,60,o.abMax);
   if(o.abMax < o.abMin) o.abMax = o.abMin;
@@ -548,8 +556,10 @@ function sprungEreignisse(s, vorher){
 function kniebeugePlan(s, rnd=Math.random){
   const halt = s.kHMin + Math.floor(rnd()*(s.kHMax - s.kHMin + 1));
   const sprung = rnd()*100 < s.kSprung;
+  // Beinwechsel nur im Ausfallschritt — aus der Kniebeuge gibt es kein „anderes Bein vorn“
+  const wechsel = sprung && s.kArt==="lunge" && rnd()*100 < s.kWechsel;
   const farbe = sprung && s.typen.farben && s.farben.length ? s.farben[Math.floor(rnd()*s.farben.length)] : null;
-  return {halt, sprung, farbe};
+  return {halt, sprung, wechsel, farbe};
 }
 const KNIE_LUECKE = 250;   // zwischen zwei ✋ kurz leer, sonst sieht man das zweite nicht
 function kniebeugeEreignisse(s, plan){
@@ -559,7 +569,7 @@ function kniebeugeEreignisse(s, plan){
     if(i){ ev.push({t:c, was:"leer"}); c += KNIE_LUECKE; }
     ev.push({t:c, was:"stopp", i}); c += T;
   }
-  ev.push({t:c, was: plan.sprung ? "sprung" : "hoch", farbe: plan.farbe}); c += T;
+  ev.push({t:c, was: plan.wechsel ? "wechsel" : plan.sprung ? "sprung" : "hoch", farbe: plan.farbe}); c += T;
   ev.push({t:c, was:"ende"});
   return ev;
 }
@@ -576,7 +586,8 @@ function legende(s){
 function regeln(s){
   const r = [];
   if(s.modus==="kniebeuge"){
-    r.push("Männchen zeigt: runter · ✋ unten bleiben · hoch · aus der Hocke springen");
+    if(s.kArt==="lunge") r.push("Ausfallschritt — Männchen zeigt: runter · ✋ unten bleiben · hoch · springen · WECHSEL = springen und anderes Bein nach vorn");
+    else r.push("Männchen zeigt: runter · ✋ unten bleiben · hoch · aus der Hocke springen");
     if(s.typen.farben && s.kSprung>0) r.push("Farbe beim Sprung = Sprungrichtung, dort weitermachen");
     return r;
   }
@@ -626,7 +637,7 @@ function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e)
 const $ = id=>document.getElementById(id);
 const esc = t=>String(t).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const FELDER_NUM = ["zMax","nogoPct","stroopPct","flankerPct","gegenPct","rMax","sBeats","sBeatMs","sVerz","sVorher",
-                    "fLen","fMax","fAusf","nN","nSym","nZiel","kHMin","kHMax","kTakt","kSprung","abMin","abMax","dauer","anzahl","vorlauf"];
+                    "fLen","fMax","fAusf","nN","nSym","nZiel","kHMin","kHMax","kTakt","kSprung","kWechsel","abMin","abMax","dauer","anzahl","vorlauf"];
 const FELDER_TXT = ["nAktion","rGerade","rUngerade"];
 const HAKEN = ["stroop","fSteigend","fAufl","keineWdh","legendeImmer","ton"];
 const LABELS = {
@@ -648,7 +659,7 @@ function chipsBauen(){
   $("s_pfeilArt").innerHTML = PFEIL_ARTEN.map(a=>`<span class="chip" data-pa="${a.id}">${a.name}</span>`).join("");
   $("s_rArt").innerHTML = R_ARTEN.map(a=>`<span class="chip" data-ra="${a.id}">${a.name}</span>`).join("");
   $("s_felder").innerHTML = FELDER.map(f=>`<span class="chip" data-fe="${f.id}">${f.name}</span>`).join("");
-  $("kVorschau").innerHTML = kLegendeHtml();
+  $("s_kArt").innerHTML = K_ARTEN.map(a=>`<span class="chip" data-ka="${a.id}">${a.name}</span>`).join("");
   $("vorlagen").innerHTML = VORLAGEN.map((v,i)=>`<span class="chip" data-v="${i}" data-vm="${v.s.modus}">${v.name}</span>`).join("");
 }
 
@@ -679,6 +690,9 @@ function zeigen(){
   $("flankerRow").hidden = S.pfeilArt!=="flanker";
   $("gegenRow").hidden = S.pfeilArt!=="gegen";
   $("fMaxRow").hidden = !S.fSteigend;
+  document.querySelectorAll("[data-ka]").forEach(el=>el.classList.toggle("on", S.kArt===el.dataset.ka));
+  $("kWechselRow").hidden = S.kArt!=="lunge";
+  $("kVorschau").innerHTML = kLegendeHtml();
   $("reizeTitel").textContent = S.modus==="kniebeuge" ? "Farbe beim Sprung" : "Was erscheint";
   richtungenBauen();
   for(const k of FELDER_NUM.concat(FELDER_TXT)){ const el=$(k); if(document.activeElement!==el) el.value = S[k]; }
@@ -710,6 +724,7 @@ document.addEventListener("click", e=>{
   else if(d.pa) S.pfeilArt = d.pa;
   else if(d.ra) S.rArt = d.ra;
   else if(d.fe) S.felder = d.fe;
+  else if(d.ka) S.kArt = d.ka;
   else if(d.v){
     const v = VORLAGEN[+d.v].s;
     S = sanitize({...S, ...VORLAGE_BASIS, ...v, typen: v.typen ? {...AUS, ...v.typen} : S.typen});
@@ -745,26 +760,36 @@ function feldHtml(id){
   return `<div class="feld" style="${st};background:${FELD_FARBE}"></div>`;
 }
 // Strichmännchen von der Seite: steht, Hocke (90°), springt (in der Luft, Arme hoch)
-function figurSvg(art, farbe="#fff"){
+function figurSvg(art, farbe="#fff", haltung="kniebeuge"){
   const st = `fill="none" stroke="${farbe}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"`;
   const boden = `<line x1="18" y1="112" x2="82" y2="112" stroke="${farbe}" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>`;
   let k;
+  const flug = `<path stroke="${farbe}" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" d="M40 99 V108 M50 97 V108 M60 99 V108"/>`;
+  if(haltung==="lunge"){
+    if(art==="hoch") k = `<circle cx="50" cy="15" r="9" fill="${farbe}"/><path ${st} d="M50 27 V62 M50 62 L64 108 L74 108 M50 62 L38 102 L30 108 M50 32 L57 58"/>`;
+    else if(art==="runter") k = `<circle cx="50" cy="30" r="9" fill="${farbe}"/><path ${st} d="M50 42 V76 M50 76 L71 77 L71 108 L81 108 M50 76 L35 104 L22 106 M50 48 L58 63 L51 70"/>`;
+    else if(art==="sprung") k = `<circle cx="50" cy="14" r="9" fill="${farbe}"/><path ${st} d="M50 26 V58 M50 58 L67 68 L67 88 L76 88 M50 58 L37 80 L25 84 M50 31 L35 8 M50 31 L65 8"/>` + flug;
+    else k = `<circle cx="50" cy="14" r="9" fill="${farbe}"/><path ${st} d="M50 26 V58 M50 58 L60 74 L56 92 M50 58 L40 74 L44 92 M50 31 L35 8 M50 31 L65 8"/>`
+       + `<path fill="none" stroke="${farbe}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M26 102 H74 M32 96 L26 102 L32 108 M68 96 L74 102 L68 108"/>`;
+    return `<svg viewBox="0 0 100 120">${k}${boden}</svg>`;
+  }
   if(art==="hoch") k = `<circle cx="50" cy="15" r="9" fill="${farbe}"/><path ${st} d="M50 27 V64 M50 64 V86 L50 108 L60 108 M50 32 L58 58"/>`;
   else if(art==="runter") k = `<circle cx="55" cy="40" r="9" fill="${farbe}"/><path ${st} d="M50 51 L36 80 M36 80 L64 80 L56 108 L66 108 M48 56 L78 58"/>`;
   else k = `<circle cx="50" cy="16" r="9" fill="${farbe}"/><path ${st} d="M50 29 V62 M50 62 L62 77 L52 91 L61 93 M50 34 L35 11 M50 34 L65 11"/>`
      + `<path stroke="${farbe}" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" d="M40 99 V108 M50 97 V108 M60 99 V108"/>`;
   return `<svg viewBox="0 0 100 120">${k}${boden}</svg>`;
 }
-const KNIE_TEXT = {runter:"RUNTER", hoch:"HOCH", sprung:"SPRUNG"};
+const KNIE_TEXT = {runter:"RUNTER", hoch:"HOCH", sprung:"SPRUNG", wechsel:"WECHSEL ⇄"};
 function kLegendeHtml(){
-  return [["runter","runter"],["stopp","unten bleiben"],["hoch","aufstehen"],["sprung","springen"]]
-    .map(([a,t])=>`<span>${a==="stopp"?"<b>✋</b>":figurSvg(a)}${t}</span>`).join("");
+  const l = [["runter","runter"],["stopp","unten bleiben"],["hoch","aufstehen"],["sprung","springen"]];
+  if(S.kArt==="lunge") l.push(["wechsel","springen + Bein wechseln"]);
+  return l.map(([a,t])=>`<span>${a==="stopp"?"<b>✋</b>":figurSvg(a, "#fff", S.kArt)}${t}</span>`).join("");
 }
 function figurZeigen(art, farbe){
   const hell = farbe && ["gelb","weiss"].includes(farbe);
   const fg = hell ? "#111" : "#fff";
   $("stage").style.background = farbe ? farbeC(farbe) : "#000";
-  $("reiz").innerHTML = `<div class="figur" style="color:${fg}">${figurSvg(art, fg)}<div class="flab">${KNIE_TEXT[art]}</div></div>`;
+  $("reiz").innerHTML = `<div class="figur" style="color:${fg}">${figurSvg(art, fg, S.kArt)}<div class="flab">${KNIE_TEXT[art]}</div></div>`;
 }
 
 function reizZeigen(r){
@@ -839,9 +864,12 @@ function ablauf(ev, tun, i=0){
 
 const WORT = {reize:"Reiz", nback:"Symbol", sprung:"Sprung", folge:"Runde", kniebeuge:"Kniebeuge"};
 const MEHRZAHL = {reize:"Reize", nback:"Symbole", sprung:"Sprünge", folge:"Runden", kniebeuge:"Kniebeugen"};
+const wort = ()=> S.modus==="kniebeuge" && S.kArt==="lunge" ? "Ausfallschritt" : WORT[S.modus];
+const mehrzahl = ()=> S.modus==="kniebeuge" && S.kArt==="lunge" ? "Ausfallschritte" : MEHRZAHL[S.modus];
+const sprungZahl = ()=> S.modus!=="kniebeuge" ? "" : `, davon ${L.spruenge} mit Sprung${S.kArt==="lunge" ? ` (${L.wechsel} mit Wechsel)` : ""}`;
 function info(extra){
   const gesamt = S.anzahl ? ` / ${S.anzahl}` : "";
-  $("infoL").textContent = L.phase==="vorlauf" ? "" : `${WORT[S.modus]} ${L.n}${gesamt}${extra?" · "+extra:""}`;
+  $("infoL").textContent = L.phase==="vorlauf" ? "" : `${wort()} ${L.n}${gesamt}${extra?" · "+extra:""}`;
 }
 
 function countdown(k){
@@ -898,7 +926,7 @@ function sprungRep(){
 function kniebeugeRep(){
   if(fertig()){ ende(); return; }
   const plan = kniebeugePlan(S);
-  L.n++; L.phase = "reiz"; if(plan.sprung) L.spruenge++;
+  L.n++; L.phase = "reiz"; if(plan.sprung) L.spruenge++; if(plan.wechsel) L.wechsel++;
   info();
   ablauf(kniebeugeEreignisse(S, plan), e=>{
     if(e.was==="runter"){ figurZeigen("runter"); if(S.ton) piep(520); }
@@ -906,6 +934,7 @@ function kniebeugeRep(){
     else if(e.was==="leer") reizZeigen(null);
     else if(e.was==="hoch"){ figurZeigen("hoch"); info(); if(S.ton) piep(880); }
     else if(e.was==="sprung"){ figurZeigen("sprung", e.farbe); info("Sprung"); if(S.ton) piep(1100,160); }
+    else if(e.was==="wechsel"){ figurZeigen("wechsel", e.farbe); info("Wechsel"); if(S.ton){ piep(1100,90); setTimeout(()=>piep(1300,90),130); } }
     else if(e.was==="ende") kniebeugeRep();
   });
 }
@@ -943,7 +972,7 @@ function ende(){
   if(S.ton) piep(660,250);
   if(S.modus==="nback" || S.modus==="folge"){ reizZeigen(null); pauseAn(true); return; }
   grossText("✓");
-  $("infoL").textContent = `${L.n} ${MEHRZAHL[S.modus]}${S.modus==="kniebeuge"?`, davon ${L.spruenge} mit Sprung`:""} · ${dauerText((performance.now()-L.t0)/1000)}`;
+  $("infoL").textContent = `${L.n} ${mehrzahl()}${sprungZahl()} · ${dauerText((performance.now()-L.t0)/1000)}`;
   planen(1800, ()=>{ pauseAn(true); });
 }
 
@@ -958,7 +987,7 @@ function start(){
   if(!pool(S).length) return;
   if(S.ton && !AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
   if(AC && AC.state==="suspended") AC.resume();
-  Object.assign(L, {an:true, pause:false, n:0, spruenge:0, letzter:null, hist:[], folgen:[], t0:performance.now()});
+  Object.assign(L, {an:true, pause:false, n:0, spruenge:0, wechsel:0, letzter:null, hist:[], folgen:[], t0:performance.now()});
   $("stage").classList.remove("pause"); $("auswertung").innerHTML = "";
   document.body.classList.add("laeuft");
   vollbild(); wachHalten();
@@ -969,8 +998,8 @@ function pauseAn(zuEnde){
   if(!L.an) return;
   L.pause = true; L.rest = Math.max(0, L.faellig - performance.now()); clearTimeout(L.timer);
   const zu = zuEnde || L.phase==="ende";
-  let t = zu ? `Fertig · ${L.n} ${MEHRZAHL[S.modus]}${S.modus==="kniebeuge"?`, davon ${L.spruenge} mit Sprung`:""}`
-             : `Pause · ${WORT[S.modus]} ${L.n}${S.anzahl? " von "+S.anzahl : ""}`;
+  let t = zu ? `Fertig · ${L.n} ${mehrzahl()}${sprungZahl()}`
+             : `Pause · ${wort()} ${L.n}${S.anzahl? " von "+S.anzahl : ""}`;
   if(zu && S.modus==="nback"){
     const z = L.hist.filter((x,i)=>istZiel(L.hist,i,S.nN)).length;
     t = `Fertig · ${L.n} Symbole · ${z}× hätte es heißen müssen: ${esc(S.nAktion||"Aktion")}`;

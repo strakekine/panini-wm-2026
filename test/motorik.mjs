@@ -187,6 +187,30 @@ ok(M.sanitize({sBeats:3, sBeatMs:700, sVerz:-99999}).sVerz === -2100, "Sprung: s
   ok(/Farbe beim Sprung/.test(M.regeln(M.sanitize({modus:"kniebeuge", typen:{farben:true}, kSprung:30})).join()), "Kniebeuge: Farbregel fehlt");
 }
 
+// Ausfallschritt: Wechsel nur im Ausfallschritt und nur als Sprung, Anteil stimmt; Kniebeuge nie Wechsel
+{
+  const rnd = zufall(91);
+  for(const [kArt, sp, we] of [["lunge",50,50],["lunge",40,0],["lunge",100,100],["kniebeuge",100,100]]){
+    const s = M.sanitize({modus:"kniebeuge", kArt, typen:{}, kHMin:0, kHMax:2, kSprung:sp, kWechsel:we, kTakt:1});
+    ok(s.kArt===kArt, "Ausfallschritt: kArt nicht übernommen");
+    let spr=0, wch=0; const N=4000;
+    for(let i=0;i<N;i++){
+      const p = M.kniebeugePlan(s, rnd);
+      if(p.sprung) spr++; if(p.wechsel) wch++;
+      ok(!p.wechsel || p.sprung, "Ausfallschritt: Wechsel ohne Sprung");
+      const ev = M.kniebeugeEreignisse(s, p);
+      const auf = ev.findIndex(e=>["hoch","sprung","wechsel"].includes(e.was));
+      ok(auf>0 && ["runter","stopp"].includes(ev[auf-1].was), "Ausfallschritt: Sprung/Wechsel nicht aus der unteren Position");
+      ok((ev[auf].was==="wechsel")===p.wechsel, "Ausfallschritt: Wechsel-Ereignis falsch");
+    }
+    const sollW = kArt==="lunge" ? sp*we/100 : 0;
+    ok(Math.abs(wch/N*100 - sollW) < 3, `Ausfallschritt ${kArt}: Wechselanteil ${wch/N*100} statt ${sollW}`);
+    ok(Math.abs(spr/N*100 - sp) < 3, `Ausfallschritt ${kArt}: Sprunganteil ${spr/N*100} statt ${sp}`);
+  }
+  ok(M.sanitize({kArt:"quatsch"}).kArt==="kniebeuge", "Ausfallschritt: unbekannte Haltung durchgelassen");
+  ok(/WECHSEL/.test(M.regeln(M.sanitize({modus:"kniebeuge", kArt:"lunge"})).join()), "Ausfallschritt: Regel fehlt");
+}
+
 // Vorlagen laufen durch sanitize ohne Warnung über fehlende Reize
 for(const v of M.VORLAGEN){
   const s = M.sanitize({...M.VORLAGE_BASIS, ...v.s, typen: v.s.typen ? {...M.AUS, ...v.s.typen} : undefined});

@@ -276,7 +276,7 @@
 
 <script>
 "use strict";
-const FASSUNG = "08.12.2026 c";
+const FASSUNG = "08.12.2026 d";
 const KEY = "motorik_v1";
 
 /* ===== Reiz-Bausteine ===== */
@@ -348,7 +348,7 @@ const DEF = {
   fLen:3, fSteigend:true, fMax:6, fAusf:8, fAufl:true,
   nN:3, nSym:6, nZiel:30, nAktion:"Ball kicken",
   abMin:2, abMax:4, dauer:0, anzahl:20, vorlauf:3,
-  kArt:"kniebeuge", kHMin:0, kHMax:2, kTakt:1.5, kSprung:25, kWechsel:50,
+  kArt:"kniebeuge", kHMin:0, kHMax:2, kTakt:2, kT2:true, kSprung:25, kWechsel:50,
   keineWdh:true, legendeImmer:false, ton:false,
 };
 
@@ -372,12 +372,12 @@ const VORLAGEN = [
   {name:"Rechnen + Bein", s:{modus:"reize", typen:{rechnen:true}, rArt:"plus", rMax:12, rGerade:"linkes Bein", rUngerade:"rechtes Bein", abMin:4, abMax:5, dauer:0, anzahl:12, vorlauf:5}},
   {name:"Folge merken (Farben)", s:{modus:"folge", typen:{farben:true}, farben:["rot","blau","gelb","gruen"], richtung:{rot:"l", blau:"r", gelb:"v", gruen:"h"}, fLen:3, fSteigend:true, fMax:6, fAusf:8, fAufl:true, dauer:1, abMin:3, abMax:3, anzahl:6, vorlauf:6}},
   {name:"Folge merken (Felder)", s:{modus:"folge", typen:{felder:true}, felder:"4", fLen:3, fSteigend:true, fMax:6, fAusf:8, fAufl:true, dauer:1, abMin:3, abMax:3, anzahl:6, vorlauf:5}},
-  {name:"Kniebeuge + Halten", s:{modus:"kniebeuge", typen:{}, kHMin:0, kHMax:3, kTakt:1.5, kSprung:0, anzahl:12, vorlauf:5}},
-  {name:"Kniebeuge + Sprung", s:{modus:"kniebeuge", typen:{}, kHMin:0, kHMax:2, kTakt:1.5, kSprung:35, anzahl:12, vorlauf:5}},
-  {name:"Sprung in Farbrichtung", s:{modus:"kniebeuge", typen:{farben:true}, farben:["rot","blau","gelb","gruen"], richtung:{rot:"l", blau:"r", gelb:"v", gruen:"h"}, kHMin:0, kHMax:2, kTakt:1.5, kSprung:40, anzahl:12, vorlauf:6}},
-  {name:"Ausfallschritt + Halten", s:{modus:"kniebeuge", kArt:"lunge", typen:{}, kHMin:0, kHMax:3, kTakt:1.5, kSprung:0, anzahl:12, vorlauf:5}},
-  {name:"Ausfallschritt + Sprung", s:{modus:"kniebeuge", kArt:"lunge", typen:{}, kHMin:0, kHMax:2, kTakt:1.5, kSprung:35, kWechsel:0, anzahl:12, vorlauf:5}},
-  {name:"Ausfallschritt + Wechsel", s:{modus:"kniebeuge", kArt:"lunge", typen:{}, kHMin:0, kHMax:2, kTakt:1.5, kSprung:40, kWechsel:50, anzahl:12, vorlauf:5}},
+  {name:"Kniebeuge + Halten", s:{modus:"kniebeuge", typen:{}, kHMin:0, kHMax:3, kTakt:2, kSprung:0, anzahl:12, vorlauf:5}},
+  {name:"Kniebeuge + Sprung", s:{modus:"kniebeuge", typen:{}, kHMin:0, kHMax:2, kTakt:2, kSprung:35, anzahl:12, vorlauf:5}},
+  {name:"Sprung in Farbrichtung", s:{modus:"kniebeuge", typen:{farben:true}, farben:["rot","blau","gelb","gruen"], richtung:{rot:"l", blau:"r", gelb:"v", gruen:"h"}, kHMin:0, kHMax:2, kTakt:2, kSprung:40, anzahl:12, vorlauf:6}},
+  {name:"Ausfallschritt + Halten", s:{modus:"kniebeuge", kArt:"lunge", typen:{}, kHMin:0, kHMax:3, kTakt:2, kSprung:0, anzahl:12, vorlauf:5}},
+  {name:"Ausfallschritt + Sprung", s:{modus:"kniebeuge", kArt:"lunge", typen:{}, kHMin:0, kHMax:2, kTakt:2, kSprung:35, kWechsel:0, anzahl:12, vorlauf:5}},
+  {name:"Ausfallschritt + Wechsel", s:{modus:"kniebeuge", kArt:"lunge", typen:{}, kHMin:0, kHMax:2, kTakt:2, kSprung:40, kWechsel:50, anzahl:12, vorlauf:5}},
   {name:"3-Back Kick", s:{modus:"nback", nN:3, nSym:6, nZiel:30, nAktion:"Ball kicken", abMin:2.5, abMax:2.5, dauer:0, anzahl:20, vorlauf:5}},
   {name:"2-Back leicht", s:{modus:"nback", nN:2, nSym:5, nZiel:30, abMin:3, abMax:3, dauer:0, anzahl:20, vorlauf:5}},
 ];
@@ -422,6 +422,9 @@ function sanitize(s){
   o.kHMin = int(s.kHMin,0,6,o.kHMin);
   o.kHMax = int(s.kHMax,o.kHMin,8,Math.max(o.kHMax,o.kHMin));
   o.kTakt = num(s.kTakt,0.5,6,o.kTakt);
+  // Vorgabe war 1,5 s, seit Fassung 08.12.2026 d 2 s: gespeicherte 1,5 einmalig mitziehen
+  if(!s.kT2 && o.kTakt===1.5) o.kTakt = 2;
+  o.kT2 = true;
   o.kSprung = num(s.kSprung,0,100,o.kSprung);
   o.kWechsel = num(s.kWechsel,0,100,o.kWechsel);
   if(K_ARTEN.some(a=>a.id===s.kArt)) o.kArt = s.kArt;

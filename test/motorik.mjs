@@ -2,7 +2,7 @@
 import fs from "node:fs";
 const html = fs.readFileSync(new URL("../motorik.html", import.meta.url), "utf8");
 const a = html.indexOf("/* ===== Reiz-Bausteine"), b = html.indexOf("/* ===== Ende Logik");
-const code = html.slice(a, b) + "\nreturn {SYMBOLE, FARBEN, sanitize, pool, naechsterReiz, nbackNaechster, istZiel, legende, regeln, pruefen, VORLAGEN, VORLAGE_BASIS, AUS, folgeNeu, folgeLaenge, folgeEreignisse, sprungEreignisse};";
+const code = html.slice(a, b) + "\nreturn {SYMBOLE, FARBEN, sanitize, pool, naechsterReiz, nbackNaechster, istZiel, legende, regeln, pruefen, VORLAGEN, VORLAGE_BASIS, AUS, folgeNeu, folgeLaenge, folgeEreignisse, sprungEreignisse, kniebeugePlan, kniebeugeEreignisse};";
 const M = new Function(code)();
 let fehler = 0;
 const ok = (b, t)=>{ if(!b){ fehler++; console.log("✗", t); } };
@@ -151,6 +151,40 @@ ok(M.sanitize({sBeats:3, sBeatMs:700, sVerz:-99999}).sVerz === -2100, "Sprung: s
   const r = M.regeln(M.sanitize({typen:{farben:true, pfeile:true, rechnen:true, nogo:true}, stroop:true, pfeilArt:"gegen"})).join("|");
   ok(/SCHRIFTFARBE/.test(r) && /Rahmen/.test(r) && /ungerade/.test(r) && /✋/.test(r), "Regeln unvollständig: "+r);
   ok(!/SCHRIFTFARBE/.test(M.regeln(M.sanitize({modus:"folge", typen:{farben:true}, stroop:true})).join()), "Folge zeigt Stroop-Regel");
+}
+
+// Kniebeuge: Halten im Bereich, Sprung-Anteil, Sprung nur aus der Hocke, Farbe nur beim Sprung
+{
+  const rnd = zufall(77);
+  for(const [farben, pct, hMin, hMax] of [[false,25,0,2],[true,40,1,4],[true,0,0,0],[false,100,2,2]]){
+    const s = M.sanitize({modus:"kniebeuge", typen:{farben}, farben:["rot","blau","gelb"], kHMin:hMin, kHMax:hMax, kSprung:pct, kTakt:1.2});
+    let spr = 0; const N = 4000, halte = new Set();
+    for(let i=0;i<N;i++){
+      const p = M.kniebeugePlan(s, rnd);
+      halte.add(p.halt);
+      ok(p.halt>=hMin && p.halt<=hMax, `Kniebeuge: halt ${p.halt} außerhalb ${hMin}–${hMax}`);
+      if(p.sprung) spr++;
+      ok(!!p.farbe === (p.sprung && farben), "Kniebeuge: Farbe ohne Sprung oder Sprung ohne Farbe");
+      const ev = M.kniebeugeEreignisse(s, p);
+      ok(ev[0].was==="runter" && ev[0].t===0, "Kniebeuge: beginnt nicht mit runter");
+      ok(ev.at(-1).was==="ende", "Kniebeuge: kein Ende");
+      ok(ev.filter(e=>e.was==="stopp").length===p.halt, "Kniebeuge: Zahl der ✋ falsch");
+      const auf = ev.findIndex(e=>e.was==="hoch"||e.was==="sprung");
+      ok(auf>0 && ["runter","stopp"].includes(ev[auf-1].was), "Kniebeuge: Aufstehen/Sprung nicht aus der Hocke");
+      ok(ev.filter(e=>e.was==="hoch"||e.was==="sprung").length===1, "Kniebeuge: mehr als ein Aufstehen");
+      ok((ev[auf].was==="sprung")===p.sprung, "Kniebeuge: Sprung falsch");
+      for(let k=1;k<ev.length;k++){
+        ok(ev[k].t>ev[k-1].t, "Kniebeuge: Zeiten nicht steigend");
+        if(ev[k].was==="stopp" && ev[k-1].was==="stopp") ok(false, "Kniebeuge: zwei ✋ ohne Lücke");
+      }
+      ok(ev.at(-1).t === 1200*(p.halt+2) + 250*Math.max(0,p.halt-1), "Kniebeuge: Gesamtdauer falsch");
+    }
+    ok(Math.abs(spr/N*100 - pct) < 3, `Kniebeuge: Sprunganteil ${spr/N*100} statt ${pct}`);
+    ok(halte.size === hMax-hMin+1, "Kniebeuge: nicht jede Haltezahl kommt vor");
+  }
+  ok(M.sanitize({kHMin:3, kHMax:1}).kHMax === 3, "Kniebeuge: kHMax < kHMin");
+  ok(M.pool(M.sanitize({modus:"kniebeuge", typen:{}})).length===1, "Kniebeuge: ohne Farben kein Start");
+  ok(/Farbe beim Sprung/.test(M.regeln(M.sanitize({modus:"kniebeuge", typen:{farben:true}, kSprung:30})).join()), "Kniebeuge: Farbregel fehlt");
 }
 
 // Vorlagen laufen durch sanitize ohne Warnung über fehlende Reize

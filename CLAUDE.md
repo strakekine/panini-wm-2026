@@ -70,6 +70,12 @@ Zehn voneinander unabhängige Dinge (eins davon nur noch als Umzugsseite) (Über
   `appendChild` unter den gewählten Knopf gehängt (nicht neu gebaut, Felder bleiben), nochmal tippen klappt zu
   (`OFFEN`, nicht gespeichert; zu = `#einst` liegt in `#ablage`). Reihenfolge darin: Schnellstart (nur Vorlagen dieser
   Übung, `data-vm`), Übungs-Einstellungen, Was erscheint, Takt & Ablauf; START klebt unten (`.startleiste`, sticky).
+  **Fassung 08.12.2026 a — Kniebeuge & Sprung** (`modus:"kniebeuge"`, Idee vom Nutzer): Strichmännchen von der Seite
+  (`figurSvg`: runter/hoch/sprung, mit Wort darunter) geben den Takt; eine Wiederholung = runter, 0…n ✋ (unten halten,
+  `kHMin`–`kHMax`, zwischen zwei ✋ 250 ms leer), dann hoch **oder** Sprung (`kSprung` %). Der Sprung **ersetzt das
+  Aufstehen** — so kommt er nur aus der Hocke (vom Nutzer gefordert, Test prüft es). Jedes Zeichen `kTakt` s.
+  Farben an = beim Sprung färbt sich der Bildschirm, Richtung aus `S.richtung` (Karte heißt dann „Farbe beim Sprung“,
+  nur der Farben-Teil sichtbar). `kniebeugePlan`/`kniebeugeEreignisse` sind reine Logik. Ende: „n Kniebeugen, davon m mit Sprung“.
 - **`pine/`** — TradingView Pine-Script-Indikatoren. Eigener Kontext, eigene Regeln:
   siehe **`pine/CLAUDE.md`**, bevor dort etwas geändert wird.
 - **`fussball.html`** — „FC Koeppchen“: Tabelle, Ergebnisse und nächste Spiele der Jugend

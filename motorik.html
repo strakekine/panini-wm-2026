@@ -110,6 +110,18 @@
   .slot:empty{display:none}
   .slot .card{margin:10px 0}
   .vcard{background:#141a22}
+  #reiz .figur{display:flex;flex-direction:column;align-items:center;gap:1vmin}
+  #reiz .figur svg{width:min(62vh,70vw);height:min(62vh,70vw)}
+  #reiz .figur .flab{font-weight:800;font-size:max(28px,7vmin);letter-spacing:.05em}
+  .kvor,.kleg{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 6px}
+  .kvor span,.kleg span{display:flex;flex-direction:column;align-items:center;font-size:13px;color:var(--mut);min-width:64px}
+  .kvor svg{width:56px;height:56px}
+  .kvor b{font-size:40px;line-height:56px;font-weight:400}
+  .kleg{justify-content:center;gap:2vmin 5vmin}
+  .kleg span{font-size:max(15px,2.6vmin);color:#fff;font-weight:700}
+  #stage .kleg svg{width:max(60px,12vmin);height:max(60px,12vmin)}
+  .kleg b{font-size:max(48px,9.5vmin);line-height:max(60px,12vmin);font-weight:400}
+  #legende .kleg{display:none}
   .startleiste{position:sticky;bottom:0;padding:10px 0 12px;background:linear-gradient(transparent,var(--bg) 30%)}
   @media (max-width:520px){ .ueb{gap:12px;padding:14px} .ueb .ico{width:50px;height:50px;font-size:28px} .ueb .tx b{font-size:18px} .slot{margin-left:6px;padding-left:8px} }
 </style>
@@ -148,6 +160,16 @@
     <div class="row"><input type="checkbox" id="fAufl"><label for="fAufl">Auflösung danach zeigen (4 s)</label></div>
   </div>
 
+  <div class="card" data-modi="kniebeuge">
+    <h2>Kniebeuge</h2>
+    <div class="kvor" id="kVorschau"></div>
+    <div class="row"><label for="kHMin">Halten unten — ✋-Zeichen pro Kniebeuge, mindestens</label><input type="number" id="kHMin" inputmode="decimal"><span class="unit"></span></div>
+    <div class="row"><label for="kHMax">höchstens (zufällig dazwischen)</label><input type="number" id="kHMax" inputmode="decimal"><span class="unit"></span></div>
+    <div class="row"><label for="kTakt">Dauer je Zeichen (runter, ✋, hoch)</label><input type="number" id="kTakt" inputmode="decimal" step="0.1"><span class="unit">s</span></div>
+    <div class="row"><label for="kSprung">Anteil Sprünge statt Aufstehen</label><input type="number" id="kSprung" inputmode="decimal"><span class="unit">%</span></div>
+    <div class="hint">Gesprungen wird immer aus der Hocke — der Sprung ersetzt das Aufstehen. Schwerer: mehr ✋-Zeichen, längere Dauer, mehr Sprünge, Farben unten an.</div>
+  </div>
+
   <div class="card" data-modi="nback">
     <h2>Symbole</h2>
     <div class="hint" style="margin:-4px 0 8px">Symbole laufen nacheinander ab. Ist ein Symbol dasselbe wie das von <b>n Schritten vorher</b>, führt der Patient die Aktion aus.</div>
@@ -158,9 +180,10 @@
     <div class="symbole" id="nVorschau"></div>
   </div>
 
-  <div class="card" data-modi="reize sprung folge">
-    <h2>Was erscheint</h2>
-    <div class="hint" style="margin:-4px 0 10px">Mehrere Arten an = jeder Reiz ist zufällig eine davon.</div>
+  <div class="card" data-modi="reize sprung folge kniebeuge">
+    <h2 id="reizeTitel">Was erscheint</h2>
+    <div class="hint" style="margin:-4px 0 10px" data-modi="kniebeuge">Farben an = beim Sprung färbt sich der Bildschirm, der Patient springt in die Richtung dieser Farbe und macht dort weiter.</div>
+    <div class="hint" style="margin:-4px 0 10px" data-modi="reize sprung folge">Mehrere Arten an = jeder Reiz ist zufällig eine davon.</div>
 
     <div class="typ" data-typ="farben">
       <div class="row"><input type="checkbox" id="t_farben"><label for="t_farben"><b>Farben</b> — ganzer Bildschirm</label></div>
@@ -174,7 +197,7 @@
         </div>
       </div>
     </div>
-    <div class="typ" data-typ="pfeile">
+    <div class="typ" data-typ="pfeile" data-modi="reize sprung folge">
       <div class="row"><input type="checkbox" id="t_pfeile"><label for="t_pfeile"><b>Pfeile</b> — Richtung</label></div>
       <div class="sel">
         <div class="chips" id="s_pfeile"></div>
@@ -186,13 +209,13 @@
         </div>
       </div>
     </div>
-    <div class="typ" data-typ="zahlen">
+    <div class="typ" data-typ="zahlen" data-modi="reize sprung folge">
       <div class="row"><input type="checkbox" id="t_zahlen"><label for="t_zahlen"><b>Zahlen</b></label></div>
       <div class="sel">
         <div class="row"><label for="zMax">von 1 bis</label><input type="number" id="zMax" inputmode="decimal" min="2" max="9"><span class="unit"></span></div>
       </div>
     </div>
-    <div class="typ" data-typ="felder">
+    <div class="typ" data-typ="felder" data-modi="reize sprung folge">
       <div class="row"><input type="checkbox" id="t_felder"><label for="t_felder"><b>Felder</b> — eine Stelle leuchtet auf</label></div>
       <div class="sel chips" id="s_felder"></div>
     </div>
@@ -215,13 +238,13 @@
 
   <div class="card">
     <h2>Takt &amp; Ablauf</h2>
-    <div class="row"><label for="abMin" id="lab_abMin"></label><input type="number" id="abMin" inputmode="decimal" step="0.1"><span class="unit">s</span></div>
-    <div class="row"><label for="abMax">bis (zufällig dazwischen)</label><input type="number" id="abMax" inputmode="decimal" step="0.1"><span class="unit">s</span></div>
-    <div class="row"><label for="dauer" id="lab_dauer"></label><input type="number" id="dauer" inputmode="decimal" step="0.1"><span class="unit">s</span></div>
+    <div class="row" data-modi="reize sprung folge nback"><label for="abMin" id="lab_abMin"></label><input type="number" id="abMin" inputmode="decimal" step="0.1"><span class="unit">s</span></div>
+    <div class="row" data-modi="reize sprung folge nback"><label for="abMax">bis (zufällig dazwischen)</label><input type="number" id="abMax" inputmode="decimal" step="0.1"><span class="unit">s</span></div>
+    <div class="row" data-modi="reize sprung folge nback"><label for="dauer" id="lab_dauer"></label><input type="number" id="dauer" inputmode="decimal" step="0.1"><span class="unit">s</span></div>
     <div class="row"><label for="anzahl" id="lab_anzahl"></label><input type="number" id="anzahl" inputmode="decimal"><span class="unit"></span></div>
     <div class="row"><label for="vorlauf">Countdown vor dem Start (Regeln werden dabei gezeigt)</label><input type="number" id="vorlauf" inputmode="decimal"><span class="unit">s</span></div>
     <div class="row" data-modi="reize sprung"><input type="checkbox" id="keineWdh"><label for="keineWdh">Nie zweimal derselbe Reiz hintereinander</label></div>
-    <div class="row" data-modi="reize sprung folge"><input type="checkbox" id="legendeImmer"><label for="legendeImmer">Regeln/Zuordnung während der Übung klein oben zeigen</label></div>
+    <div class="row" data-modi="reize sprung folge kniebeuge"><input type="checkbox" id="legendeImmer"><label for="legendeImmer">Regeln/Zuordnung während der Übung klein oben zeigen</label></div>
     <div class="row"><input type="checkbox" id="ton"><label for="ton" id="lab_ton">Piepton bei jedem Reiz</label></div>
     <div class="warn" id="warn"></div>
   </div>
@@ -251,7 +274,7 @@
 
 <script>
 "use strict";
-const FASSUNG = "05.12.2026 d";
+const FASSUNG = "08.12.2026 a";
 const KEY = "motorik_v1";
 
 /* ===== Reiz-Bausteine ===== */
@@ -302,6 +325,8 @@ const MODI = [
    hint:"Mehrere Reize nacheinander merken, auf LOS die ganze Folge ausführen. Jede Runde kann ein Reiz dazukommen; danach kurz die Auflösung."},
   {id:"nback",  name:"Symbol-Gedächtnis", ico:"⚽", farbe:"#1f4430", farbe2:"#4cd98a", tag:"N-Back · Dual-Task",
    hint:"Symbole laufen ab. Ist eines dasselbe wie n Schritte vorher, führt der Patient die Aktion aus — z. B. Ball kicken (3-Back nach Knöbel & Lautenbach)."},
+  {id:"kniebeuge", name:"Kniebeuge & Sprung", ico:"🏋️", farbe:"#4a2230", farbe2:"#ff6b8b", tag:"Kraft · Halten · Landung",
+   hint:"Ein Männchen gibt den Takt: in die Hocke, ✋ = unten bleiben, aufstehen — oder statt aufstehen aus der Hocke springen. Mit Farben: beim Sprung in die Richtung der Farbe."},
 ];
 const AUS = {farben:false,pfeile:false,zahlen:false,felder:false,rechnen:false,nogo:false};
 
@@ -320,6 +345,7 @@ const DEF = {
   fLen:3, fSteigend:true, fMax:6, fAusf:8, fAufl:true,
   nN:3, nSym:6, nZiel:30, nAktion:"Ball kicken",
   abMin:2, abMax:4, dauer:0, anzahl:20, vorlauf:3,
+  kHMin:0, kHMax:2, kTakt:1.5, kSprung:25,
   keineWdh:true, legendeImmer:false, ton:false,
 };
 
@@ -343,6 +369,9 @@ const VORLAGEN = [
   {name:"Rechnen + Bein", s:{modus:"reize", typen:{rechnen:true}, rArt:"plus", rMax:12, rGerade:"linkes Bein", rUngerade:"rechtes Bein", abMin:4, abMax:5, dauer:0, anzahl:12, vorlauf:5}},
   {name:"Folge merken (Farben)", s:{modus:"folge", typen:{farben:true}, farben:["rot","blau","gelb","gruen"], richtung:{rot:"l", blau:"r", gelb:"v", gruen:"h"}, fLen:3, fSteigend:true, fMax:6, fAusf:8, fAufl:true, dauer:1, abMin:3, abMax:3, anzahl:6, vorlauf:6}},
   {name:"Folge merken (Felder)", s:{modus:"folge", typen:{felder:true}, felder:"4", fLen:3, fSteigend:true, fMax:6, fAusf:8, fAufl:true, dauer:1, abMin:3, abMax:3, anzahl:6, vorlauf:5}},
+  {name:"Kniebeuge + Halten", s:{modus:"kniebeuge", typen:{}, kHMin:0, kHMax:3, kTakt:1.5, kSprung:0, anzahl:12, vorlauf:5}},
+  {name:"Kniebeuge + Sprung", s:{modus:"kniebeuge", typen:{}, kHMin:0, kHMax:2, kTakt:1.5, kSprung:35, anzahl:12, vorlauf:5}},
+  {name:"Sprung in Farbrichtung", s:{modus:"kniebeuge", typen:{farben:true}, farben:["rot","blau","gelb","gruen"], richtung:{rot:"l", blau:"r", gelb:"v", gruen:"h"}, kHMin:0, kHMax:2, kTakt:1.5, kSprung:40, anzahl:12, vorlauf:6}},
   {name:"3-Back Kick", s:{modus:"nback", nN:3, nSym:6, nZiel:30, nAktion:"Ball kicken", abMin:2.5, abMax:2.5, dauer:0, anzahl:20, vorlauf:5}},
   {name:"2-Back leicht", s:{modus:"nback", nN:2, nSym:5, nZiel:30, abMin:3, abMax:3, dauer:0, anzahl:20, vorlauf:5}},
 ];
@@ -384,6 +413,10 @@ function sanitize(s){
   o.nSym = int(s.nSym,3,SYMBOLE.length,o.nSym);
   o.nZiel = num(s.nZiel,10,60,o.nZiel);
   o.nAktion = txt(s.nAktion,o.nAktion,40);
+  o.kHMin = int(s.kHMin,0,6,o.kHMin);
+  o.kHMax = int(s.kHMax,o.kHMin,8,Math.max(o.kHMax,o.kHMin));
+  o.kTakt = num(s.kTakt,0.5,6,o.kTakt);
+  o.kSprung = num(s.kSprung,0,100,o.kSprung);
   o.abMin = num(s.abMin,0.3,60,o.abMin);
   o.abMax = num(s.abMax,0.3,60,o.abMax);
   if(o.abMax < o.abMin) o.abMax = o.abMin;
@@ -398,6 +431,7 @@ function sanitize(s){
 function pool(s){
   const p = [];
   if(s.modus==="nback"){ for(let i=0;i<s.nSym;i++) p.push({art:"sym", id:SYMBOLE[i]}); return p; }
+  if(s.modus==="kniebeuge") return [{art:"knie", id:"*"}];
   if(s.typen.farben) for(const id of s.farben) p.push({art:"farbe", id});
   if(s.typen.pfeile) for(const id of s.pfeile) p.push({art:"pfeil", id});
   if(s.typen.zahlen) for(let i=1;i<=s.zMax;i++) p.push({art:"zahl", id:String(i)});
@@ -509,6 +543,27 @@ function sprungEreignisse(s, vorher){
   return ev.map((e,i)=>({...e,_i:i})).sort((a,b)=>a.t-b.t||a._i-b._i).map(({_i,...e})=>e);
 }
 
+// Kniebeuge: eine Wiederholung = runter, 0…n-mal ✋ (unten halten), dann hoch ODER Sprung.
+// Der Sprung ersetzt das Aufstehen — so kommt er nur aus der Hocke.
+function kniebeugePlan(s, rnd=Math.random){
+  const halt = s.kHMin + Math.floor(rnd()*(s.kHMax - s.kHMin + 1));
+  const sprung = rnd()*100 < s.kSprung;
+  const farbe = sprung && s.typen.farben && s.farben.length ? s.farben[Math.floor(rnd()*s.farben.length)] : null;
+  return {halt, sprung, farbe};
+}
+const KNIE_LUECKE = 250;   // zwischen zwei ✋ kurz leer, sonst sieht man das zweite nicht
+function kniebeugeEreignisse(s, plan){
+  const T = Math.round(s.kTakt*1000), ev = [{t:0, was:"runter"}];
+  let c = T;
+  for(let i=0;i<plan.halt;i++){
+    if(i){ ev.push({t:c, was:"leer"}); c += KNIE_LUECKE; }
+    ev.push({t:c, was:"stopp", i}); c += T;
+  }
+  ev.push({t:c, was: plan.sprung ? "sprung" : "hoch", farbe: plan.farbe}); c += T;
+  ev.push({t:c, was:"ende"});
+  return ev;
+}
+
 function abstand(s, rnd=Math.random){ return s.abMin + rnd()*(s.abMax - s.abMin); }
 
 // Zuordnung Farbe → Richtung, nur gewählte Farben mit Richtung
@@ -520,6 +575,11 @@ function legende(s){
 // Regeln als Text, für Countdown, Pause und die kleine Anzeige oben
 function regeln(s){
   const r = [];
+  if(s.modus==="kniebeuge"){
+    r.push("Männchen zeigt: runter · ✋ unten bleiben · hoch · aus der Hocke springen");
+    if(s.typen.farben && s.kSprung>0) r.push("Farbe beim Sprung = Sprungrichtung, dort weitermachen");
+    return r;
+  }
   if(s.modus==="nback"){ r.push(`Gleiches Symbol wie vor ${s.nN} ${s.nN===1?"Schritt":"Schritten"} → ${s.nAktion||"Aktion"}`); return r; }
   if(s.modus==="sprung") r.push(s.sVerz>0 ? "Auf LOS abspringen — die Richtung kommt in der Luft" : "Auf LOS abspringen — die Richtung kommt erst dann");
   if(s.modus==="folge") r.push("Folge merken — nach LOS alles der Reihe nach ausführen");
@@ -537,6 +597,13 @@ function pruefen(s){
   const w = [];
   if(s.modus==="nback"){
     if(s.dauer>0 && s.dauer>=s.abMin) w.push("Reiz sichtbar ist länger als der kürzeste Abstand — dann bleibt er einfach bis zum nächsten stehen.");
+    return w;
+  }
+  if(s.modus==="kniebeuge"){
+    if(s.typen.farben && !s.farben.length) w.push("Farben an, aber keine Farbe gewählt.");
+    if(s.typen.farben && s.kSprung===0) w.push("Sprung-Anteil 0 % — die Farben kommen nie.");
+    if(s.typen.farben && s.farben.some(id=>s.richtung[id]) && s.farben.some(id=>!s.richtung[id])) w.push("Nicht jede gewählte Farbe hat eine Richtung.");
+    if(s.typen.farben && s.farben.length && !s.farben.some(id=>s.richtung[id])) w.push("Den Farben ist keine Richtung zugeordnet — beim Sprung erscheint dann nur die Farbe.");
     return w;
   }
   if(!pool(s).length) w.push("Keine Reize gewählt — mindestens eine Art mit mindestens einem Reiz anhaken.");
@@ -559,13 +626,14 @@ function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e)
 const $ = id=>document.getElementById(id);
 const esc = t=>String(t).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const FELDER_NUM = ["zMax","nogoPct","stroopPct","flankerPct","gegenPct","rMax","sBeats","sBeatMs","sVerz","sVorher",
-                    "fLen","fMax","fAusf","nN","nSym","nZiel","abMin","abMax","dauer","anzahl","vorlauf"];
+                    "fLen","fMax","fAusf","nN","nSym","nZiel","kHMin","kHMax","kTakt","kSprung","abMin","abMax","dauer","anzahl","vorlauf"];
 const FELDER_TXT = ["nAktion","rGerade","rUngerade"];
 const HAKEN = ["stroop","fSteigend","fAufl","keineWdh","legendeImmer","ton"];
 const LABELS = {
   reize:  {abMin:"Abstand zwischen Reizen, von", dauer:"Reiz sichtbar (0 = bis zum nächsten)", anzahl:"Reize pro Durchgang (0 = ohne Ende)", ton:"Piepton bei jedem Reiz"},
   nback:  {abMin:"Abstand zwischen Symbolen, von", dauer:"Symbol sichtbar (0 = bis zum nächsten)", anzahl:"Symbole pro Durchgang (0 = ohne Ende)", ton:"Piepton bei jedem Symbol"},
   sprung: {abMin:"Pause zwischen Sprüngen, von", dauer:"Richtung sichtbar (0 = bis zur nächsten Ansage)", anzahl:"Sprünge pro Durchgang (0 = ohne Ende)", ton:"Ton bei der Ansage (empfohlen)"},
+  kniebeuge: {anzahl:"Kniebeugen pro Durchgang (0 = ohne Ende)", ton:"Piepton bei jedem Zeichen (Sprung höher, ✋ tiefer)"},
   folge:  {abMin:"Pause zwischen Runden, von", dauer:"Jeder Reiz der Folge sichtbar", anzahl:"Runden pro Durchgang (0 = ohne Ende)", ton:"Piepton bei jedem Reiz und bei LOS"},
 };
 
@@ -580,6 +648,7 @@ function chipsBauen(){
   $("s_pfeilArt").innerHTML = PFEIL_ARTEN.map(a=>`<span class="chip" data-pa="${a.id}">${a.name}</span>`).join("");
   $("s_rArt").innerHTML = R_ARTEN.map(a=>`<span class="chip" data-ra="${a.id}">${a.name}</span>`).join("");
   $("s_felder").innerHTML = FELDER.map(f=>`<span class="chip" data-fe="${f.id}">${f.name}</span>`).join("");
+  $("kVorschau").innerHTML = kLegendeHtml();
   $("vorlagen").innerHTML = VORLAGEN.map((v,i)=>`<span class="chip" data-v="${i}" data-vm="${v.s.modus}">${v.name}</span>`).join("");
 }
 
@@ -610,6 +679,7 @@ function zeigen(){
   $("flankerRow").hidden = S.pfeilArt!=="flanker";
   $("gegenRow").hidden = S.pfeilArt!=="gegen";
   $("fMaxRow").hidden = !S.fSteigend;
+  $("reizeTitel").textContent = S.modus==="kniebeuge" ? "Farbe beim Sprung" : "Was erscheint";
   richtungenBauen();
   for(const k of FELDER_NUM.concat(FELDER_TXT)){ const el=$(k); if(document.activeElement!==el) el.value = S[k]; }
   for(const k of HAKEN) $(k).checked = S[k];
@@ -674,6 +744,29 @@ function feldHtml(id){
   else { const r=Math.floor(i/3), c=i%3; st = `top:calc(${r}*33.333% + 1.5vmin);left:calc(${c}*33.333% + 1.5vmin);width:calc(33.333% - 3vmin);height:calc(33.333% - 3vmin)`; }
   return `<div class="feld" style="${st};background:${FELD_FARBE}"></div>`;
 }
+// Strichmännchen von der Seite: steht, Hocke (90°), springt (in der Luft, Arme hoch)
+function figurSvg(art, farbe="#fff"){
+  const st = `fill="none" stroke="${farbe}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"`;
+  const boden = `<line x1="18" y1="112" x2="82" y2="112" stroke="${farbe}" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>`;
+  let k;
+  if(art==="hoch") k = `<circle cx="50" cy="15" r="9" fill="${farbe}"/><path ${st} d="M50 27 V64 M50 64 V86 L50 108 L60 108 M50 32 L58 58"/>`;
+  else if(art==="runter") k = `<circle cx="55" cy="40" r="9" fill="${farbe}"/><path ${st} d="M50 51 L36 80 M36 80 L64 80 L56 108 L66 108 M48 56 L78 58"/>`;
+  else k = `<circle cx="50" cy="16" r="9" fill="${farbe}"/><path ${st} d="M50 29 V62 M50 62 L62 77 L52 91 L61 93 M50 34 L35 11 M50 34 L65 11"/>`
+     + `<path stroke="${farbe}" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" d="M40 99 V108 M50 97 V108 M60 99 V108"/>`;
+  return `<svg viewBox="0 0 100 120">${k}${boden}</svg>`;
+}
+const KNIE_TEXT = {runter:"RUNTER", hoch:"HOCH", sprung:"SPRUNG"};
+function kLegendeHtml(){
+  return [["runter","runter"],["stopp","unten bleiben"],["hoch","aufstehen"],["sprung","springen"]]
+    .map(([a,t])=>`<span>${a==="stopp"?"<b>✋</b>":figurSvg(a)}${t}</span>`).join("");
+}
+function figurZeigen(art, farbe){
+  const hell = farbe && ["gelb","weiss"].includes(farbe);
+  const fg = hell ? "#111" : "#fff";
+  $("stage").style.background = farbe ? farbeC(farbe) : "#000";
+  $("reiz").innerHTML = `<div class="figur" style="color:${fg}">${figurSvg(art, fg)}<div class="flab">${KNIE_TEXT[art]}</div></div>`;
+}
+
 function reizZeigen(r){
   const el = $("reiz"); const st = $("stage");
   st.style.background = "#000";
@@ -708,7 +801,8 @@ function legendeHtml(){
 }
 function aufgabeHtml(){
   const lg = legendeHtml(), rg = regeln(S);
-  return `<div class="regeln">${rg.map(t=>`<div>${esc(t)}</div>`).join("")}${lg?`<div class="lgross">${lg}</div>`:""}</div>`;
+  const kn = S.modus==="kniebeuge" ? `<div class="kleg">${kLegendeHtml()}</div>` : "";
+  return `<div class="regeln">${kn}${rg.map(t=>`<div>${esc(t)}</div>`).join("")}${lg?`<div class="lgross">${lg}</div>`:""}</div>`;
 }
 function countdownZeigen(k){
   $("stage").style.background="#000";
@@ -743,7 +837,8 @@ function ablauf(ev, tun, i=0){
   if(i+1 < ev.length) planen(ev[i+1].t - ev[i].t, ()=>ablauf(ev, tun, i+1));
 }
 
-const WORT = {reize:"Reiz", nback:"Symbol", sprung:"Sprung", folge:"Runde"};
+const WORT = {reize:"Reiz", nback:"Symbol", sprung:"Sprung", folge:"Runde", kniebeuge:"Kniebeuge"};
+const MEHRZAHL = {reize:"Reize", nback:"Symbole", sprung:"Sprünge", folge:"Runden", kniebeuge:"Kniebeugen"};
 function info(extra){
   const gesamt = S.anzahl ? ` / ${S.anzahl}` : "";
   $("infoL").textContent = L.phase==="vorlauf" ? "" : `${WORT[S.modus]} ${L.n}${gesamt}${extra?" · "+extra:""}`;
@@ -753,7 +848,7 @@ function countdown(k){
   L.phase = "vorlauf"; info(); legendeKlein(false);
   if(k<=0){
     reizZeigen(null); legendeKlein(S.legendeImmer && S.modus!=="nback");
-    planen(600, S.modus==="sprung" ? sprungRep : S.modus==="folge" ? folgeRunde : naechster); return;
+    planen(600, S.modus==="sprung" ? sprungRep : S.modus==="folge" ? folgeRunde : S.modus==="kniebeuge" ? kniebeugeRep : naechster); return;
   }
   countdownZeigen(k); if(S.ton && S.modus!=="sprung") piep(600,80);
   planen(1000, ()=>countdown(k-1));
@@ -800,6 +895,21 @@ function sprungRep(){
   });
 }
 
+function kniebeugeRep(){
+  if(fertig()){ ende(); return; }
+  const plan = kniebeugePlan(S);
+  L.n++; L.phase = "reiz"; if(plan.sprung) L.spruenge++;
+  info();
+  ablauf(kniebeugeEreignisse(S, plan), e=>{
+    if(e.was==="runter"){ figurZeigen("runter"); if(S.ton) piep(520); }
+    else if(e.was==="stopp"){ reizZeigen({art:"stopp"}); info("halten"); if(S.ton) piep(330); }
+    else if(e.was==="leer") reizZeigen(null);
+    else if(e.was==="hoch"){ figurZeigen("hoch"); info(); if(S.ton) piep(880); }
+    else if(e.was==="sprung"){ figurZeigen("sprung", e.farbe); info("Sprung"); if(S.ton) piep(1100,160); }
+    else if(e.was==="ende") kniebeugeRep();
+  });
+}
+
 function folgeRunde(){
   if(fertig()){ ende(); return; }
   const seq = folgeNeu(S, folgeLaenge(S, L.n));
@@ -833,7 +943,7 @@ function ende(){
   if(S.ton) piep(660,250);
   if(S.modus==="nback" || S.modus==="folge"){ reizZeigen(null); pauseAn(true); return; }
   grossText("✓");
-  $("infoL").textContent = `${L.n} ${S.modus==="sprung"?"Sprünge":"Reize"} · ${dauerText((performance.now()-L.t0)/1000)}`;
+  $("infoL").textContent = `${L.n} ${MEHRZAHL[S.modus]}${S.modus==="kniebeuge"?`, davon ${L.spruenge} mit Sprung`:""} · ${dauerText((performance.now()-L.t0)/1000)}`;
   planen(1800, ()=>{ pauseAn(true); });
 }
 
@@ -848,7 +958,7 @@ function start(){
   if(!pool(S).length) return;
   if(S.ton && !AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
   if(AC && AC.state==="suspended") AC.resume();
-  Object.assign(L, {an:true, pause:false, n:0, letzter:null, hist:[], folgen:[], t0:performance.now()});
+  Object.assign(L, {an:true, pause:false, n:0, spruenge:0, letzter:null, hist:[], folgen:[], t0:performance.now()});
   $("stage").classList.remove("pause"); $("auswertung").innerHTML = "";
   document.body.classList.add("laeuft");
   vollbild(); wachHalten();
@@ -859,7 +969,7 @@ function pauseAn(zuEnde){
   if(!L.an) return;
   L.pause = true; L.rest = Math.max(0, L.faellig - performance.now()); clearTimeout(L.timer);
   const zu = zuEnde || L.phase==="ende";
-  let t = zu ? `Fertig · ${L.n} ${WORT[S.modus]==="Runde"?"Runden":S.modus==="sprung"?"Sprünge":"Reize"}`
+  let t = zu ? `Fertig · ${L.n} ${MEHRZAHL[S.modus]}${S.modus==="kniebeuge"?`, davon ${L.spruenge} mit Sprung`:""}`
              : `Pause · ${WORT[S.modus]} ${L.n}${S.anzahl? " von "+S.anzahl : ""}`;
   if(zu && S.modus==="nback"){
     const z = L.hist.filter((x,i)=>istZiel(L.hist,i,S.nN)).length;

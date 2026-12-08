@@ -29,8 +29,17 @@ selben Ordner (`strategy_crypto_intraday.pine`, `indicator_crypto_intraday.pine`
 enregistrer de nouveaux.“). Die gespeicherten Skripte laufen weiter, Änderungen am Code erreichen
 den Chart aber nicht mehr, solange der Nutzer kein Abo hat. Gespeicherte Namen in TV: Slot 1 =
 „Multi-Indicator“ (vermutet), Slot 2 = „MACD“ (am Screenshot bestätigt). Die Repo-Fassung von
-Slot 2 (Vorwoche auf M ausgeblendet) ist darum **neuer als die in TV**. Ersatz dort: in den
-Einstellungen „Vorwoche Hoch/Tief“ auf dem M-Chart von Hand abhaken.
+Slot 2 (Vorwoche auf M ausgeblendet) ist darum **neuer als die in TV**. Free-Plan erlaubt **nur noch 1 gespeichertes
+Skript** (vom Nutzer bestätigt, er hat sechs → alle schreibgeschützt; auch „Speichern unter“ und
+ungespeichert auf den Chart legen gehen nicht). **Entscheidung des Nutzers (08.12.2026): alles so
+lassen.** Kein Abo, kein Zusammenlegen beider Indikatoren in ein Skript (angeboten: overlay=false +
+`force_overlay` für das ganze Overlay, unsicher bei `fill()`; abgelehnt). Die Vorwoche auf dem
+M-Chart liest er einfach nicht (Haken abwählen hilft nicht: Einstellungen gelten je Chart, nicht
+je Zeitrahmen, „Visibilité“ blendet nur den ganzen Indikator aus). **Codeänderungen haben damit
+derzeit keinen Weg in TV** — vor neuen Änderungen daran erinnern. Kommt ein Abo oder der Umbau auf
+ein Skript: zuerst Code von „Confluence Dashboard“ und „Confluence Trend Engine v1“ sichern (nicht
+im Repo), Liste in TV: Confluence Buy/Sell Signal Indicator, Confluence Dashboard, Confluence Trend
+Engine v1, MACD, Multi-Indicator, RSI.
 
 ## Leitprinzipien
 

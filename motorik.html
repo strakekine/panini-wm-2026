@@ -125,6 +125,10 @@
   .startleiste{position:sticky;bottom:0;padding:10px 0 12px;background:linear-gradient(transparent,var(--bg) 30%)}
   /* Tests Sprunggelenk */
   .tcard h2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .fteil{font-size:15px;margin:14px 0 4px;color:var(--tx)}
+  .fq{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px;padding:5px 0;border-bottom:1px solid var(--line)}
+  .fq .fn{font-size:14px;flex:1 1 220px}
+  .fq .chip{min-width:38px;justify-content:center;padding:5px 9px}
   .tcard h2 .terg{text-transform:none;letter-spacing:0;font-weight:400}
   .tcard details{margin:-2px 0 10px}
   .tcard summary{color:var(--acc);cursor:pointer;font-size:14px}
@@ -394,7 +398,7 @@
 
 <script>
 "use strict";
-const FASSUNG = "10.12.2026 b";
+const FASSUNG = "10.12.2026 c";
 const KEY = "motorik_v1";
 
 /* ===== Reiz-Bausteine ===== */
@@ -448,7 +452,7 @@ const MODI = [
   {id:"kniebeuge", name:"Kniebeuge & Ausfallschritt", ico:"🏋️", farbe:"#4a2230", farbe2:"#ff6b8b", tag:"Kraft · Halten · Landung",
    hint:"Ein Männchen gibt den Takt: runter, ✋ = unten bleiben, hoch — oder statt aufstehen aus der unteren Position springen. Im Ausfallschritt auch Sprung mit Beinwechsel; mit Farben in die Richtung der Farbe."},
   {id:"tests", name:"Tests Sprunggelenk", ico:"🦶", farbe:"#1d3f45", farbe2:"#3fd0c9", tag:"Testbatterie · gesund gegen verletzt",
-   hint:"Single Leg Stance, SEBT, Side Hop, Figure of 8 und die Fragebögen FAAM und ALR-RSI. Beide Seiten eintragen — die App rechnet den Seitenvergleich (LSI) und zeigt eine Übersicht zum Drucken."},
+   hint:"Single Leg Stance, SEBT, Side Hop, Figure of 8 und der Fragebogen FAAM. Beide Seiten eintragen — die App rechnet den Seitenvergleich (LSI) und zeigt eine Übersicht zum Drucken."},
   {id:"rumpf", name:"Rumpfkrafttest", ico:"🧱", farbe:"#3d3a1c", farbe2:"#e6d14a", tag:"Swiss Olympic · ventral, lateral, dorsal",
    hint:"Stoppuhr mit Metronom-Ton und Verwarnungs-Zähler für die drei Rumpfketten. Bewertung genügend / mittel / ungenügend nach Swiss Olympic, Vergleich mit dem Vortest und eine Übersicht zum Drucken."},
   {id:"acl", name:"Tests Kreuzband", ico:"🦵", farbe:"#45261d", farbe2:"#ff8f5c", tag:"Return to Sport · gesund gegen verletzt",
@@ -784,13 +788,29 @@ function lsi(g, v, kleinerBesser){
   if(g===null || v===null || g<=0 || v<=0) return null;
   return kleinerBesser ? g/v*100 : v/g*100;
 }
-function faamProzent(punkte, fragen){ const p = zahl(punkte), n = zahl(fragen); return (p!==null && n) ? Math.min(100, p/(n*4)*100) : null; }
-function rsiProzent(summe){ const x = zahl(summe); return x===null ? null : Math.min(100, x/1.2); }
+// FAAM nach der Vorlage vom Nutzer (Van Swearingen, englisch): 21 Fragen Alltag, 7 Fragen Sport, 4…0, N/A zählt nicht
+const FAAM_ADL = ["Standing","Walking on even ground","Walking on even ground without shoes","Walking up hills","Walking down hills",
+  "Going up stairs","Going down stairs","Walking on uneven ground","Stepping up and down curbs","Squatting","Coming up on your toes",
+  "Walking initially","Walking 5 minutes or less","Walking approximately 10 minutes","Walking 15 minutes or greater",
+  "Home responsibilities","Activities of daily living","Personal care","Light to moderate work (standing, walking)",
+  "Heavy work (push/pulling, climbing, carrying)","Recreational activities"];
+const FAAM_SPORT = ["Running","Jumping","Landing","Starting and stopping quickly","Cutting/lateral movements",
+  "Ability to perform activity with your normal technique","Ability to participate in your desired sport as long as you would like"];
+const FAAM_ANTW = [{w:"4", name:"No difficulty at all"}, {w:"3", name:"Slight difficulty"}, {w:"2", name:"Moderate difficulty"},
+  {w:"1", name:"Extreme difficulty"}, {w:"0", name:"Unable to do"}, {w:"na", name:"N/A"}];
+const FAAM_GESAMT = [{id:"normal", name:"Normal"}, {id:"fast", name:"Nearly normal"}, {id:"abnormal", name:"Abnormal"}, {id:"schwer", name:"Severely abnormal"}];
+// Summe, Anzahl gewerteter Antworten (ohne N/A), offene Fragen, Prozent = Summe ÷ (n × 4) × 100
+function faamWerte(antw){
+  const a = antw || [];
+  const gew = a.filter(x=>/^[0-4]$/.test(x)).map(Number);
+  const n = gew.length, sum = gew.reduce((x,y)=>x+y,0);
+  return {n, sum, na: a.filter(x=>x==="na").length, offen: a.filter(x=>x==="").length, prozent: n ? sum/(n*4)*100 : null};
+}
 function slsStufe(fehler){ return fehler===null ? "" : fehler===0 ? "keine" : fehler<=3 ? "1–3" : "mehr als 3"; }
 const T_DEF = {kuerzel:"", datum:"", seite:"rechts", sebtArt:"mittel",
   sls:{g:"", v:"", inst:""}, sebt:{bein:{g:"", v:""}, g:{ant:["","",""], pm:["","",""], pl:["","",""]}, v:{ant:["","",""], pm:["","",""], pl:["","",""]}, inst:""},
   side:{g:["",""], v:["",""], inst:""}, f8:{g:["",""], v:["",""], inst:""},
-  faam:{avqP:"", avqN:"21", spP:"", spN:"8"}, rsi:{sum:""}};
+  faam:{adl:Array(21).fill(""), sp:Array(7).fill(""), adlSelbst:"", spSelbst:"", gesamt:""}};
 function sanitizeT(t){
   const o = JSON.parse(JSON.stringify(T_DEF));
   if(!t || typeof t!=="object") return o;
@@ -809,8 +829,12 @@ function sanitizeT(t){
       for(const r of SEBT_RICHT) if(t.sebt[sd] && Array.isArray(t.sebt[sd][r.id])) o.sebt[sd][r.id] = [0,1,2].map(i=>s(t.sebt[sd][r.id][i]));
     }
   }
-  if(t.faam) for(const k of ["avqP","avqN","spP","spN"]) if(k in t.faam) o.faam[k] = s(t.faam[k]);
-  if(t.rsi) o.rsi.sum = s(t.rsi.sum);
+  if(t.faam){
+    const antw = v=> /^[0-4]$/.test(v) || v==="na" ? v : "";
+    for(const [k,n] of [["adl",21],["sp",7]]) if(Array.isArray(t.faam[k])) o.faam[k] = Array.from({length:n}, (_,i)=>antw(t.faam[k][i]));
+    for(const k of ["adlSelbst","spSelbst"]) o.faam[k] = s(t.faam[k]);
+    if(FAAM_GESAMT.some(g=>g.id===t.faam.gesamt)) o.faam.gesamt = t.faam.gesamt;
+  }
   return o;
 }
 // Übersicht: je Zeile Test, gesund, verletzt, Einheit, LSI (oder null), Instabilität
@@ -1369,6 +1393,9 @@ function uhrHtml(id){ return `<div class="uhrbox noprint"><span class="uhr" id="
   <span class="u" style="color:var(--mut)">Zeit eintragen bei</span><button class="tbtn" data-ufill="${id}" data-sd="g">gesund</button><button class="tbtn" data-ufill="${id}" data-sd="v">verletzt</button></div>`; }
 const QUELLE = t=>`<p style="font-size:12px">Quelle: ${t}</p>`;
 
+function faamFrage(teil, i, q){
+  return `<div class="fq"><span class="fn">${i+1}. ${q}</span><span class="chips">${FAAM_ANTW.map(x=>`<span class="chip" data-fq="${teil}.${i}" data-w="${x.w}" title="${x.name}">${x.w==="na"?"N/A":x.w}</span>`).join("")}</span></div>`;
+}
 function testKartenBauen(){
   const zwei = id=> ["g","v"].map(sd=>`<span class="tin">${feld(`${id}.${sd}.0`,"s")}${feld(`${id}.${sd}.1`,"s")}</span>`).join("");
   $("t_karten").innerHTML = `
@@ -1417,23 +1444,25 @@ function testKartenBauen(){
 
   <div class="card tcard"><h2>5 · Fragebogen FAAM <span id="t_erg_faam" class="terg"></span></h2>
     <details><summary>Auswertung</summary>
-      <p>Foot and Ankle Ability Measure, der Patient füllt ihn aus: 21 Fragen Alltag, 8 Fragen Sport, jeweils für die letzte Woche. Keine Schwierigkeit = 4, leicht = 3, mäßig = 2, stark = 1, unmöglich = 0. „Nicht zutreffend“ zählt nicht mit.</p>
-      <p>Eintragen: Summe der Punkte und Anzahl der beantworteten Fragen. Prozent = Punkte ÷ (Fragen × 4).</p>
-      ${QUELLE("Borloz et al. 2011, BMC Musculoskelet Disord 12:40")}</details>
-    <div class="tgrid" style="grid-template-columns:auto 1fr 1fr"><span></span><span class="kopf">Punkte</span><span class="kopf">beantwortete Fragen</span>
-      <span class="lab">Alltag (max. 84)</span><span class="tin">${feld("faam.avqP","")}</span><span class="tin">${feld("faam.avqN","von 21")}</span>
-      <span class="lab">Sport (max. 32)</span><span class="tin">${feld("faam.spP","")}</span><span class="tin">${feld("faam.spN","von 8")}</span></div></div>
-
-  <div class="card tcard"><h2>6 · Fragebogen ALR-RSI <span id="t_erg_rsi" class="terg"></span></h2>
-    <details><summary>Auswertung</summary>
-      <p>Ankle Ligament Reconstruction – Return to Sport after Injury: psychologische Bereitschaft für die Rückkehr zum Sport. 12 Fragen (Emotionen, Vertrauen in die Leistung, Risikoeinschätzung), jede 0 bis 10.</p>
-      <p>Eintragen: Summe der 12 Antworten (max. 120). Prozent = Summe ÷ 1,2.</p>
-      ${QUELLE("Ajaka et al. 2022, Sports Med Open, doi 10.1186/s40634-022-00463-1")}</details>
-    <div class="row"><label>Summe der 12 Antworten</label><span class="tin">${feld("rsi.sum","von 120")}</span></div></div>`;
+      <p>Foot and Ankle Ability Measure, englische Originalfassung (Van Swearingen), so wie in deiner Vorlage. Der Patient beantwortet jede Frage für die letzte Woche. Ist eine Tätigkeit durch etwas anderes als Fuß oder Sprunggelenk eingeschränkt: N/A.</p>
+      <p>Punkte: No difficulty 4 … Unable to do 0. Score = Summe ÷ (beantwortete Fragen × 4) × 100, N/A zählt nicht mit. Alltag 21 Fragen, Sport 7 Fragen. Die Selbsteinschätzungen 0–100 % und die Gesamtfrage gehen nicht in den Score ein.</p>
+      ${QUELLE("FAAM, © Dr. Jesse Van Swearingen; Martin et al. 2005, Foot Ankle Int 26:968–983")}</details>
+    <p class="hint" style="margin:0 0 4px">Because of your foot and ankle, how much difficulty do you have with:</p>
+    <p class="hint" style="margin:0 0 8px">4 = No difficulty at all · 3 = Slight difficulty · 2 = Moderate difficulty · 1 = Extreme difficulty · 0 = Unable to do · N/A = limited by something other than the foot or ankle</p>
+    <h3 class="fteil">Activities of Daily Living <span id="t_faam_adl" class="terg"></span></h3>
+    ${FAAM_ADL.map((q,i)=>faamFrage("adl", i, q)).join("")}
+    <div class="row"><label>Current level of function during usual activities of daily living (0–100, 100 = before the problem)</label><span class="tin">${feld("faam.adlSelbst","%",64)}</span></div>
+    <h3 class="fteil">Sports <span id="t_faam_sp" class="terg"></span></h3>
+    ${FAAM_SPORT.map((q,i)=>faamFrage("sp", i, q)).join("")}
+    <div class="row"><label>Current level of function during sports related activities (0–100)</label><span class="tin">${feld("faam.spSelbst","%",64)}</span></div>
+    <div class="row"><label>How would you rate your current level of function?</label><span class="chips">${FAAM_GESAMT.map(g=>`<span class="chip" data-fges="${g.id}">${g.name}</span>`).join("")}</span></div>
+    <div class="row noprint"><button class="tbtn" id="t_faamleer">Fragebogen leeren</button></div></div>`;
 }
 
 // abgerundet angezeigt, damit „90 %“ nie gelb ist (89,7 wäre gerundet 90)
 function lsiHtml(x){ return x===null ? "–" : `<span class="lsi ${lsiStufe(x)}">${Math.floor(x)} %</span>`; }
+// „74 % (62 von 84 Punkten, 21 Fragen)“
+function w2(w){ return w.prozent===null ? "" : `<b>${zf(w.prozent,0)} %</b> (${w.sum} von ${w.n*4} Punkten${w.na?`, ${w.na}× N/A`:""})`; }
 function testsAktualisieren(){
   document.querySelectorAll(".hg").forEach(el=>el.textContent = seiteG());
   document.querySelectorAll(".hv").forEach(el=>el.textContent = T.seite);
@@ -1447,17 +1476,22 @@ function testsAktualisieren(){
   const c = zeile("SEBT","Composite");
   $("t_erg_sebt").innerHTML = c.lsi!==null ? `Composite ${lsiHtml(c.lsi)}` : "";
   for(const [k,n] of [["side","Side Hop"],["f8","Figure of 8"]]){ const x = zeile(n); $("t_erg_"+k).innerHTML = x.lsi!==null ? lsiHtml(x.lsi) : ""; }
-  const fa = faamProzent(T.faam.avqP, T.faam.avqN), fs = faamProzent(T.faam.spP, T.faam.spN), rs = rsiProzent(T.rsi.sum);
-  $("t_erg_faam").innerHTML = (fa!==null||fs!==null) ? `Alltag <b>${zf(fa,0)} %</b> · Sport <b>${zf(fs,0)} %</b>` : "";
-  $("t_erg_rsi").innerHTML = rs!==null ? `<b>${zf(rs,0)} %</b>` : "";
+  document.querySelectorAll("[data-fq]").forEach(el=>{ const [k,i] = el.dataset.fq.split("."); el.classList.toggle("on", T.faam[k][i]===el.dataset.w); });
+  document.querySelectorAll("[data-fges]").forEach(el=>el.classList.toggle("on", T.faam.gesamt===el.dataset.fges));
+  const FA = faamWerte(T.faam.adl), FS = faamWerte(T.faam.sp), fa = FA.prozent, fs = FS.prozent;
+  const offenTxt = w=> w.offen ? ` · <span style="color:#ffc35c">${w.offen} offen</span>` : "";
+  $("t_faam_adl").innerHTML = `${w2(FA)}${offenTxt(FA)}`;
+  $("t_faam_sp").innerHTML = `${w2(FS)}${offenTxt(FS)}`;
+  $("t_erg_faam").innerHTML = (fa!==null||fs!==null) ? `Alltag <b>${zf(fa,0)} %</b> · Sport <b>${zf(fs,0)} %</b>${FA.offen+FS.offen ? ` · <span style="color:#ffc35c">${FA.offen+FS.offen} offen</span>` : ""}` : "";
   const inst = w=> w==="ja" ? "ja" : w==="nein" ? "nein" : "";
   $("t_uebersicht").innerHTML = `<h2>Übersicht ${T.kuerzel?"· "+esc(T.kuerzel):""} ${T.datum?"· "+T.datum.split("-").reverse().join("."):""}</h2>
     <table class="tueb"><tr><th>Test</th><th>gesund (${seiteG()})</th><th>verletzt (${T.seite})</th><th>Seitenvergleich</th><th>Instabil?</th></tr>
     ${z.map(x=>`<tr class="${x.haupt?"haupt":""}"><td>${x.test}<span class="sub2">${x.teil}</span></td>
       <td>${zf(x.g, x.einh==="s"?2:x.einh?1:0)} ${x.g!==null?x.einh:""}</td><td>${zf(x.v, x.einh==="s"?2:x.einh?1:0)} ${x.v!==null?x.einh:""}</td>
       <td>${x.diff!==undefined ? (x.diff===null?"–":(x.diff>0?"+":"")+x.diff+" Fehler") : lsiHtml(x.lsi)}</td><td>${inst(x.inst)}</td></tr>`).join("")}
-    <tr><td>FAAM<span class="sub2">Alltag / Sport</span></td><td colspan="2">${zf(fa,0)} % / ${zf(fs,0)} %</td><td></td><td></td></tr>
-    <tr><td>ALR-RSI<span class="sub2">psychologische Bereitschaft</span></td><td colspan="2">${zf(rs,0)} %</td><td></td><td></td></tr></table>
+    <tr><td>FAAM Alltag<span class="sub2">21 Fragen${FA.offen?`, ${FA.offen} offen`:""}</span></td><td colspan="2">${zf(fa,0)} %${T.faam.adlSelbst?`<span class="sub2">Selbsteinschätzung ${esc(T.faam.adlSelbst)} %</span>`:""}</td><td></td><td></td></tr>
+    <tr><td>FAAM Sport<span class="sub2">7 Fragen${FS.offen?`, ${FS.offen} offen`:""}</span></td><td colspan="2">${zf(fs,0)} %${T.faam.spSelbst?`<span class="sub2">Selbsteinschätzung ${esc(T.faam.spSelbst)} %</span>`:""}</td><td></td><td></td></tr>
+    ${T.faam.gesamt?`<tr><td>FAAM Gesamt<span class="sub2">Selbsteinschätzung</span></td><td colspan="2">${FAAM_GESAMT.find(g=>g.id===T.faam.gesamt).name}</td><td></td><td></td></tr>`:""}</table>
     <div class="hint">Seitenvergleich (LSI) = verletzt im Verhältnis zu gesund, 100 % = gleich gut; bei Zeiten umgerechnet, weil weniger besser ist.
     Farben: grün ab 90 %, gelb 80–89 %, rot darunter — 90 % ist eine verbreitete Faustregel für die Rückkehr zum Sport, keine Grenze aus Ankle-GO.
     SEBT ${T.sebtArt==="max"?"mit dem besten":"mit dem Mittel der"} Versuche, in % der Beinlänge.</div>`;
@@ -1492,12 +1526,15 @@ document.addEventListener("input", e=>{
   tSpeichern(); testsAktualisieren();
 });
 document.addEventListener("click", e=>{
-  const d = e.target.closest("[data-tseite],[data-tsart],[data-tinst],[data-tplus],[data-uhr],[data-uhrnull],[data-ufill],#t_neu,#t_druck,#t_sls20");
+  const d = e.target.closest("[data-tseite],[data-tsart],[data-tinst],[data-tplus],[data-uhr],[data-uhrnull],[data-ufill],[data-fq],[data-fges],#t_faamleer,#t_neu,#t_druck,#t_sls20");
   if(!d) return;
   const x = d.dataset;
   if(x.tseite) T.seite = x.tseite;
   else if(x.tsart) T.sebtArt = x.tsart;
   else if(x.tinst) T[x.tinst].inst = T[x.tinst].inst===x.w ? "" : x.w;
+  else if(x.fq){ const [k,i] = x.fq.split("."); T.faam[k][i] = T.faam[k][i]===x.w ? "" : x.w; }
+  else if(x.fges) T.faam.gesamt = T.faam.gesamt===x.fges ? "" : x.fges;
+  else if(d.id==="t_faamleer"){ if(!confirm("Alle FAAM-Antworten löschen?")) return; T.faam = sanitizeT(null).faam; testKartenBauen(); }
   else if(x.tplus){
     const n = Math.max(0, (zahl(tGet(x.tplus))||0) + Number(x.d));
     tSet(x.tplus, String(n)); document.querySelector(`[data-tp="${x.tplus}"]`).value = n;

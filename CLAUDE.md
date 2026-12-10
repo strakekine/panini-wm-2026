@@ -93,6 +93,27 @@ Zehn voneinander unabhängige Dinge (eins davon nur noch als Umzugsseite) (Über
   den Slot gehängt, `zeigen`), eigener Speicher `motorik_tests_v1` = **ein** Test, „Neuer Patient“ leert, nur Kürzel (kein Name),
   Drucken über `@media print` (nur `#tests`, hell). Logik `sebtSeite`, `lsi`, `faamProzent`, `rsiProzent`, `testAuswertung`,
   `sanitizeT` im Logikblock, im Test geprüft (Gegenprobe: Zeit-LSI vertauscht → rot). Konsignen in eigenen Worten (Deutsch).
+  **Fassung 10.12.2026 c — FAAM statt Summen, ALR-RSI raus** (vom Nutzer): FAAM als Fragebogen zum Antippen nach der Vorlage des
+  Nutzers (PDF „Foot and Ankle Ability Measure“, Van Swearingen, **englisch, Wortlaut unverändert**): 21 Fragen Alltag, **7** Sport
+  (die Vorlage hat 7, nicht 8 wie Martin 2005 — ohne „low-impact activities“), je 4…0 oder N/A (`FAAM_ADL`, `FAAM_SPORT`,
+  `faamWerte`: Summe ÷ (n × 4), N/A zählt nicht, offene Fragen werden gezählt und gelb gezeigt), dazu Selbsteinschätzung 0–100 %
+  und Gesamtfrage (gehen nicht in den Score). Alte Summenfelder (`avqP` …) und `rsi` verwirft `sanitizeT`. Keine Übersetzung
+  erfunden — eine validierte deutsche/französische Fassung nur, wenn der Nutzer sie schickt.
+  **Fassung 10.12.2026 b — Rumpfkrafttest** (`modus:"rumpf"`, 7. Knopf, vom Nutzer): Swiss Olympic, Manual Leistungsdiagnostik
+  2016 (FR), Kap. 4.5, vom Nutzer verlinkt, gelesen (Host `www.swissolympic.ch` in der Umgebung freigegeben). Grenzen aus Tableau 4–6
+  (`RUMPF_NORM`: genügend/mittel je M/F, z. B. ventral M ≥ 118, 99–117, ≤ 98; dorsal F ≥ 100 liegt **wirklich** über M ≥ 92),
+  Normalbereich Mittel ± 1 SD aus Schéma 4–18, „Mittel Athleten“ = Mitte davon (vom Nutzer so gewollt), Messfehler 9/12/9 % —
+  eine Änderung zum Vortest zählt erst darüber (`rumpfAenderung`). Lateral rechts und links (Manual: Lieblingsseite reicht, die
+  zweite optional → Seitenverhältnis). Stoppuhr mit 3-2-1, dann Ton jede Sekunde (ventral Fußwechsel, sonst hoch = oben, tief =
+  unten), Knöpfe Verwarnung (3. = Stopp, Abbruch „3. Fehler“), Aufgegeben, Schmerz (**Schmerz = nicht bewertet**); danach 10-min-Pause.
+  Schalter „Bewertung — Sportler“ (aus = nur Zeiten und Verlauf, für Nicht-Sportler; vom Nutzer besprochen: die Normen sind von
+  Kaderathleten). „Neuer Test, gleicher Patient“ schiebt die Zeiten in `vor`. Speicher `motorik_rumpf_v1`. Ohne die Querstangen-
+  Vorrichtung des Manuals nur ungefähr vergleichbar — steht in der App.
+  **Tests Kreuzband** (`modus:"acl"`, 8. Knopf, vom Nutzer): Side Hop (Linien 40, wählbar 30/20 cm, Sprünge zählen, 30-s-Uhr — die
+  Dauer 30 s ist **Claudes Annahme**, vom Nutzer nicht genannt) und Single Leg Hop auf Weite (3 Versuche, bester), beide Hände hinter
+  dem Rücken, LSI verletzt/gesund. **Referenzwerte vom Nutzer** („glaube ich“): Side Hop 55 Sprünge (nur bei 40 cm), Hop 150 cm,
+  in der App änderbar (`refSide`, `refHop`), Anzeige „% der Referenz“. Speicher `motorik_acl_v1`, `sanitizeA`, `aclAuswertung`.
+  Drucken: Panels mit Klasse `.druck` (Tests, Rumpf, Kreuzband), `@media print` zeigt nur das offene.
 - **`pine/`** — TradingView Pine-Script-Indikatoren. Eigener Kontext, eigene Regeln:
   siehe **`pine/CLAUDE.md`**, bevor dort etwas geändert wird.
 - **`fussball.html`** — „FC Koeppchen“: Tabelle, Ergebnisse und nächste Spiele der Jugend

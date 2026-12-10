@@ -108,6 +108,9 @@ Zehn voneinander unabhängige Dinge (eins davon nur noch als Umzugsseite) (Über
   AVQ-Frage) — in der App „Même question pour vos activités sportives“. **Grenzwerte für chronische Instabilität bewusst nicht
   eingebaut:** das französische Blatt sagt „ICC : AVQ < 80 % / SPORT < 90 % (Gribble et al. 2013)“, der Konsens von Gribble 2013
   nennt nach Claudes Kenntnis umgekehrt AVQ < 90 % / Sport < 80 % — dem Nutzer zur Klärung gesagt.
+  **Fassung 10.12.2026 e:** vom Nutzer entschieden „Alltag 90 %“ → `FAAM_CAI = {adl:90, sp:80}` (Gribble 2013), `faamCai`; Anzeige
+  „unter 90 %“ rot / „ab 90 %“ grün je Teil und in der Übersicht. **Deutsche FAAM fehlt noch** (FAAM-G, Nauck/Lohrer) — nicht im
+  Netz gefunden, nur einbauen, wenn der Nutzer das Blatt schickt (dann dritte Sprache in `FAAM_TXT`).
   **Fassung 10.12.2026 b — Rumpfkrafttest** (`modus:"rumpf"`, 7. Knopf, vom Nutzer): Swiss Olympic, Manual Leistungsdiagnostik
   2016 (FR), Kap. 4.5, vom Nutzer verlinkt, gelesen (Host `www.swissolympic.ch` in der Umgebung freigegeben). Grenzen aus Tableau 4–6
   (`RUMPF_NORM`: genügend/mittel je M/F, z. B. ventral M ≥ 118, 99–117, ≤ 98; dorsal F ≥ 100 liegt **wirklich** über M ≥ 92),

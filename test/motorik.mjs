@@ -2,7 +2,7 @@
 import fs from "node:fs";
 const html = fs.readFileSync(new URL("../motorik.html", import.meta.url), "utf8");
 const a = html.indexOf("/* ===== Reiz-Bausteine"), b = html.indexOf("/* ===== Ende Logik");
-const code = html.slice(a, b) + "\nreturn {SYMBOLE, FARBEN, sanitize, pool, naechsterReiz, nbackNaechster, istZiel, legende, regeln, pruefen, VORLAGEN, VORLAGE_BASIS, AUS, folgeNeu, folgeLaenge, folgeEreignisse, sprungEreignisse, kniebeugePlan, kniebeugeEreignisse, zahl, mittel, bester, sebtSeite, lsi, faamWerte, FAAM_TXT, slsStufe, sanitizeT, testAuswertung, lsiStufe, RUMPF_KETTEN, rumpfNorm, rumpfStufe, rumpfAenderung, seitenVerhaeltnis, sanitizeR, rumpfAuswertung, sanitizeA, aclAuswertung, refProzent};";
+const code = html.slice(a, b) + "\nreturn {SYMBOLE, FARBEN, sanitize, pool, naechsterReiz, nbackNaechster, istZiel, legende, regeln, pruefen, VORLAGEN, VORLAGE_BASIS, AUS, folgeNeu, folgeLaenge, folgeEreignisse, sprungEreignisse, kniebeugePlan, kniebeugeEreignisse, zahl, mittel, bester, sebtSeite, lsi, faamWerte, FAAM_TXT, faamCai, slsStufe, sanitizeT, testAuswertung, lsiStufe, RUMPF_KETTEN, rumpfNorm, rumpfStufe, rumpfAenderung, seitenVerhaeltnis, sanitizeR, rumpfAuswertung, sanitizeA, aclAuswertung, refProzent};";
 const M = new Function(code)();
 let fehler = 0;
 const ok = (b, t)=>{ if(!b){ fehler++; console.log("✗", t); } };
@@ -246,6 +246,7 @@ for(const v of M.VORLAGEN){
   ok(M.faamWerte(["na",""]).prozent===null && nah(M.faamWerte(Array(7).fill("4")).prozent,100) && M.faamWerte(Array(21).fill("0")).prozent===0, "Tests: FAAM Grenzen");
   const tf = M.sanitizeT({faam:{adl:["4","x","na"], sp:Array(9).fill("3"), gesamt:"fast", adlSelbst:"80", sprache:"de"}});
   ok(tf.faam.adl.length===21 && tf.faam.adl[0]==="4" && tf.faam.adl[1]==="" && tf.faam.adl[2]==="na" && tf.faam.sp.length===8 && tf.faam.gesamt==="fast" && tf.faam.adlSelbst==="80" && tf.faam.sprache==="fr", "Tests: sanitizeT FAAM");
+  ok(M.faamCai("adl",89.9)===true && M.faamCai("adl",90)===false && M.faamCai("sp",79)===true && M.faamCai("sp",80)===false && M.faamCai("adl",null)===null, "Tests: FAAM-Grenzen Alltag 90 / Sport 80");
   const alt7 = M.sanitizeT({faam:{sp:["4","4","4","4","4","2","1"], sprache:"en"}});
   ok(alt7.faam.sp.join(",")==="4,4,4,4,4,,2,1" && alt7.faam.sprache==="en", "Tests: 7 alte Sport-Antworten rücken um „Low impact“ auf");
   ok(M.sanitizeT({faam:{avqP:"60", avqN:"21"}, rsi:{sum:"80"}}).faam.adl.every(x=>x===""), "Tests: alte Summen-Felder verworfen");

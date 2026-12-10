@@ -398,7 +398,7 @@
 
 <script>
 "use strict";
-const FASSUNG = "10.12.2026 d";
+const FASSUNG = "10.12.2026 e";
 const KEY = "motorik_v1";
 
 /* ===== Reiz-Bausteine ===== */
@@ -823,6 +823,9 @@ const FAAM_TXT = {
     gesamt:""},
 };
 const FAAM_W = ["4","3","2","1","0","na"];
+// Grenzen für chronische Sprunggelenksinstabilität (CAI), Gribble et al. 2013 (International Ankle Consortium): Alltag < 90 %, Sport < 80 % — vom Nutzer so bestätigt
+const FAAM_CAI = {adl:90, sp:80};
+function faamCai(teil, prozent){ return prozent===null ? null : prozent < FAAM_CAI[teil]; }
 const FAAM_GESAMT = [{id:"normal", name:"Normal"}, {id:"fast", name:"Nearly normal"}, {id:"abnormal", name:"Abnormal"}, {id:"schwer", name:"Severely abnormal"}];
 // Summe, Anzahl gewerteter Antworten (ohne N/A), offene Fragen, Prozent = Summe ÷ (n × 4) × 100
 function faamWerte(antw){
@@ -1520,8 +1523,9 @@ function testsAktualisieren(){
   document.querySelectorAll("[data-fspr]").forEach(el=>el.classList.toggle("on", T.faam.sprache===el.dataset.fspr));
   const FA = faamWerte(T.faam.adl), FS = faamWerte(T.faam.sp), fa = FA.prozent, fs = FS.prozent;
   const offenTxt = w=> w.offen ? ` · <span style="color:#ffc35c">${w.offen} offen</span>` : "";
-  $("t_faam_adl").innerHTML = `${w2(FA)}${offenTxt(FA)}`;
-  $("t_faam_sp").innerHTML = `${w2(FS)}${offenTxt(FS)}`;
+  const caiTxt = (teil, w)=>{ const c = faamCai(teil, w.prozent); return c===null ? "" : c ? ` · <span class="lsi schwach">unter ${FAAM_CAI[teil]} %</span>` : ` · <span class="lsi gut">ab ${FAAM_CAI[teil]} %</span>`; };
+  $("t_faam_adl").innerHTML = `${w2(FA)}${caiTxt("adl",FA)}${offenTxt(FA)}`;
+  $("t_faam_sp").innerHTML = `${w2(FS)}${caiTxt("sp",FS)}${offenTxt(FS)}`;
   $("t_erg_faam").innerHTML = (fa!==null||fs!==null) ? `Alltag <b>${zf(fa,0)} %</b> · Sport <b>${zf(fs,0)} %</b>${FA.offen+FS.offen ? ` · <span style="color:#ffc35c">${FA.offen+FS.offen} offen</span>` : ""}` : "";
   const inst = w=> w==="ja" ? "ja" : w==="nein" ? "nein" : "";
   $("t_uebersicht").innerHTML = `<h2>Übersicht ${T.kuerzel?"· "+esc(T.kuerzel):""} ${T.datum?"· "+T.datum.split("-").reverse().join("."):""}</h2>
@@ -1529,12 +1533,13 @@ function testsAktualisieren(){
     ${z.map(x=>`<tr class="${x.haupt?"haupt":""}"><td>${x.test}<span class="sub2">${x.teil}</span></td>
       <td>${zf(x.g, x.einh==="s"?2:x.einh?1:0)} ${x.g!==null?x.einh:""}</td><td>${zf(x.v, x.einh==="s"?2:x.einh?1:0)} ${x.v!==null?x.einh:""}</td>
       <td>${x.diff!==undefined ? (x.diff===null?"–":(x.diff>0?"+":"")+x.diff+" Fehler") : lsiHtml(x.lsi)}</td><td>${inst(x.inst)}</td></tr>`).join("")}
-    <tr><td>FAAM Alltag<span class="sub2">21 Fragen${FA.offen?`, ${FA.offen} offen`:""}</span></td><td colspan="2">${zf(fa,0)} %${T.faam.adlSelbst?`<span class="sub2">Selbsteinschätzung ${esc(T.faam.adlSelbst)} %</span>`:""}</td><td></td><td></td></tr>
-    <tr><td>FAAM Sport<span class="sub2">8 Fragen${FS.offen?`, ${FS.offen} offen`:""}</span></td><td colspan="2">${zf(fs,0)} %${T.faam.spSelbst?`<span class="sub2">Selbsteinschätzung ${esc(T.faam.spSelbst)} %</span>`:""}</td><td></td><td></td></tr>
+    <tr><td>FAAM Alltag<span class="sub2">21 Fragen${FA.offen?`, ${FA.offen} offen`:""}</span></td><td colspan="2">${zf(fa,0)} %${caiTxt("adl",FA)}${T.faam.adlSelbst?`<span class="sub2">Selbsteinschätzung ${esc(T.faam.adlSelbst)} %</span>`:""}</td><td></td><td></td></tr>
+    <tr><td>FAAM Sport<span class="sub2">8 Fragen${FS.offen?`, ${FS.offen} offen`:""}</span></td><td colspan="2">${zf(fs,0)} %${caiTxt("sp",FS)}${T.faam.spSelbst?`<span class="sub2">Selbsteinschätzung ${esc(T.faam.spSelbst)} %</span>`:""}</td><td></td><td></td></tr>
     ${T.faam.gesamt && T.faam.sprache==="en"?`<tr><td>FAAM Gesamt<span class="sub2">Selbsteinschätzung</span></td><td colspan="2">${FAAM_GESAMT.find(g=>g.id===T.faam.gesamt).name}</td><td></td><td></td></tr>`:""}</table>
     <div class="hint">Seitenvergleich (LSI) = verletzt im Verhältnis zu gesund, 100 % = gleich gut; bei Zeiten umgerechnet, weil weniger besser ist.
     Farben: grün ab 90 %, gelb 80–89 %, rot darunter — 90 % ist eine verbreitete Faustregel für die Rückkehr zum Sport, keine Grenze aus Ankle-GO.
-    SEBT ${T.sebtArt==="max"?"mit dem besten":"mit dem Mittel der"} Versuche, in % der Beinlänge.</div>`;
+    SEBT ${T.sebtArt==="max"?"mit dem besten":"mit dem Mittel der"} Versuche, in % der Beinlänge.
+    FAAM: Alltag unter 90 % bzw. Sport unter 80 % ist ein Kriterium für chronische Sprunggelenksinstabilität (Gribble et al. 2013, International Ankle Consortium).</div>`;
 }
 
 // Stoppuhr je Test und 20-s-Uhr für den Einbeinstand

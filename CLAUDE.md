@@ -121,7 +121,7 @@ Zehn voneinander unabhängige Dinge (eins davon nur noch als Umzugsseite) (Über
   Kaderathleten). „Neuer Test, gleicher Patient“ schiebt die Zeiten in `vor`. Speicher `motorik_rumpf_v1`. Ohne die Querstangen-
   Vorrichtung des Manuals nur ungefähr vergleichbar — steht in der App.
   **Tests Kreuzband** (`modus:"acl"`, 8. Knopf, vom Nutzer): Side Hop (Linien 40, wählbar 30/20 cm, Sprünge zählen, 30-s-Uhr — die
-  Dauer 30 s ist **Claudes Annahme**, vom Nutzer nicht genannt) und Single Leg Hop auf Weite (3 Versuche, bester), beide Hände hinter
+  Dauer 30 s vom Nutzer bestätigt, 10.12.2026) und Single Leg Hop auf Weite (3 Versuche, bester), beide Hände hinter
   dem Rücken, LSI verletzt/gesund. **Referenzwerte vom Nutzer** („glaube ich“): Side Hop 55 Sprünge (nur bei 40 cm), Hop 150 cm,
   in der App änderbar (`refSide`, `refHop`), Anzeige „% der Referenz“. Speicher `motorik_acl_v1`, `sanitizeA`, `aclAuswertung`.
   **Fassung 10.12.2026 f — ein Knopf „Tests“** (vom Nutzer): die drei Test-Knöpfe sind zu **einem** `MODI`-Eintrag `tests` zusammengelegt

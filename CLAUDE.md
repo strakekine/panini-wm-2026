@@ -128,15 +128,17 @@ Zehn voneinander unabhängige Dinge (eins davon nur noch als Umzugsseite) (Über
   (alter `modus` rumpf/acl → tests in `sanitize`). Unter dem Knopf `#testwahl`: drei Gruppen (`TESTGRUPPEN`: Sprunggelenk sls/sebt/side/f8/faam,
   Kreuzband acl_side/acl_hop, Rumpfkraft r_ventral/r_lat/r_dorsal), je Test ein Chip, „alle/keine“ je Gruppe. „Weiter“ öffnet die **eigene Seite**
   `#testseite` (Menü-`.wrap` versteckt, `tsZeigen(schritt)`, Reiter 1 Patient · 2 Tests · 3 Bericht, „← Menü“). **Patient** = eigener Speicher
-  `motorik_patient_v1` (`P`, `sanitizeP`): Name, Sozialversicherungsnummer, Datum, Grösse, Gewicht, Diagnose, Seite; nur wenn gewählt Beinlänge
-  links/rechts (SEBT) und Geschlecht/Bewertung Sportler (Rumpf). `pSync()` schreibt Seite, Datum, Geschlecht, Sportler und Beinlänge
-  (`beinFuer`: verletzt = Beinlänge der verletzten Seite) in T/A/R — die Patientenkarten und Kürzel-Felder der drei Panels sind weg (Felder `kuerzel`
+  `motorik_patient_v1` (`P`, `sanitizeP`): Name, Sozialversicherungsnummer, Datum, Grösse, Gewicht, Diagnose, Seite; nur wenn gewählt
+  Geschlecht/Bewertung Sportler (Rumpf; Beinlänge bis Fassung f). `pSync()` schreibt Seite, Datum, Geschlecht und Sportler in T/A/R — die Patientenkarten und Kürzel-Felder der drei Panels sind weg (Felder `kuerzel`
   bleiben im Speicher ungenutzt). Die Panels `#tests`, `#acl`, `#rumpf` liegen fest in `#ts_tests`, Karten tragen `data-test`, nicht gewählte sind
   versteckt (`testsSichtbar`). **Bericht** `#ts_bericht` (einziges `.druck`): Patientenkopf mit BMI (`bmi`) und die drei Übersichten (gefiltert auf
   die gewählten Tests, Hinweise nur passend). „Neuer Patient“ im Bericht leert P/T/A/R, behält Auswahl, FAAM-Sprache, SEBT-Art, Linienabstand und
   Referenzwerte. Name/SVN liegen nur im Browser (Hinweis auf der Seite). **Deutsche FAAM** (vom Nutzer, Blatt „FAAM_2“, Schweizer Schreibweise):
   `FAAM_TXT.de`, Chip „Deutsch“, keine Einleitungsfrage, Tippfehler „ihrgendwelche“ berichtigt; das Blatt hat einen **Gesamtscore /116** →
   Zeile „FAAM Gesamtscore“ nur bei deutscher Sprache (`gesamtScore`). Drucken: nur `#ts_bericht`.
+  **Fassung 10.12.2026 g — SEBT in cm** (vom Nutzer): Reichweite in cm (Mittel bzw. bester Versuch), LSI direkt aus den cm,
+  **keine Beinlänge mehr** (vom Nutzer bestätigt: „dann brauchen wir die Beinlänge nicht“) — `sebtSeite(seite, art)`, Felder
+  `beinL/beinR` und `beinFuer` sind weg; `T.sebt.bein` bleibt ungenutzt im Speicher.
 - **`pine/`** — TradingView Pine-Script-Indikatoren. Eigener Kontext, eigene Regeln:
   siehe **`pine/CLAUDE.md`**, bevor dort etwas geändert wird.
 - **`fussball.html`** — „FC Koeppchen“: Tabelle, Ergebnisse und nächste Spiele der Jugend

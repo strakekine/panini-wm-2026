@@ -371,12 +371,6 @@
       <div class="row"><label for="p_diagnose">Diagnose</label><textarea id="p_diagnose" data-pp="diagnose" maxlength="200" rows="2" class="ptxt"></textarea></div>
       <div class="row"><label>Verletzte Seite</label><span class="chips"><span class="chip" data-pseite="links">links</span><span class="chip" data-pseite="rechts">rechts</span></span></div>
     </div>
-    <div class="card" id="p_sebt">
-      <h2>Für den SEBT</h2>
-      <div class="hint" style="margin:-4px 0 8px">Beinlänge: Spina iliaca anterior superior bis Innenknöchel.</div>
-      <div class="row"><label for="p_beinL">Beinlänge links</label><input type="text" id="p_beinL" data-pp="beinL" inputmode="decimal" maxlength="8" autocomplete="off"><span class="unit">cm</span></div>
-      <div class="row"><label for="p_beinR">Beinlänge rechts</label><input type="text" id="p_beinR" data-pp="beinR" inputmode="decimal" maxlength="8" autocomplete="off"><span class="unit">cm</span></div>
-    </div>
     <div class="card" id="p_rumpf">
       <h2>Für den Rumpfkrafttest</h2>
       <div class="row"><label>Geschlecht (für die Referenzwerte)</label><span class="chips"><span class="chip" data-rg="m">männlich</span><span class="chip" data-rg="f">weiblich</span></span></div>
@@ -447,7 +441,7 @@
 
 <script>
 "use strict";
-const FASSUNG = "10.12.2026 f";
+const FASSUNG = "10.12.2026 g";
 const KEY = "motorik_v1";
 
 /* ===== Reiz-Bausteine ===== */
@@ -818,14 +812,12 @@ function zahl(v){ if(v===null || v===undefined) return null; const x = Number(St
 function gueltig(arr){ return (arr||[]).map(zahl).filter(x=>x!==null); }
 function mittel(arr){ const a = gueltig(arr); return a.length ? a.reduce((x,y)=>x+y,0)/a.length : null; }
 function bester(arr, kleinerBesser){ const a = gueltig(arr).filter(x=>x>0); return a.length ? (kleinerBesser ? Math.min(...a) : Math.max(...a)) : null; }
-// SEBT: Reichweite in % der Beinlänge, je Richtung Mittel oder bester der 3 Versuche; Composite = Mittel der drei
+// SEBT: Reichweite in cm (vom Nutzer, Fassung 10.12.2026 g — nicht mehr in % der Beinlänge),
+// je Richtung Mittel oder bester der 3 Versuche; Composite = Mittel der drei
 const SEBT_RICHT = [{id:"ant", name:"anterior (ANT)"}, {id:"pm", name:"posteromedial (PM)"}, {id:"pl", name:"posterolateral (PL)"}];
-function sebtSeite(seite, bein, art){
-  const b = zahl(bein), o = {};
-  for(const r of SEBT_RICHT){
-    const w = art==="max" ? bester(seite[r.id]) : mittel(seite[r.id]);
-    o[r.id] = (w!==null && b) ? w/b*100 : null;
-  }
+function sebtSeite(seite, art){
+  const o = {};
+  for(const r of SEBT_RICHT) o[r.id] = art==="max" ? bester(seite[r.id]) : mittel(seite[r.id]);
   o.comp = SEBT_RICHT.every(r=>o[r.id]!==null) ? (o.ant+o.pm+o.pl)/3 : null;
   return o;
 }
@@ -936,9 +928,9 @@ function testAuswertung(t){
   const z = [];
   const slsG = zahl(t.sls.g), slsV = zahl(t.sls.v);
   z.push({test:"Single Leg Stance", teil:"Fehler in 20 s", g:slsG, v:slsV, einh:"", lsi:null, diff: (slsG!==null && slsV!==null) ? slsV-slsG : null, inst:t.sls.inst, stufe:slsStufe(slsV)});
-  const sg = sebtSeite(t.sebt.g, t.sebt.bein.g, t.sebtArt), sv = sebtSeite(t.sebt.v, t.sebt.bein.v, t.sebtArt);
-  for(const r of SEBT_RICHT) z.push({test:"SEBT", teil:r.name, g:sg[r.id], v:sv[r.id], einh:"%", lsi:lsi(sg[r.id], sv[r.id]), inst:""});
-  z.push({test:"SEBT", teil:"Composite", g:sg.comp, v:sv.comp, einh:"%", lsi:lsi(sg.comp, sv.comp), inst:t.sebt.inst, haupt:true});
+  const sg = sebtSeite(t.sebt.g, t.sebtArt), sv = sebtSeite(t.sebt.v, t.sebtArt);
+  for(const r of SEBT_RICHT) z.push({test:"SEBT", teil:r.name, g:sg[r.id], v:sv[r.id], einh:"cm", lsi:lsi(sg[r.id], sv[r.id]), inst:""});
+  z.push({test:"SEBT", teil:"Composite", g:sg.comp, v:sv.comp, einh:"cm", lsi:lsi(sg.comp, sv.comp), inst:t.sebt.inst, haupt:true});
   for(const [k,name] of [["side","Side Hop"],["f8","Figure of 8"]]){
     const g = bester(t[k].g, true), v = bester(t[k].v, true);
     z.push({test:name, teil:"bester Versuch", g, v, einh:"s", lsi:lsi(g, v, true), inst:t[k].inst});
@@ -1054,14 +1046,14 @@ const TESTGRUPPEN = [
   {id:"rk", name:"Rumpfkraft (Swiss Olympic)", ico:"🧱", tests:[{id:"r_ventral", name:"Ventral"}, {id:"r_lat", name:"Lateral"}, {id:"r_dorsal", name:"Dorsal"}]},
 ];
 const TEST_IDS = TESTGRUPPEN.flatMap(g=>g.tests.map(t=>t.id));
-const P_DEF = {name:"", svn:"", groesse:"", gewicht:"", diagnose:"", seite:"rechts", datum:"", geschl:"m", sportler:true, beinL:"", beinR:"",
+const P_DEF = {name:"", svn:"", groesse:"", gewicht:"", diagnose:"", seite:"rechts", datum:"", geschl:"m", sportler:true,
   wahl:["sls","sebt","side","f8","faam"]};
 function sanitizeP(p){
   const o = JSON.parse(JSON.stringify(P_DEF));
   if(!p || typeof p!=="object") return o;
   const s = (v,n)=> typeof v==="string" ? v.slice(0,n) : (typeof v==="number" ? String(v) : "");
   o.name = s(p.name, 80); o.svn = s(p.svn, 20); o.diagnose = s(p.diagnose, 200);
-  for(const k of ["groesse","gewicht","beinL","beinR"]) o[k] = s(p[k], 8);
+  for(const k of ["groesse","gewicht"]) o[k] = s(p[k], 8);
   if(p.seite==="links") o.seite = "links";
   o.datum = /^\d{4}-\d{2}-\d{2}$/.test(p.datum||"") ? p.datum : "";
   if(p.geschl==="f") o.geschl = "f";
@@ -1070,8 +1062,6 @@ function sanitizeP(p){
   return o;
 }
 const gruppeAn = (p, gid)=> TESTGRUPPEN.find(g=>g.id===gid).tests.some(t=>p.wahl.includes(t.id));
-// Beinlänge links/rechts → gesund/verletzt nach der verletzten Seite
-function beinFuer(p){ return p.seite==="links" ? {v:p.beinL, g:p.beinR} : {v:p.beinR, g:p.beinL}; }
 function bmi(groesse, gewicht){ const h = zahl(groesse), m = zahl(gewicht); return (h && m && h>50) ? m/((h/100)**2) : null; }
 
 /* ===== Ende Logik ===== */
@@ -1558,11 +1548,10 @@ function testKartenBauen(){
     <details><summary>Durchführung</summary>
       <p>Einbeinstand auf der getesteten Seite in der Mitte eines Y aus drei Linien, Hände an den Hüften. Mit dem freien Fuß in jeder Richtung so weit wie möglich auf die Linie tippen und zurück in die Ausgangsstellung.</p>
       <p>Richtungen anterior, posteromedial, posterolateral, je 4 Probeversuche, dann 3 gewertete. Ungültig, wenn die Hände sich lösen, die Ferse des Standbeins abhebt, das Gleichgewicht verloren geht oder Gewicht auf den freien Fuß kommt.</p>
-      <p>Beinlänge: Spina iliaca anterior superior bis Innenknöchel des Standbeins. Die Reichweite wird in % davon angegeben, damit man vergleichen kann.</p>
+      <p>Gemessen wird die Reichweite in cm von der Mitte des Y bis zur Fußspitze; der Seitenvergleich nimmt die cm direkt.</p>
       ${QUELLE("Picot et al. 2021, Int J Athl Ther Train 26:285–293")}</details>
     <div class="row"><label>Je Richtung zählt</label><span class="chips"><span class="chip" data-tsart="mittel">Mittel der 3 Versuche</span><span class="chip" data-tsart="max">bester Versuch</span></span></div>
     <div class="tgrid">${kopf()}
-      <span class="lab">Beinlänge<br><span class="u" style="color:var(--mut)">auf der Patientenseite</span></span><span class="tin" id="t_bein_g"></span><span class="tin" id="t_bein_v"></span>
       ${SEBT_RICHT.map(r=>`<span class="lab">${r.name}<br><span class="u" style="color:var(--mut)">3 Versuche, cm</span></span>`+["g","v"].map(sd=>`<span class="tin">${[0,1,2].map(i=>feld(`sebt.${sd}.${r.id}.${i}`,"",58)).join("")}</span>`).join("")).join("")}
     </div>
     ${instHtml("sebt")}</div>
@@ -1607,7 +1596,6 @@ function testsAktualisieren(){
   document.querySelectorAll(".hv").forEach(el=>el.textContent = T.seite);
   document.querySelectorAll("[data-tsart]").forEach(el=>el.classList.toggle("on", T.sebtArt===el.dataset.tsart));
   document.querySelectorAll("[data-tinst]").forEach(el=>el.classList.toggle("on", T[el.dataset.tinst].inst===el.dataset.w));
-  for(const sd of ["g","v"]) $("t_bein_"+sd).innerHTML = zahl(T.sebt.bein[sd])!==null ? `<b>${esc(T.sebt.bein[sd])} cm</b>` : `<span style="color:#ffc35c">fehlt</span>`;
   const z = testAuswertung(T), zeile = (t,teil)=>z.find(x=>x.test===t && (!teil || x.teil===teil));
   const sls = zeile("Single Leg Stance");
   $("t_erg_sls").innerHTML = sls.v!==null ? `verletzt: <b>${slsStufe(sls.v)}</b>` : "";
@@ -1637,7 +1625,7 @@ function testsAktualisieren(){
     ${FAAM_TXT[T.faam.sprache].gesamtScore && FG.prozent!==null ? `<tr><td>FAAM Gesamtscore<span class="sub2">alle 29 Fragen, wie auf dem deutschen Blatt</span></td><td colspan="2">${w2(FG)}</td><td></td><td></td></tr>` : ""}` : ""}</table>
     <div class="hint">${zg.length ? `Seitenvergleich (LSI) = verletzt im Verhältnis zu gesund, 100 % = gleich gut; bei Zeiten umgerechnet, weil weniger besser ist.
     Farben: grün ab 90 %, gelb 80–89 %, rot darunter — 90 % ist eine verbreitete Faustregel für die Rückkehr zum Sport, keine Grenze aus Ankle-GO.` : ""}
-    ${an("sebt") ? `SEBT ${T.sebtArt==="max"?"mit dem besten":"mit dem Mittel der"} Versuche, in % der Beinlänge.` : ""}
+    ${an("sebt") ? `SEBT ${T.sebtArt==="max"?"mit dem besten":"mit dem Mittel der"} Versuche, Reichweite in cm.` : ""}
     ${an("faam") ? `FAAM (${{fr:"französisch, F-FAAM", de:"deutsch", en:"englisch"}[T.faam.sprache]}): Alltag unter 90 % bzw. Sport unter 80 % ist ein Kriterium für chronische Sprunggelenksinstabilität (Gribble et al. 2013, International Ankle Consortium).` : ""}</div>`;
 }
 
@@ -1946,7 +1934,6 @@ function pSync(){
   T.seite = A.seite = P.seite;
   T.datum = A.datum = R.datum = P.datum;
   R.geschl = P.geschl; R.sportler = P.sportler;
-  const b = beinFuer(P); T.sebt.bein.g = b.g; T.sebt.bein.v = b.v;
   pSpeichern(); tSpeichern(); aSpeichern(); rSpeichern();
 }
 function allesAktualisieren(){ testsAktualisieren(); aclAktualisieren(); rumpfAktualisieren(); patientAktualisieren(); }
@@ -1963,9 +1950,8 @@ function testwahlAktualisieren(){
     + (P.name ? ` Begonnen: <b>${esc(P.name)}</b> — „Weiter“ macht dort weiter, „Neuer Patient“ steht im Bericht.` : "");
 }
 function patientAktualisieren(){
-  for(const k of ["name","svn","datum","groesse","gewicht","diagnose","beinL","beinR"]){ const el = $("p_"+k); if(document.activeElement!==el) el.value = P[k]; }
+  for(const k of ["name","svn","datum","groesse","gewicht","diagnose"]){ const el = $("p_"+k); if(document.activeElement!==el) el.value = P[k]; }
   document.querySelectorAll("[data-pseite]").forEach(el=>el.classList.toggle("on", P.seite===el.dataset.pseite));
-  $("p_sebt").hidden = !P.wahl.includes("sebt");
   $("p_rumpf").hidden = !gruppeAn(P, "rk");
 }
 const datumTxt = d=> d ? d.split("-").reverse().join(".") : "–";
@@ -1975,7 +1961,6 @@ function berichtAktualisieren(){
     ["Grösse", P.groesse ? esc(P.groesse)+" cm" : "–"], ["Gewicht", P.gewicht ? esc(P.gewicht)+" kg" : "–"], ["BMI", b===null ? "–" : zf(b,1)],
     ["Verletzte Seite", P.seite]];
   if(gruppeAn(P, "rk")) z.push(["Geschlecht", P.geschl==="f" ? "weiblich" : "männlich"]);
-  if(P.wahl.includes("sebt")) z.push(["Beinlänge", `links ${P.beinL ? esc(P.beinL)+" cm" : "–"}, rechts ${P.beinR ? esc(P.beinR)+" cm" : "–"}`]);
   $("b_patient").innerHTML = `<h2>Patient</h2><div class="pgrid">${z.map(([k,v])=>`<span class="lab">${k}</span><span>${v}</span>`).join("")}
     <span class="lab">Diagnose</span><span class="pdiag">${esc(P.diagnose)||"–"}</span></div>`;
 }
@@ -1998,7 +1983,6 @@ document.addEventListener("input", e=>{
   const k = e.target.dataset.pp; if(!k) return;
   P[k] = e.target.value.slice(0, k==="name" ? 80 : k==="diagnose" ? 200 : k==="svn" ? 20 : 10);
   pSync();
-  if(k==="beinL" || k==="beinR") testsAktualisieren();
 });
 document.addEventListener("click", e=>{
   const d = e.target.closest("[data-tw],[data-twg],[data-ts],[data-pseite],#tw_weiter,#ts_menu,#b_druck,#b_neu");

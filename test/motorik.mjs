@@ -2,7 +2,7 @@
 import fs from "node:fs";
 const html = fs.readFileSync(new URL("../motorik.html", import.meta.url), "utf8");
 const a = html.indexOf("/* ===== Reiz-Bausteine"), b = html.indexOf("/* ===== Ende Logik");
-const code = html.slice(a, b) + "\nreturn {SYMBOLE, FARBEN, sanitize, pool, naechsterReiz, nbackNaechster, istZiel, legende, regeln, pruefen, VORLAGEN, VORLAGE_BASIS, AUS, folgeNeu, folgeLaenge, folgeEreignisse, sprungEreignisse, kniebeugePlan, kniebeugeEreignisse, zahl, mittel, bester, sebtSeite, lsi, faamWerte, FAAM_TXT, faamCai, slsStufe, sanitizeT, testAuswertung, lsiStufe, RUMPF_KETTEN, rumpfNorm, rumpfStufe, rumpfAenderung, seitenVerhaeltnis, sanitizeR, rumpfAuswertung, sanitizeA, aclAuswertung, refProzent, TESTGRUPPEN, TEST_IDS, sanitizeP, beinFuer, bmi, gruppeAn};";
+const code = html.slice(a, b) + "\nreturn {SYMBOLE, FARBEN, sanitize, pool, naechsterReiz, nbackNaechster, istZiel, legende, regeln, pruefen, VORLAGEN, VORLAGE_BASIS, AUS, folgeNeu, folgeLaenge, folgeEreignisse, sprungEreignisse, kniebeugePlan, kniebeugeEreignisse, zahl, mittel, bester, sebtSeite, lsi, faamWerte, FAAM_TXT, faamCai, slsStufe, sanitizeT, testAuswertung, lsiStufe, RUMPF_KETTEN, rumpfNorm, rumpfStufe, rumpfAenderung, seitenVerhaeltnis, sanitizeR, rumpfAuswertung, sanitizeA, aclAuswertung, refProzent, TESTGRUPPEN, TEST_IDS, sanitizeP, bmi, gruppeAn};";
 const M = new Function(code)();
 let fehler = 0;
 const ok = (b, t)=>{ if(!b){ fehler++; console.log("✗", t); } };
@@ -230,13 +230,13 @@ for(const v of M.VORLAGEN){
   ok(M.zahl("12,5")===12.5 && M.zahl(" 3 ")===3 && M.zahl("")===null && M.zahl("abc")===null && M.zahl("-2")===null, "Tests: zahl()");
   ok(M.mittel(["60","", "66"])===63 && M.mittel(["",""])===null, "Tests: mittel()");
   ok(M.bester(["12,4","11,9"], true)===11.9 && M.bester(["0",""], true)===null, "Tests: bester()");
-  // SEBT: Beinlänge 90, Mittel ANT 63 → 70 %
+  // SEBT in cm: Mittel ANT 63 cm
   const sd = {ant:["60","63","66"], pm:["90","90","90"], pl:["81","81","81"]};
-  const m = M.sebtSeite(sd, "90", "mittel"), x = M.sebtSeite(sd, "90", "max");
-  ok(nah(m.ant,70) && nah(m.pm,100) && nah(m.pl,90) && nah(m.comp,(70+100+90)/3), "Tests: SEBT Mittel");
-  ok(nah(x.ant,66/90*100), "Tests: SEBT bester");
-  ok(M.sebtSeite({...sd, pl:["","",""]}, "90", "mittel").comp===null, "Tests: Composite ohne alle Richtungen");
-  ok(M.sebtSeite(sd, "", "mittel").ant===null, "Tests: SEBT ohne Beinlänge");
+  const m = M.sebtSeite(sd, "mittel"), x = M.sebtSeite(sd, "max");
+  ok(nah(m.ant,63) && nah(m.pm,90) && nah(m.pl,81) && nah(m.comp,(63+90+81)/3), "Tests: SEBT Mittel in cm");
+  ok(nah(x.ant,66), "Tests: SEBT bester in cm");
+  ok(M.sebtSeite({...sd, pl:["","",""]}, "mittel").comp===null, "Tests: Composite ohne alle Richtungen");
+  ok(M.sebtSeite({ant:["","",""], pm:[], pl:[]}, "mittel").ant===null, "Tests: SEBT leer");
   // LSI: Höhe/Weite verletzt/gesund, Zeit gesund/verletzt (verletzt langsamer → unter 100)
   ok(nah(M.lsi(100,90),90) && nah(M.lsi(10,12.5,true),80) && M.lsi(null,5)===null && M.lsi(0,5)===null, "Tests: LSI");
   ok(M.lsiStufe(90)==="gut" && M.lsiStufe(89.9)==="mittel" && M.lsiStufe(79)==="schwach", "Tests: LSI-Stufe");
@@ -261,7 +261,7 @@ for(const v of M.VORLAGEN){
   const sls = z.find(r=>r.test==="Single Leg Stance"), sh = z.find(r=>r.test==="Side Hop"), ant = z.find(r=>r.teil.startsWith("anterior"));
   ok(sls.diff===3 && sls.inst==="ja" && sls.lsi===null, "Tests: SLS-Zeile");
   ok(nah(sh.g,9.5) && nah(sh.v,12) && nah(sh.lsi,9.5/12*100), "Tests: Side-Hop-Zeile");
-  ok(nah(ant.lsi,60/70*100), "Tests: SEBT-ANT-LSI");
+  ok(nah(ant.lsi,54/63*100) && ant.einh==="cm" && nah(ant.g,63), "Tests: SEBT-ANT in cm, LSI");
   ok(z.find(r=>r.test==="Figure of 8").lsi===null, "Tests: leerer Test ohne LSI");
   // sanitizeT räumt auf
   const s2 = M.sanitizeT({seite:"oben", sebtArt:"x", kuerzel:"A".repeat(50), datum:"gestern", sls:{inst:"vielleicht"}, side:{g:"kaputt"}});
@@ -311,8 +311,6 @@ for(const v of M.VORLAGEN){
   const p = M.sanitizeP({name:"Muster Max", svn:"1980010112345", seite:"links", beinL:"90", beinR:"92", geschl:"f", sportler:false, wahl:["faam","x","sls","r_lat"], datum:"2026-12-10", groesse:"180", gewicht:"81"});
   ok(p.name==="Muster Max" && p.svn==="1980010112345" && p.seite==="links" && p.geschl==="f" && p.sportler===false && p.datum==="2026-12-10", "Patient: sanitizeP übernimmt Felder");
   ok(p.wahl.join()==="sls,faam,r_lat", "Patient: Auswahl gefiltert und in fester Reihenfolge");
-  const b = M.beinFuer(p); ok(b.v==="90" && b.g==="92", "Patient: Beinlänge verletzt = linke bei Seite links");
-  const b2 = M.beinFuer({...p, seite:"rechts"}); ok(b2.v==="92" && b2.g==="90", "Patient: Beinlänge Seite rechts");
   ok(nah(M.bmi("180","81"), 25) && M.bmi("", "80")===null && M.bmi("1,8","80")===null, "Patient: BMI (Grösse in cm)");
   ok(M.gruppeAn(p,"sg") && !M.gruppeAn(p,"kb") && M.gruppeAn(p,"rk"), "Patient: Gruppe an, wenn ein Test daraus gewählt");
   const leer = M.sanitizeP(null); ok(leer.seite==="rechts" && leer.wahl.length>0 && M.sanitizeP({wahl:[]}).wahl.length===0, "Patient: Vorgabe und leere Auswahl");

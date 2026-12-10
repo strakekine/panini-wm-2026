@@ -99,6 +99,15 @@ Zehn voneinander unabhängige Dinge (eins davon nur noch als Umzugsseite) (Über
   `faamWerte`: Summe ÷ (n × 4), N/A zählt nicht, offene Fragen werden gezählt und gelb gezeigt), dazu Selbsteinschätzung 0–100 %
   und Gesamtfrage (gehen nicht in den Score). Alte Summenfelder (`avqP` …) und `rsi` verwirft `sanitizeT`. Keine Übersetzung
   erfunden — eine validierte deutsche/französische Fassung nur, wenn der Nutzer sie schickt.
+  **Fassung 10.12.2026 d — FAAM französisch/englisch, 8 Sport-Fragen** (vom Nutzer, zwei weitere PDF): französisch die **F-FAAM**
+  (Borloz 2011, „FAAM French.docx“), englisch Martin 2005 (physiotutors). Beide haben **8** Sport-Fragen (mit „Low impact
+  activities“ / „Activités sportives à faible impact“), das erste Blatt hatte nur 7. `FAAM_TXT.fr|en` (Fragen, Antworten,
+  Einleitung), Wortlaut wie auf den Blättern; Sprache `T.faam.sprache`, Vorgabe **fr**, Antworten bleiben beim Umschalten.
+  Gespeicherte 7 Sport-Antworten rücken um eine Stelle auf (`sanitizeT`, Test). Die Gesamtfrage (Normal … Severely abnormal)
+  gibt es nur im englischen Blatt, die Sport-Selbsteinschätzung im französischen Blatt ist ein Kopierfehler (wiederholt die
+  AVQ-Frage) — in der App „Même question pour vos activités sportives“. **Grenzwerte für chronische Instabilität bewusst nicht
+  eingebaut:** das französische Blatt sagt „ICC : AVQ < 80 % / SPORT < 90 % (Gribble et al. 2013)“, der Konsens von Gribble 2013
+  nennt nach Claudes Kenntnis umgekehrt AVQ < 90 % / Sport < 80 % — dem Nutzer zur Klärung gesagt.
   **Fassung 10.12.2026 b — Rumpfkrafttest** (`modus:"rumpf"`, 7. Knopf, vom Nutzer): Swiss Olympic, Manual Leistungsdiagnostik
   2016 (FR), Kap. 4.5, vom Nutzer verlinkt, gelesen (Host `www.swissolympic.ch` in der Umgebung freigegeben). Grenzen aus Tableau 4–6
   (`RUMPF_NORM`: genügend/mittel je M/F, z. B. ventral M ≥ 118, 99–117, ≤ 98; dorsal F ≥ 100 liegt **wirklich** über M ≥ 92),

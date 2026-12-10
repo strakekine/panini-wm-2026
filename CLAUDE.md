@@ -109,8 +109,7 @@ Zehn voneinander unabhängige Dinge (eins davon nur noch als Umzugsseite) (Über
   eingebaut:** das französische Blatt sagt „ICC : AVQ < 80 % / SPORT < 90 % (Gribble et al. 2013)“, der Konsens von Gribble 2013
   nennt nach Claudes Kenntnis umgekehrt AVQ < 90 % / Sport < 80 % — dem Nutzer zur Klärung gesagt.
   **Fassung 10.12.2026 e:** vom Nutzer entschieden „Alltag 90 %“ → `FAAM_CAI = {adl:90, sp:80}` (Gribble 2013), `faamCai`; Anzeige
-  „unter 90 %“ rot / „ab 90 %“ grün je Teil und in der Übersicht. **Deutsche FAAM fehlt noch** (FAAM-G, Nauck/Lohrer) — nicht im
-  Netz gefunden, nur einbauen, wenn der Nutzer das Blatt schickt (dann dritte Sprache in `FAAM_TXT`).
+  „unter 90 %“ rot / „ab 90 %“ grün je Teil und in der Übersicht. Deutsche FAAM: seit Fassung f (Blatt vom Nutzer).
   **Fassung 10.12.2026 b — Rumpfkrafttest** (`modus:"rumpf"`, 7. Knopf, vom Nutzer): Swiss Olympic, Manual Leistungsdiagnostik
   2016 (FR), Kap. 4.5, vom Nutzer verlinkt, gelesen (Host `www.swissolympic.ch` in der Umgebung freigegeben). Grenzen aus Tableau 4–6
   (`RUMPF_NORM`: genügend/mittel je M/F, z. B. ventral M ≥ 118, 99–117, ≤ 98; dorsal F ≥ 100 liegt **wirklich** über M ≥ 92),
@@ -125,7 +124,19 @@ Zehn voneinander unabhängige Dinge (eins davon nur noch als Umzugsseite) (Über
   Dauer 30 s ist **Claudes Annahme**, vom Nutzer nicht genannt) und Single Leg Hop auf Weite (3 Versuche, bester), beide Hände hinter
   dem Rücken, LSI verletzt/gesund. **Referenzwerte vom Nutzer** („glaube ich“): Side Hop 55 Sprünge (nur bei 40 cm), Hop 150 cm,
   in der App änderbar (`refSide`, `refHop`), Anzeige „% der Referenz“. Speicher `motorik_acl_v1`, `sanitizeA`, `aclAuswertung`.
-  Drucken: Panels mit Klasse `.druck` (Tests, Rumpf, Kreuzband), `@media print` zeigt nur das offene.
+  **Fassung 10.12.2026 f — ein Knopf „Tests“** (vom Nutzer): die drei Test-Knöpfe sind zu **einem** `MODI`-Eintrag `tests` zusammengelegt
+  (alter `modus` rumpf/acl → tests in `sanitize`). Unter dem Knopf `#testwahl`: drei Gruppen (`TESTGRUPPEN`: Sprunggelenk sls/sebt/side/f8/faam,
+  Kreuzband acl_side/acl_hop, Rumpfkraft r_ventral/r_lat/r_dorsal), je Test ein Chip, „alle/keine“ je Gruppe. „Weiter“ öffnet die **eigene Seite**
+  `#testseite` (Menü-`.wrap` versteckt, `tsZeigen(schritt)`, Reiter 1 Patient · 2 Tests · 3 Bericht, „← Menü“). **Patient** = eigener Speicher
+  `motorik_patient_v1` (`P`, `sanitizeP`): Name, Sozialversicherungsnummer, Datum, Grösse, Gewicht, Diagnose, Seite; nur wenn gewählt Beinlänge
+  links/rechts (SEBT) und Geschlecht/Bewertung Sportler (Rumpf). `pSync()` schreibt Seite, Datum, Geschlecht, Sportler und Beinlänge
+  (`beinFuer`: verletzt = Beinlänge der verletzten Seite) in T/A/R — die Patientenkarten und Kürzel-Felder der drei Panels sind weg (Felder `kuerzel`
+  bleiben im Speicher ungenutzt). Die Panels `#tests`, `#acl`, `#rumpf` liegen fest in `#ts_tests`, Karten tragen `data-test`, nicht gewählte sind
+  versteckt (`testsSichtbar`). **Bericht** `#ts_bericht` (einziges `.druck`): Patientenkopf mit BMI (`bmi`) und die drei Übersichten (gefiltert auf
+  die gewählten Tests, Hinweise nur passend). „Neuer Patient“ im Bericht leert P/T/A/R, behält Auswahl, FAAM-Sprache, SEBT-Art, Linienabstand und
+  Referenzwerte. Name/SVN liegen nur im Browser (Hinweis auf der Seite). **Deutsche FAAM** (vom Nutzer, Blatt „FAAM_2“, Schweizer Schreibweise):
+  `FAAM_TXT.de`, Chip „Deutsch“, keine Einleitungsfrage, Tippfehler „ihrgendwelche“ berichtigt; das Blatt hat einen **Gesamtscore /116** →
+  Zeile „FAAM Gesamtscore“ nur bei deutscher Sprache (`gesamtScore`). Drucken: nur `#ts_bericht`.
 - **`pine/`** — TradingView Pine-Script-Indikatoren. Eigener Kontext, eigene Regeln:
   siehe **`pine/CLAUDE.md`**, bevor dort etwas geändert wird.
 - **`fussball.html`** — „FC Koeppchen“: Tabelle, Ergebnisse und nächste Spiele der Jugend

@@ -2,7 +2,7 @@
 import fs from "node:fs";
 const html = fs.readFileSync(new URL("../motorik.html", import.meta.url), "utf8");
 const a = html.indexOf("/* ===== Reiz-Bausteine"), b = html.indexOf("/* ===== Ende Logik");
-const code = html.slice(a, b) + "\nreturn {SYMBOLE, FARBEN, sanitize, pool, naechsterReiz, nbackNaechster, istZiel, legende, regeln, pruefen, VORLAGEN, VORLAGE_BASIS, AUS, folgeNeu, folgeLaenge, folgeEreignisse, sprungEreignisse, kniebeugePlan, kniebeugeEreignisse, zahl, mittel, bester, sebtSeite, lsi, faamWerte, FAAM_TXT, faamCai, slsStufe, sanitizeT, testAuswertung, lsiStufe, RUMPF_KETTEN, rumpfNorm, rumpfStufe, rumpfAenderung, seitenVerhaeltnis, sanitizeR, rumpfAuswertung, sanitizeA, aclAuswertung, refProzent};";
+const code = html.slice(a, b) + "\nreturn {SYMBOLE, FARBEN, sanitize, pool, naechsterReiz, nbackNaechster, istZiel, legende, regeln, pruefen, VORLAGEN, VORLAGE_BASIS, AUS, folgeNeu, folgeLaenge, folgeEreignisse, sprungEreignisse, kniebeugePlan, kniebeugeEreignisse, zahl, mittel, bester, sebtSeite, lsi, faamWerte, FAAM_TXT, faamCai, slsStufe, sanitizeT, testAuswertung, lsiStufe, RUMPF_KETTEN, rumpfNorm, rumpfStufe, rumpfAenderung, seitenVerhaeltnis, sanitizeR, rumpfAuswertung, sanitizeA, aclAuswertung, refProzent, TESTGRUPPEN, TEST_IDS, sanitizeP, beinFuer, bmi, gruppeAn};";
 const M = new Function(code)();
 let fehler = 0;
 const ok = (b, t)=>{ if(!b){ fehler++; console.log("✗", t); } };
@@ -244,9 +244,12 @@ for(const v of M.VORLAGEN){
   const fw = M.faamWerte(["4","3","na","","2"]);
   ok(fw.n===3 && fw.sum===9 && fw.na===1 && fw.offen===1 && nah(fw.prozent,75), "Tests: FAAM N/A zählt nicht, offene gezählt");
   ok(M.faamWerte(["na",""]).prozent===null && nah(M.faamWerte(Array(7).fill("4")).prozent,100) && M.faamWerte(Array(21).fill("0")).prozent===0, "Tests: FAAM Grenzen");
-  const tf = M.sanitizeT({faam:{adl:["4","x","na"], sp:Array(9).fill("3"), gesamt:"fast", adlSelbst:"80", sprache:"de"}});
+  const tf = M.sanitizeT({faam:{adl:["4","x","na"], sp:Array(9).fill("3"), gesamt:"fast", adlSelbst:"80", sprache:"xx"}});
   ok(tf.faam.adl.length===21 && tf.faam.adl[0]==="4" && tf.faam.adl[1]==="" && tf.faam.adl[2]==="na" && tf.faam.sp.length===8 && tf.faam.gesamt==="fast" && tf.faam.adlSelbst==="80" && tf.faam.sprache==="fr", "Tests: sanitizeT FAAM");
   ok(M.faamCai("adl",89.9)===true && M.faamCai("adl",90)===false && M.faamCai("sp",79)===true && M.faamCai("sp",80)===false && M.faamCai("adl",null)===null, "Tests: FAAM-Grenzen Alltag 90 / Sport 80");
+  ok(M.FAAM_TXT.de.adl.length===21 && M.FAAM_TXT.de.sp.length===8 && M.FAAM_TXT.de.antw.length===6 && M.FAAM_TXT.de.adl[0]==="Stehen" && M.FAAM_TXT.de.sp[0]==="Rennen", "Tests: FAAM deutsch 21 + 8 Fragen");
+  ok(M.sanitizeT({faam:{sprache:"de"}}).faam.sprache==="de" && M.sanitizeT({faam:{sprache:"en"}}).faam.sprache==="en", "Tests: FAAM-Sprache de/en bleibt");
+  ok(nah(M.faamWerte(Array(21).fill("4").concat(Array(8).fill("0"))).prozent, 84/116*100), "Tests: FAAM Gesamtscore über 29 Fragen = Punkte ÷ 116");
   const alt7 = M.sanitizeT({faam:{sp:["4","4","4","4","4","2","1"], sprache:"en"}});
   ok(alt7.faam.sp.join(",")==="4,4,4,4,4,,2,1" && alt7.faam.sprache==="en", "Tests: 7 alte Sport-Antworten rücken um „Low impact“ auf");
   ok(M.sanitizeT({faam:{avqP:"60", avqN:"21"}, rsi:{sum:"80"}}).faam.adl.every(x=>x===""), "Tests: alte Summen-Felder verworfen");
@@ -299,6 +302,20 @@ for(const v of M.VORLAGEN){
   const c = M.sanitizeA({abstand:"35", seite:"oben", hop:{g:"x"}, refHop:150});
   ok(c.abstand==="40" && c.seite==="rechts" && c.hop.g.length===3 && c.refHop==="150", "Kreuzband: sanitizeA");
   ok(JSON.stringify(M.sanitizeA(JSON.parse(JSON.stringify(a))))===JSON.stringify(a), "Kreuzband: sanitizeA bleibt stabil");
+}
+
+{ // Tests: Auswahl und Patient
+  const nah = (a,b)=> a!==null && Math.abs(a-b)<1e-9;
+  ok(M.TEST_IDS.length===10 && new Set(M.TEST_IDS).size===10 && M.TESTGRUPPEN.length===3, "Patient: 10 Tests in 3 Gruppen, ids eindeutig");
+  ok(M.sanitize({modus:"rumpf"}).modus==="tests" && M.sanitize({modus:"acl"}).modus==="tests" && M.sanitize({modus:"tests"}).modus==="tests", "Patient: alte Knöpfe Rumpf/Kreuzband → Tests");
+  const p = M.sanitizeP({name:"Muster Max", svn:"1980010112345", seite:"links", beinL:"90", beinR:"92", geschl:"f", sportler:false, wahl:["faam","x","sls","r_lat"], datum:"2026-12-10", groesse:"180", gewicht:"81"});
+  ok(p.name==="Muster Max" && p.svn==="1980010112345" && p.seite==="links" && p.geschl==="f" && p.sportler===false && p.datum==="2026-12-10", "Patient: sanitizeP übernimmt Felder");
+  ok(p.wahl.join()==="sls,faam,r_lat", "Patient: Auswahl gefiltert und in fester Reihenfolge");
+  const b = M.beinFuer(p); ok(b.v==="90" && b.g==="92", "Patient: Beinlänge verletzt = linke bei Seite links");
+  const b2 = M.beinFuer({...p, seite:"rechts"}); ok(b2.v==="92" && b2.g==="90", "Patient: Beinlänge Seite rechts");
+  ok(nah(M.bmi("180","81"), 25) && M.bmi("", "80")===null && M.bmi("1,8","80")===null, "Patient: BMI (Grösse in cm)");
+  ok(M.gruppeAn(p,"sg") && !M.gruppeAn(p,"kb") && M.gruppeAn(p,"rk"), "Patient: Gruppe an, wenn ein Test daraus gewählt");
+  const leer = M.sanitizeP(null); ok(leer.seite==="rechts" && leer.wahl.length>0 && M.sanitizeP({wahl:[]}).wahl.length===0, "Patient: Vorgabe und leere Auswahl");
 }
 
 console.log(fehler ? `${fehler} Fehler` : "motorik: alles grün");

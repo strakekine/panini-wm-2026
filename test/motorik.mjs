@@ -2,7 +2,7 @@
 import fs from "node:fs";
 const html = fs.readFileSync(new URL("../motorik.html", import.meta.url), "utf8");
 const a = html.indexOf("/* ===== Reiz-Bausteine"), b = html.indexOf("/* ===== Ende Logik");
-const code = html.slice(a, b) + "\nreturn {SYMBOLE, FARBEN, sanitize, pool, naechsterReiz, nbackNaechster, istZiel, legende, regeln, pruefen, VORLAGEN, VORLAGE_BASIS, AUS, folgeNeu, folgeLaenge, folgeEreignisse, sprungEreignisse, kniebeugePlan, kniebeugeEreignisse};";
+const code = html.slice(a, b) + "\nreturn {SYMBOLE, FARBEN, sanitize, pool, naechsterReiz, nbackNaechster, istZiel, legende, regeln, pruefen, VORLAGEN, VORLAGE_BASIS, AUS, folgeNeu, folgeLaenge, folgeEreignisse, sprungEreignisse, kniebeugePlan, kniebeugeEreignisse, zahl, mittel, bester, sebtSeite, lsi, faamProzent, rsiProzent, slsStufe, sanitizeT, testAuswertung, lsiStufe};";
 const M = new Function(code)();
 let fehler = 0;
 const ok = (b, t)=>{ if(!b){ fehler++; console.log("✗", t); } };
@@ -222,6 +222,40 @@ for(const v of M.VORLAGEN){
   const s = M.sanitize({...M.VORLAGE_BASIS, ...v.s, typen: v.s.typen ? {...M.AUS, ...v.s.typen} : undefined});
   ok(M.pool(s).length>0, `Vorlage „${v.name}“ hat keine Reize`);
   ok(!M.pruefen(s).length, `Vorlage „${v.name}“ warnt: ${M.pruefen(s)}`);
+}
+
+// Tests Sprunggelenk: Rechnen mit bekannten Zahlen
+{
+  const nah = (a,b)=> a!==null && Math.abs(a-b)<1e-9;
+  ok(M.zahl("12,5")===12.5 && M.zahl(" 3 ")===3 && M.zahl("")===null && M.zahl("abc")===null && M.zahl("-2")===null, "Tests: zahl()");
+  ok(M.mittel(["60","", "66"])===63 && M.mittel(["",""])===null, "Tests: mittel()");
+  ok(M.bester(["12,4","11,9"], true)===11.9 && M.bester(["0",""], true)===null, "Tests: bester()");
+  // SEBT: Beinlänge 90, Mittel ANT 63 → 70 %
+  const sd = {ant:["60","63","66"], pm:["90","90","90"], pl:["81","81","81"]};
+  const m = M.sebtSeite(sd, "90", "mittel"), x = M.sebtSeite(sd, "90", "max");
+  ok(nah(m.ant,70) && nah(m.pm,100) && nah(m.pl,90) && nah(m.comp,(70+100+90)/3), "Tests: SEBT Mittel");
+  ok(nah(x.ant,66/90*100), "Tests: SEBT bester");
+  ok(M.sebtSeite({...sd, pl:["","",""]}, "90", "mittel").comp===null, "Tests: Composite ohne alle Richtungen");
+  ok(M.sebtSeite(sd, "", "mittel").ant===null, "Tests: SEBT ohne Beinlänge");
+  // LSI: Höhe/Weite verletzt/gesund, Zeit gesund/verletzt (verletzt langsamer → unter 100)
+  ok(nah(M.lsi(100,90),90) && nah(M.lsi(10,12.5,true),80) && M.lsi(null,5)===null && M.lsi(0,5)===null, "Tests: LSI");
+  ok(M.lsiStufe(90)==="gut" && M.lsiStufe(89.9)==="mittel" && M.lsiStufe(79)==="schwach", "Tests: LSI-Stufe");
+  ok(nah(M.faamProzent("63","21"),75) && nah(M.faamProzent("24","8"),75) && M.faamProzent("10","")===null, "Tests: FAAM");
+  ok(nah(M.rsiProzent("90"),75) && M.rsiProzent("")===null, "Tests: ALR-RSI");
+  ok(M.slsStufe(0)==="keine" && M.slsStufe(3)==="1–3" && M.slsStufe(4)==="mehr als 3", "Tests: SLS-Stufe wie Ankle-GO");
+  // Gesamte Auswertung
+  const t = M.sanitizeT({seite:"links", sls:{g:"1", v:"4", inst:"ja"}, side:{g:["10,0","9,5"], v:["12,0",""]}, f8:{g:["",""], v:["",""]},
+    sebt:{bein:{g:"90", v:"90"}, g:sd, v:{ant:["54","54","54"], pm:["90","90","90"], pl:["81","81","81"]}}});
+  const z = M.testAuswertung(t);
+  const sls = z.find(r=>r.test==="Single Leg Stance"), sh = z.find(r=>r.test==="Side Hop"), ant = z.find(r=>r.teil.startsWith("anterior"));
+  ok(sls.diff===3 && sls.inst==="ja" && sls.lsi===null, "Tests: SLS-Zeile");
+  ok(nah(sh.g,9.5) && nah(sh.v,12) && nah(sh.lsi,9.5/12*100), "Tests: Side-Hop-Zeile");
+  ok(nah(ant.lsi,60/70*100), "Tests: SEBT-ANT-LSI");
+  ok(z.find(r=>r.test==="Figure of 8").lsi===null, "Tests: leerer Test ohne LSI");
+  // sanitizeT räumt auf
+  const s2 = M.sanitizeT({seite:"oben", sebtArt:"x", kuerzel:"A".repeat(50), datum:"gestern", sls:{inst:"vielleicht"}, side:{g:"kaputt"}});
+  ok(s2.seite==="rechts" && s2.sebtArt==="mittel" && s2.kuerzel.length===20 && s2.datum==="" && s2.sls.inst==="" && s2.side.g.length===2, "Tests: sanitizeT");
+  ok(JSON.stringify(M.sanitizeT(JSON.parse(JSON.stringify(t))))===JSON.stringify(t), "Tests: sanitizeT bleibt stabil");
 }
 
 console.log(fehler ? `${fehler} Fehler` : "motorik: alles grün");

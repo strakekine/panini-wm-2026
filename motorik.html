@@ -123,6 +123,49 @@
   .kleg b{font-size:max(48px,9.5vmin);line-height:max(60px,12vmin);font-weight:400}
   #legende .kleg{display:none}
   .startleiste{position:sticky;bottom:0;padding:10px 0 12px;background:linear-gradient(transparent,var(--bg) 30%)}
+  /* Tests Sprunggelenk */
+  .tcard h2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .tcard details{margin:-2px 0 10px}
+  .tcard summary{color:var(--acc);cursor:pointer;font-size:14px}
+  .tcard details p,.tcard details li{color:#b4bdc9;font-size:14px;margin:6px 0}
+  .tcard details ul{margin:4px 0;padding-left:20px}
+  .tgrid{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px 10px;align-items:center}
+  .tgrid .kopf{color:var(--mut);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+  .tgrid .kopf.v{color:#ff8a8a}
+  .tgrid .lab{color:var(--tx);font-size:14px}
+  .tin{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .tin input{flex:0 0 auto;width:70px;font-size:17px;padding:7px;border-radius:8px;border:1px solid var(--line);background:#0f1318;color:var(--tx);text-align:right}
+  .tin .u{color:var(--mut);font-size:13px}
+  .tin button,.tbtn{font-size:15px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#222a35;color:var(--tx);cursor:pointer}
+  .tbtn.gross{font-size:17px;padding:10px 16px}
+  .tbtn.prim{background:var(--acc);color:#04121f;border:0;font-weight:700}
+  .terg{color:var(--mut);font-size:14px;margin-top:8px}
+  .terg b{color:var(--tx)}
+  .uhr{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;min-width:110px}
+  .uhrbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0;padding:10px;border-radius:10px;background:#10151c}
+  .lsi{font-weight:800;padding:2px 8px;border-radius:6px}
+  .lsi.gut{background:#173d2a;color:#5fe39a}.lsi.mittel{background:#44361a;color:#ffc35c}.lsi.schwach{background:#4a1d22;color:#ff7b7b}
+  table.tueb{width:100%;border-collapse:collapse;font-size:14px}
+  table.tueb th,table.tueb td{padding:6px 5px;border-bottom:1px solid var(--line);text-align:right}
+  table.tueb th:first-child,table.tueb td:first-child{text-align:left}
+  table.tueb th{color:var(--mut);font-weight:600}
+  table.tueb tr.haupt td{font-weight:700}
+  .tueb .sub2{color:var(--mut);font-size:12px;display:block}
+  .drucktitel{display:none}
+  @media print{
+    body{background:#fff;color:#000;padding:0}
+    body *{visibility:hidden}
+    #tests,#tests *{visibility:visible}
+    #tests{position:absolute;left:0;top:0;width:100%}
+    #tests .card{background:#fff;border:1px solid #bbb;color:#000;break-inside:avoid}
+    #tests .noprint,#tests details,#tests .uhrbox,#tests button{display:none!important}
+    .drucktitel{display:block!important;font-size:20px;font-weight:700;margin:0 0 6px}
+    #tests input{border:0;background:#fff;color:#000}
+    #tests .tgrid .lab,#tests .terg b,table.tueb td{color:#000}
+    .lsi.gut,.lsi.mittel,.lsi.schwach{background:#fff;color:#000;border:1px solid #000}
+    #tests .chip:not(.on){display:none}
+    #tests .chip.on{background:#fff;color:#000;border:1px solid #000;font-weight:700}
+  }
   @media (max-width:520px){ .ueb{gap:12px;padding:14px} .ueb .ico{width:50px;height:50px;font-size:28px} .ueb .tx b{font-size:18px} .slot{margin-left:6px;padding-left:8px} }
 </style>
 </head>
@@ -260,7 +303,21 @@
   <div class="foot">Motorik · Fassung <span id="fassung"></span></div>
 </div>
 
-<div id="ablage" hidden></div>
+<div id="ablage" hidden>
+  <div id="tests">
+    <div class="drucktitel">Tests Sprunggelenk</div>
+    <div class="card tcard">
+      <h2>Patient</h2>
+      <div class="row"><label for="t_kuerzel">Kürzel oder Code (kein Name)</label><input type="text" id="t_kuerzel" data-tt="kuerzel" maxlength="20" autocomplete="off"></div>
+      <div class="row"><label for="t_datum">Datum</label><input type="date" id="t_datum" data-tt="datum" style="font-size:16px;padding:7px;border-radius:8px;border:1px solid var(--line);background:#0f1318;color:var(--tx)"></div>
+      <div class="row"><label>Verletzte Seite</label><span class="chips"><span class="chip" data-tseite="links">links</span><span class="chip" data-tseite="rechts">rechts</span></span></div>
+      <div class="row noprint"><button class="tbtn" id="t_neu">Neuer Patient (alles leeren)</button><button class="tbtn" id="t_druck">Drucken / PDF</button></div>
+      <div class="hint noprint">Gespeichert wird nur dieser eine Test auf diesem Computer, bis „Neuer Patient“. Nichts geht ins Internet.</div>
+    </div>
+    <div id="t_karten"></div>
+    <div class="card tcard" id="t_uebersicht"></div>
+  </div>
+</div>
 
 <div id="stage">
   <div id="reiz"></div>
@@ -276,7 +333,7 @@
 
 <script>
 "use strict";
-const FASSUNG = "08.12.2026 g";
+const FASSUNG = "10.12.2026 a";
 const KEY = "motorik_v1";
 
 /* ===== Reiz-Bausteine ===== */
@@ -329,6 +386,8 @@ const MODI = [
    hint:"Symbole laufen ab. Ist eines dasselbe wie n Schritte vorher, führt der Patient die Aktion aus — z. B. Ball kicken (3-Back nach Knöbel & Lautenbach)."},
   {id:"kniebeuge", name:"Kniebeuge & Ausfallschritt", ico:"🏋️", farbe:"#4a2230", farbe2:"#ff6b8b", tag:"Kraft · Halten · Landung",
    hint:"Ein Männchen gibt den Takt: runter, ✋ = unten bleiben, hoch — oder statt aufstehen aus der unteren Position springen. Im Ausfallschritt auch Sprung mit Beinwechsel; mit Farben in die Richtung der Farbe."},
+  {id:"tests", name:"Tests Sprunggelenk", ico:"🦶", farbe:"#1d3f45", farbe2:"#3fd0c9", tag:"Testbatterie · gesund gegen verletzt",
+   hint:"Single Leg Stance, SEBT, Side Hop, Figure of 8 und die Fragebögen FAAM und ALR-RSI. Beide Seiten eintragen — die App rechnet den Seitenvergleich (LSI) und zeigt eine Übersicht zum Drucken."},
 ];
 const K_ARTEN = [{id:"kniebeuge", name:"Kniebeuge"}, {id:"lunge", name:"Ausfallschritt"}];
 const AUS = {farben:false,pfeile:false,zahlen:false,felder:false,rechnen:false,nogo:false};
@@ -638,6 +697,73 @@ function pruefen(s){
   if(s.modus==="sprung" && !s.ton) w.push("Ohne Ton ist die Ansage nur zu sehen — für Sprünge ist der Ton besser.");
   return w;
 }
+/* ----- Tests Sprunggelenk (reine Logik) ----- */
+// Zahl aus Eingabe: Komma oder Punkt, leer/unsinnig = null
+function zahl(v){ if(v===null || v===undefined) return null; const x = Number(String(v).trim().replace(",", ".")); return String(v).trim()!=="" && Number.isFinite(x) && x>=0 ? x : null; }
+function gueltig(arr){ return (arr||[]).map(zahl).filter(x=>x!==null); }
+function mittel(arr){ const a = gueltig(arr); return a.length ? a.reduce((x,y)=>x+y,0)/a.length : null; }
+function bester(arr, kleinerBesser){ const a = gueltig(arr).filter(x=>x>0); return a.length ? (kleinerBesser ? Math.min(...a) : Math.max(...a)) : null; }
+// SEBT: Reichweite in % der Beinlänge, je Richtung Mittel oder bester der 3 Versuche; Composite = Mittel der drei
+const SEBT_RICHT = [{id:"ant", name:"anterior (ANT)"}, {id:"pm", name:"posteromedial (PM)"}, {id:"pl", name:"posterolateral (PL)"}];
+function sebtSeite(seite, bein, art){
+  const b = zahl(bein), o = {};
+  for(const r of SEBT_RICHT){
+    const w = art==="max" ? bester(seite[r.id]) : mittel(seite[r.id]);
+    o[r.id] = (w!==null && b) ? w/b*100 : null;
+  }
+  o.comp = SEBT_RICHT.every(r=>o[r.id]!==null) ? (o.ant+o.pm+o.pl)/3 : null;
+  return o;
+}
+// Seitenvergleich in %: 100 = gleich gut. Bei Zeiten ist weniger besser, darum umgedreht.
+function lsi(g, v, kleinerBesser){
+  if(g===null || v===null || g<=0 || v<=0) return null;
+  return kleinerBesser ? g/v*100 : v/g*100;
+}
+function faamProzent(punkte, fragen){ const p = zahl(punkte), n = zahl(fragen); return (p!==null && n) ? Math.min(100, p/(n*4)*100) : null; }
+function rsiProzent(summe){ const x = zahl(summe); return x===null ? null : Math.min(100, x/1.2); }
+function slsStufe(fehler){ return fehler===null ? "" : fehler===0 ? "keine" : fehler<=3 ? "1–3" : "mehr als 3"; }
+const T_DEF = {kuerzel:"", datum:"", seite:"rechts", sebtArt:"mittel",
+  sls:{g:"", v:"", inst:""}, sebt:{bein:{g:"", v:""}, g:{ant:["","",""], pm:["","",""], pl:["","",""]}, v:{ant:["","",""], pm:["","",""], pl:["","",""]}, inst:""},
+  side:{g:["",""], v:["",""], inst:""}, f8:{g:["",""], v:["",""], inst:""},
+  faam:{avqP:"", avqN:"21", spP:"", spN:"8"}, rsi:{sum:""}};
+function sanitizeT(t){
+  const o = JSON.parse(JSON.stringify(T_DEF));
+  if(!t || typeof t!=="object") return o;
+  const s = v=> typeof v==="string" ? v.slice(0,12) : (typeof v==="number" ? String(v) : "");
+  const ja = v=> v==="ja"||v==="nein" ? v : "";
+  o.kuerzel = typeof t.kuerzel==="string" ? t.kuerzel.slice(0,20) : "";
+  o.datum = /^\d{4}-\d{2}-\d{2}$/.test(t.datum||"") ? t.datum : "";
+  if(t.seite==="links") o.seite = "links";
+  if(t.sebtArt==="max") o.sebtArt = "max";
+  for(const k of ["sls","side","f8","sebt"]) if(t[k]) o[k].inst = ja(t[k].inst);
+  if(t.sls){ o.sls.g = s(t.sls.g); o.sls.v = s(t.sls.v); }
+  for(const k of ["side","f8"]) for(const sd of ["g","v"]) if(t[k] && Array.isArray(t[k][sd])) o[k][sd] = [0,1].map(i=>s(t[k][sd][i]));
+  if(t.sebt){
+    for(const sd of ["g","v"]){
+      if(t.sebt.bein) o.sebt.bein[sd] = s(t.sebt.bein[sd]);
+      for(const r of SEBT_RICHT) if(t.sebt[sd] && Array.isArray(t.sebt[sd][r.id])) o.sebt[sd][r.id] = [0,1,2].map(i=>s(t.sebt[sd][r.id][i]));
+    }
+  }
+  if(t.faam) for(const k of ["avqP","avqN","spP","spN"]) if(k in t.faam) o.faam[k] = s(t.faam[k]);
+  if(t.rsi) o.rsi.sum = s(t.rsi.sum);
+  return o;
+}
+// Übersicht: je Zeile Test, gesund, verletzt, Einheit, LSI (oder null), Instabilität
+function testAuswertung(t){
+  const z = [];
+  const slsG = zahl(t.sls.g), slsV = zahl(t.sls.v);
+  z.push({test:"Single Leg Stance", teil:"Fehler in 20 s", g:slsG, v:slsV, einh:"", lsi:null, diff: (slsG!==null && slsV!==null) ? slsV-slsG : null, inst:t.sls.inst, stufe:slsStufe(slsV)});
+  const sg = sebtSeite(t.sebt.g, t.sebt.bein.g, t.sebtArt), sv = sebtSeite(t.sebt.v, t.sebt.bein.v, t.sebtArt);
+  for(const r of SEBT_RICHT) z.push({test:"SEBT", teil:r.name, g:sg[r.id], v:sv[r.id], einh:"%", lsi:lsi(sg[r.id], sv[r.id]), inst:""});
+  z.push({test:"SEBT", teil:"Composite", g:sg.comp, v:sv.comp, einh:"%", lsi:lsi(sg.comp, sv.comp), inst:t.sebt.inst, haupt:true});
+  for(const [k,name] of [["side","Side Hop"],["f8","Figure of 8"]]){
+    const g = bester(t[k].g, true), v = bester(t[k].v, true);
+    z.push({test:name, teil:"bester Versuch", g, v, einh:"s", lsi:lsi(g, v, true), inst:t[k].inst});
+  }
+  return z;
+}
+function lsiStufe(x){ return x===null ? "" : x>=90 ? "gut" : x>=80 ? "mittel" : "schwach"; }
+
 /* ===== Ende Logik ===== */
 
 /* ===== Speicher ===== */
@@ -688,8 +814,10 @@ function zeigen(){
   document.querySelectorAll("[data-modi]").forEach(el=>{ el.hidden = !el.dataset.modi.split(" ").includes(S.modus); });
   document.querySelectorAll("[data-m]").forEach(el=>el.classList.toggle("on", OFFEN && S.modus===el.dataset.m));
   const slot = document.querySelector(`[data-slot="${OFFEN ? S.modus : ""}"]`);
-  if(slot){ if($("einst").parentNode!==slot) slot.appendChild($("einst")); }
-  else if($("einst").parentNode!==$("ablage")) $("ablage").appendChild($("einst"));
+  const panel = S.modus==="tests" ? $("tests") : $("einst"), anderes = S.modus==="tests" ? $("einst") : $("tests");
+  if(anderes.parentNode!==$("ablage")) $("ablage").appendChild(anderes);
+  if(slot){ if(panel.parentNode!==slot) slot.appendChild(panel); }
+  else if(panel.parentNode!==$("ablage")) $("ablage").appendChild(panel);
   document.querySelectorAll("[data-vm]").forEach(el=>el.hidden = el.dataset.vm!==S.modus);
   for(const k in S.typen){ $("t_"+k).checked = S.typen[k]; document.querySelector(`.typ[data-typ="${k}"]`).classList.toggle("off", !S.typen[k]); }
   document.querySelectorAll("[data-f]").forEach(el=>el.classList.toggle("on", S.farben.includes(el.dataset.f)));
@@ -1058,6 +1186,177 @@ document.addEventListener("visibilitychange", ()=>{
   if(document.hidden && L.an && !L.pause) pauseAn();
   if(!document.hidden && L.an) wachHalten();
 });
+
+/* ===== Tests Sprunggelenk: Oberfläche ===== */
+const TKEY = "motorik_tests_v1";
+let T = (()=>{ try{ return sanitizeT(JSON.parse(localStorage.getItem(TKEY))); }catch(e){ return sanitizeT(null); } })();
+if(!T.datum) T.datum = heuteISO();
+function heuteISO(){ const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
+function tSpeichern(){ try{ localStorage.setItem(TKEY, JSON.stringify(T)); }catch(e){} }
+const zf = (x, n=1)=> x===null ? "–" : x.toFixed(n).replace(".", ",");
+function pfad(o, p){ const k = p.split("."); for(let i=0;i<k.length-1;i++) o = o[k[i]]; return [o, k.at(-1)]; }
+function tGet(p){ const [o,k] = pfad(T,p); return o[k]; }
+function tSet(p, v){ const [o,k] = pfad(T,p); o[k] = v; }
+const seiteG = ()=> T.seite==="links" ? "rechts" : "links";
+
+function feld(p, u, breite){ return `<input type="text" inputmode="decimal" data-tp="${p}" value="${esc(tGet(p))}" autocomplete="off"${breite?` style="width:${breite}px"`:""}>${u?`<span class="u">${u}</span>`:""}`; }
+function kopf(){ return `<span></span><span class="kopf">gesund (<span class="hg"></span>)</span><span class="kopf v">verletzt (<span class="hv"></span>)</span>`; }
+function instHtml(id){ return `<div class="row"><label>Gefühl von Instabilität im Test (verletzte Seite)?</label><span class="chips"><span class="chip" data-tinst="${id}" data-w="ja">ja</span><span class="chip" data-tinst="${id}" data-w="nein">nein</span></span></div>`; }
+function uhrHtml(id){ return `<div class="uhrbox noprint"><span class="uhr" id="uhr_${id}">0,00</span><button class="tbtn prim" data-uhr="${id}">Start</button><button class="tbtn" data-uhrnull="${id}">0</button>
+  <span class="u" style="color:var(--mut)">Zeit eintragen bei</span><button class="tbtn" data-ufill="${id}" data-sd="g">gesund</button><button class="tbtn" data-ufill="${id}" data-sd="v">verletzt</button></div>`; }
+const QUELLE = t=>`<p style="font-size:12px">Quelle: ${t}</p>`;
+
+function testKartenBauen(){
+  const zwei = id=> ["g","v"].map(sd=>`<span class="tin">${feld(`${id}.${sd}.0`,"s")}${feld(`${id}.${sd}.1`,"s")}</span>`).join("");
+  $("t_karten").innerHTML = `
+  <div class="card tcard"><h2>1 · Single Leg Stance <span id="t_erg_sls" class="terg"></span></h2>
+    <details><summary>Durchführung</summary>
+      <p>Einbeinstand auf der getesteten Seite, Knie 0–10° gebeugt, Hände an den Hüften. Das freie Bein ist in Hüfte und Knie leicht gebeugt (etwa 45°). Dann Augen zu und 20 s das Gleichgewicht halten. Vorher zwei Probedurchgänge.</p>
+      <p>Jeder Fehler zählt einen Punkt:</p>
+      <ul><li>Hände lösen sich von den Hüften</li><li>Augen gehen auf</li><li>Fuß versetzt, Stolpern oder Fallen</li><li>Hüfte mehr als 30° in Abduktion oder Flexion</li><li>Vorfuß oder Ferse des Standbeins hebt ab</li><li>länger als 5 s aus der Ausgangsstellung</li></ul>
+      ${QUELLE("Riemann, Caggiano &amp; Lephart 1999, J Sport Rehabil 8:171–183")}</details>
+    <div class="uhrbox noprint"><span class="uhr" id="uhr_sls">20</span><button class="tbtn prim" id="t_sls20">20 s starten</button><span class="u" style="color:var(--mut)">Ton bei Start und Ende</span></div>
+    <div class="tgrid">${kopf()}<span class="lab">Fehler</span>
+      ${["g","v"].map(sd=>`<span class="tin"><button data-tplus="sls.${sd}" data-d="-1">−</button>${feld(`sls.${sd}`,"",56)}<button data-tplus="sls.${sd}" data-d="1">+1</button></span>`).join("")}</div>
+    ${instHtml("sls")}</div>
+
+  <div class="card tcard"><h2>2 · Star Excursion Balance Test <span id="t_erg_sebt" class="terg"></span></h2>
+    <details><summary>Durchführung</summary>
+      <p>Einbeinstand auf der getesteten Seite in der Mitte eines Y aus drei Linien, Hände an den Hüften. Mit dem freien Fuß in jeder Richtung so weit wie möglich auf die Linie tippen und zurück in die Ausgangsstellung.</p>
+      <p>Richtungen anterior, posteromedial, posterolateral, je 4 Probeversuche, dann 3 gewertete. Ungültig, wenn die Hände sich lösen, die Ferse des Standbeins abhebt, das Gleichgewicht verloren geht oder Gewicht auf den freien Fuß kommt.</p>
+      <p>Beinlänge: Spina iliaca anterior superior bis Innenknöchel des Standbeins. Die Reichweite wird in % davon angegeben, damit man vergleichen kann.</p>
+      ${QUELLE("Picot et al. 2021, Int J Athl Ther Train 26:285–293")}</details>
+    <div class="row"><label>Je Richtung zählt</label><span class="chips"><span class="chip" data-tsart="mittel">Mittel der 3 Versuche</span><span class="chip" data-tsart="max">bester Versuch</span></span></div>
+    <div class="tgrid">${kopf()}
+      <span class="lab">Beinlänge</span><span class="tin">${feld("sebt.bein.g","cm")}</span><span class="tin">${feld("sebt.bein.v","cm")}</span>
+      ${SEBT_RICHT.map(r=>`<span class="lab">${r.name}<br><span class="u" style="color:var(--mut)">3 Versuche, cm</span></span>`+["g","v"].map(sd=>`<span class="tin">${[0,1,2].map(i=>feld(`sebt.${sd}.${r.id}.${i}`,"",58)).join("")}</span>`).join("")).join("")}
+    </div>
+    ${instHtml("sebt")}</div>
+
+  <div class="card tcard"><h2>3 · Side Hop Test <span id="t_erg_side" class="terg"></span></h2>
+    <details><summary>Durchführung</summary>
+      <p>Einbeinig auf der getesteten Seite 10-mal hin und zurück über zwei Linien im Abstand von 30 cm springen, so schnell wie möglich. Der erste Sprung geht immer zur Seite. Die Hände müssen nicht an den Hüften bleiben.</p>
+      <p>Wird eine Linie berührt, zählt dieses Hin und Zurück nicht, der Patient springt weiter, bis 10 gültige erreicht sind. Zeit mit der Stoppuhr.</p>
+      <p>Zwei Probeläufe (etwa 50 % und 75 % vom Maximum), dann zwei gewertete, der bessere zählt.</p>
+      ${QUELLE("Caffrey et al. 2009, J Orthop Sports Phys Ther 39:799–806")}</details>
+    ${uhrHtml("side")}
+    <div class="tgrid">${kopf()}<span class="lab">Versuch 1 / 2</span>${zwei("side")}</div>
+    ${instHtml("side")}</div>
+
+  <div class="card tcard"><h2>4 · Figure of 8 <span id="t_erg_f8" class="terg"></span></h2>
+    <details><summary>Durchführung</summary>
+      <p>Einbeinig auf der getesteten Seite eine Acht um zwei Hütchen im Abstand von 5 m hüpfen, so schnell wie möglich, zwei Runden am Stück. Zeit für den ganzen Weg mit der Stoppuhr.</p>
+      <p>Zwei Probeläufe (etwa 50 % und 75 % vom Maximum), dann zwei gewertete, der bessere zählt.</p>
+      ${QUELLE("Linens et al. 2014, J Athl Train 49:15–23")}</details>
+    ${uhrHtml("f8")}
+    <div class="tgrid">${kopf()}<span class="lab">Versuch 1 / 2</span>${zwei("f8")}</div>
+    ${instHtml("f8")}</div>
+
+  <div class="card tcard"><h2>5 · Fragebogen FAAM <span id="t_erg_faam" class="terg"></span></h2>
+    <details><summary>Auswertung</summary>
+      <p>Foot and Ankle Ability Measure, der Patient füllt ihn aus: 21 Fragen Alltag, 8 Fragen Sport, jeweils für die letzte Woche. Keine Schwierigkeit = 4, leicht = 3, mäßig = 2, stark = 1, unmöglich = 0. „Nicht zutreffend“ zählt nicht mit.</p>
+      <p>Eintragen: Summe der Punkte und Anzahl der beantworteten Fragen. Prozent = Punkte ÷ (Fragen × 4).</p>
+      ${QUELLE("Borloz et al. 2011, BMC Musculoskelet Disord 12:40")}</details>
+    <div class="tgrid" style="grid-template-columns:auto 1fr 1fr"><span></span><span class="kopf">Punkte</span><span class="kopf">beantwortete Fragen</span>
+      <span class="lab">Alltag (max. 84)</span><span class="tin">${feld("faam.avqP","")}</span><span class="tin">${feld("faam.avqN","von 21")}</span>
+      <span class="lab">Sport (max. 32)</span><span class="tin">${feld("faam.spP","")}</span><span class="tin">${feld("faam.spN","von 8")}</span></div></div>
+
+  <div class="card tcard"><h2>6 · Fragebogen ALR-RSI <span id="t_erg_rsi" class="terg"></span></h2>
+    <details><summary>Auswertung</summary>
+      <p>Ankle Ligament Reconstruction – Return to Sport after Injury: psychologische Bereitschaft für die Rückkehr zum Sport. 12 Fragen (Emotionen, Vertrauen in die Leistung, Risikoeinschätzung), jede 0 bis 10.</p>
+      <p>Eintragen: Summe der 12 Antworten (max. 120). Prozent = Summe ÷ 1,2.</p>
+      ${QUELLE("Ajaka et al. 2022, Sports Med Open, doi 10.1186/s40634-022-00463-1")}</details>
+    <div class="row"><label>Summe der 12 Antworten</label><span class="tin">${feld("rsi.sum","von 120")}</span></div></div>`;
+}
+
+// abgerundet angezeigt, damit „90 %“ nie gelb ist (89,7 wäre gerundet 90)
+function lsiHtml(x){ return x===null ? "–" : `<span class="lsi ${lsiStufe(x)}">${Math.floor(x)} %</span>`; }
+function testsAktualisieren(){
+  document.querySelectorAll(".hg").forEach(el=>el.textContent = seiteG());
+  document.querySelectorAll(".hv").forEach(el=>el.textContent = T.seite);
+  document.querySelectorAll("[data-tseite]").forEach(el=>el.classList.toggle("on", T.seite===el.dataset.tseite));
+  document.querySelectorAll("[data-tsart]").forEach(el=>el.classList.toggle("on", T.sebtArt===el.dataset.tsart));
+  document.querySelectorAll("[data-tinst]").forEach(el=>el.classList.toggle("on", T[el.dataset.tinst].inst===el.dataset.w));
+  for(const k of ["kuerzel","datum"]){ const el = $("t_"+k); if(document.activeElement!==el) el.value = T[k]; }
+  const z = testAuswertung(T), zeile = (t,teil)=>z.find(x=>x.test===t && (!teil || x.teil===teil));
+  const sls = zeile("Single Leg Stance");
+  $("t_erg_sls").innerHTML = sls.v!==null ? `verletzt: <b>${slsStufe(sls.v)}</b>` : "";
+  const c = zeile("SEBT","Composite");
+  $("t_erg_sebt").innerHTML = c.lsi!==null ? `Composite ${lsiHtml(c.lsi)}` : "";
+  for(const [k,n] of [["side","Side Hop"],["f8","Figure of 8"]]){ const x = zeile(n); $("t_erg_"+k).innerHTML = x.lsi!==null ? lsiHtml(x.lsi) : ""; }
+  const fa = faamProzent(T.faam.avqP, T.faam.avqN), fs = faamProzent(T.faam.spP, T.faam.spN), rs = rsiProzent(T.rsi.sum);
+  $("t_erg_faam").innerHTML = (fa!==null||fs!==null) ? `Alltag <b>${zf(fa,0)} %</b> · Sport <b>${zf(fs,0)} %</b>` : "";
+  $("t_erg_rsi").innerHTML = rs!==null ? `<b>${zf(rs,0)} %</b>` : "";
+  const inst = w=> w==="ja" ? "ja" : w==="nein" ? "nein" : "";
+  $("t_uebersicht").innerHTML = `<h2>Übersicht ${T.kuerzel?"· "+esc(T.kuerzel):""} ${T.datum?"· "+T.datum.split("-").reverse().join("."):""}</h2>
+    <table class="tueb"><tr><th>Test</th><th>gesund (${seiteG()})</th><th>verletzt (${T.seite})</th><th>Seitenvergleich</th><th>Instabil?</th></tr>
+    ${z.map(x=>`<tr class="${x.haupt?"haupt":""}"><td>${x.test}<span class="sub2">${x.teil}</span></td>
+      <td>${zf(x.g, x.einh==="s"?2:x.einh?1:0)} ${x.g!==null?x.einh:""}</td><td>${zf(x.v, x.einh==="s"?2:x.einh?1:0)} ${x.v!==null?x.einh:""}</td>
+      <td>${x.diff!==undefined ? (x.diff===null?"–":(x.diff>0?"+":"")+x.diff+" Fehler") : lsiHtml(x.lsi)}</td><td>${inst(x.inst)}</td></tr>`).join("")}
+    <tr><td>FAAM<span class="sub2">Alltag / Sport</span></td><td colspan="2">${zf(fa,0)} % / ${zf(fs,0)} %</td><td></td><td></td></tr>
+    <tr><td>ALR-RSI<span class="sub2">psychologische Bereitschaft</span></td><td colspan="2">${zf(rs,0)} %</td><td></td><td></td></tr></table>
+    <div class="hint">Seitenvergleich (LSI) = verletzt im Verhältnis zu gesund, 100 % = gleich gut; bei Zeiten umgerechnet, weil weniger besser ist.
+    Farben: grün ab 90 %, gelb 80–89 %, rot darunter — 90 % ist eine verbreitete Faustregel für die Rückkehr zum Sport, keine Grenze aus Ankle-GO.
+    SEBT ${T.sebtArt==="max"?"mit dem besten":"mit dem Mittel der"} Versuche, in % der Beinlänge.</div>`;
+}
+
+// Stoppuhr je Test und 20-s-Uhr für den Einbeinstand
+const UHR = {};
+function uhrText(id){ const u = UHR[id]; const ms = u ? (u.lauf ? performance.now()-u.t0 : u.ms) : 0; return (ms/1000).toFixed(2).replace(".", ","); }
+function uhrTick(){
+  let laeuft = false;
+  for(const id in UHR){ $("uhr_"+id).textContent = uhrText(id); if(UHR[id].lauf) laeuft = true; }
+  if(laeuft) requestAnimationFrame(uhrTick);
+}
+let SLS20 = null;
+function sls20(){
+  if(!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
+  if(AC && AC.state==="suspended") AC.resume();
+  clearInterval(SLS20); const t0 = Date.now(); piep(880,200);
+  $("t_sls20").textContent = "läuft …";
+  SLS20 = setInterval(()=>{
+    const rest = Math.max(0, 20 - Math.floor((Date.now()-t0)/1000));
+    $("uhr_sls").textContent = rest;
+    if(rest===0){ clearInterval(SLS20); SLS20 = null; piep(660,500); $("t_sls20").textContent = "20 s starten"; }
+  }, 200);
+}
+
+document.addEventListener("input", e=>{
+  const p = e.target.dataset.tp, tt = e.target.dataset.tt;
+  if(p){ tSet(p, e.target.value.slice(0,12)); }
+  else if(tt){ T[tt] = e.target.value.slice(0, tt==="kuerzel"?20:10); }
+  else return;
+  tSpeichern(); testsAktualisieren();
+});
+document.addEventListener("click", e=>{
+  const d = e.target.closest("[data-tseite],[data-tsart],[data-tinst],[data-tplus],[data-uhr],[data-uhrnull],[data-ufill],#t_neu,#t_druck,#t_sls20");
+  if(!d) return;
+  const x = d.dataset;
+  if(x.tseite) T.seite = x.tseite;
+  else if(x.tsart) T.sebtArt = x.tsart;
+  else if(x.tinst) T[x.tinst].inst = T[x.tinst].inst===x.w ? "" : x.w;
+  else if(x.tplus){
+    const n = Math.max(0, (zahl(tGet(x.tplus))||0) + Number(x.d));
+    tSet(x.tplus, String(n)); document.querySelector(`[data-tp="${x.tplus}"]`).value = n;
+  }
+  else if(x.uhr){
+    const u = UHR[x.uhr] || (UHR[x.uhr] = {lauf:false, ms:0, t0:0});
+    if(u.lauf){ u.ms = performance.now()-u.t0; u.lauf = false; d.textContent = "Start"; }
+    else { u.t0 = performance.now(); u.ms = 0; u.lauf = true; d.textContent = "Stopp"; requestAnimationFrame(uhrTick); }
+    uhrTick(); return;
+  }
+  else if(x.uhrnull){ const u = UHR[x.uhrnull]; if(u && !u.lauf){ u.ms = 0; uhrTick(); } return; }
+  else if(x.ufill){
+    const u = UHR[x.ufill]; if(!u || u.lauf || !u.ms) return;
+    const arr = T[x.ufill][x.sd], i = arr[0]==="" ? 0 : 1, w = (u.ms/1000).toFixed(2).replace(".", ",");
+    arr[i] = w; document.querySelector(`[data-tp="${x.ufill}.${x.sd}.${i}"]`).value = w;
+  }
+  else if(d.id==="t_neu"){ if(!confirm("Alle Testwerte löschen und mit einem neuen Patienten beginnen?")) return; T = sanitizeT(null); T.datum = heuteISO(); testKartenBauen(); }
+  else if(d.id==="t_druck"){ window.print(); return; }
+  else if(d.id==="t_sls20"){ sls20(); return; }
+  tSpeichern(); testsAktualisieren();
+});
+testKartenBauen(); testsAktualisieren();
 
 let OFFEN = false;   // beim Öffnen sind alle Übungen zugeklappt (vom Nutzer)
 chipsBauen(); zeigen();

@@ -82,6 +82,17 @@ Zehn voneinander unabhängige Dinge (eins davon nur noch als Umzugsseite) (Über
   **Wechselsprung** (Lunge-Switch: springen, anderes Bein nach vorn), `kWechsel` % **der Sprünge**; Wechsel nur im
   Ausfallschritt und nur als Sprung (Test prüft beides, mit Gegenprobe). Farben gehen bei Sprung und Wechsel. Unten
   steht „Ausfallschritt n / m“, Ende „… davon x mit Sprung (y mit Wechsel)“.
+  **Fassung 10.12.2026 a — Tests Sprunggelenk** (`modus:"tests"`, 6. Knopf, vom Nutzer nach der Testbatterie von Ankle-GO,
+  Screenshots der Konsignen): Single Leg Stance (Fehler in 20 s, ±-Zähler, 20-s-Uhr mit Ton), SEBT (Beinlänge, ANT/PM/PL je 3
+  Versuche, in % der Beinlänge, Mittel oder bester Versuch umschaltbar `sebtArt`, Composite), Side Hop und Figure of 8 (je 2
+  Versuche, bester zählt, Stoppuhr mit „eintragen bei gesund/verletzt“), je „Instabilität ja/nein“ wie bei Ankle-GO, FAAM
+  (Punkte + beantwortete Fragen je Alltag/Sport → %), ALR-RSI (Summe ÷ 1,2). **Beide Seiten** (vom Nutzer: gesund gegen
+  verletzt), LSI = verletzt/gesund, bei Zeiten gesund/verletzt; Farben ≥ 90 / 80–89 / < 80 % als **Faustregel, nicht Ankle-GO**,
+  abgerundet angezeigt. **Der Ankle-GO-Score (/25) ist bewusst nicht eingebaut** — Punktetabelle unbekannt, nicht erfinden.
+  Fragebogen-Texte nicht drin (nur Summen), anklego.com ist in der Umgebung gesperrt. Eigenes Panel `#tests` (statt `#einst` in
+  den Slot gehängt, `zeigen`), eigener Speicher `motorik_tests_v1` = **ein** Test, „Neuer Patient“ leert, nur Kürzel (kein Name),
+  Drucken über `@media print` (nur `#tests`, hell). Logik `sebtSeite`, `lsi`, `faamProzent`, `rsiProzent`, `testAuswertung`,
+  `sanitizeT` im Logikblock, im Test geprüft (Gegenprobe: Zeit-LSI vertauscht → rot). Konsignen in eigenen Worten (Deutsch).
 - **`pine/`** — TradingView Pine-Script-Indikatoren. Eigener Kontext, eigene Regeln:
   siehe **`pine/CLAUDE.md`**, bevor dort etwas geändert wird.
 - **`fussball.html`** — „FC Koeppchen“: Tabelle, Ergebnisse und nächste Spiele der Jugend

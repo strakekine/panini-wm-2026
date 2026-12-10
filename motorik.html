@@ -125,6 +125,7 @@
   .startleiste{position:sticky;bottom:0;padding:10px 0 12px;background:linear-gradient(transparent,var(--bg) 30%)}
   /* Tests Sprunggelenk */
   .tcard h2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .tcard h2 .terg{text-transform:none;letter-spacing:0;font-weight:400}
   .tcard details{margin:-2px 0 10px}
   .tcard summary{color:var(--acc);cursor:pointer;font-size:14px}
   .tcard details p,.tcard details li{color:#b4bdc9;font-size:14px;margin:6px 0}
@@ -152,19 +153,35 @@
   table.tueb tr.haupt td{font-weight:700}
   .tueb .sub2{color:var(--mut);font-size:12px;display:block}
   .drucktitel{display:none}
+  /* Rumpfkrafttest */
+  .rdatum{font-size:16px;padding:7px;border-radius:8px;border:1px solid var(--line);background:#0f1318;color:var(--tx)}
+  .rwarn{font-size:15px;color:var(--mut)} .rwarn b{color:#ffc35c}
+  .rgrid{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;margin-top:8px}
+  .rgrid input.ort{width:220px;text-align:left}
+  .rbars{margin:6px 0 12px}
+  .rbar{display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:center;margin:8px 0}
+  .rbar .rlab{font-size:14px}
+  .rspur{position:relative;height:22px;background:#10151c;border-radius:6px}
+  .rnb{position:absolute;top:0;bottom:0;background:#2a3a4c;border-radius:6px}
+  .rgen{position:absolute;top:-3px;bottom:-3px;width:2px;background:#e6d14a}
+  .rres{position:absolute;top:3px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;border:2px solid #000}
+  .rres.gut{background:#5fe39a}.rres.mittel{background:#ffc35c}.rres.schwach{background:#ff7b7b}
+  .rskala{display:grid;grid-template-columns:120px 1fr;gap:8px;font-size:11px;color:var(--mut)}
+  .rskala div{display:flex;justify-content:space-between}
   @media print{
     body{background:#fff;color:#000;padding:0}
     body *{visibility:hidden}
-    #tests,#tests *{visibility:visible}
-    #tests{position:absolute;left:0;top:0;width:100%}
-    #tests .card{background:#fff;border:1px solid #bbb;color:#000;break-inside:avoid}
-    #tests .noprint,#tests details,#tests .uhrbox,#tests button{display:none!important}
+    .druck,.druck *{visibility:visible}
+    .druck{position:absolute;left:0;top:0;width:100%}
+    .druck .card{background:#fff;border:1px solid #bbb;color:#000;break-inside:avoid}
+    .druck .noprint,.druck details,.druck .uhrbox,.druck button{display:none!important}
     .drucktitel{display:block!important;font-size:20px;font-weight:700;margin:0 0 6px}
-    #tests input{border:0;background:#fff;color:#000}
-    #tests .tgrid .lab,#tests .terg b,table.tueb td{color:#000}
+    .druck input{border:0;background:#fff;color:#000}
+    .druck .tgrid .lab,.druck .terg b,table.tueb td,.druck .row label{color:#000}
     .lsi.gut,.lsi.mittel,.lsi.schwach{background:#fff;color:#000;border:1px solid #000}
-    #tests .chip:not(.on){display:none}
-    #tests .chip.on{background:#fff;color:#000;border:1px solid #000;font-weight:700}
+    .druck .chip:not(.on){display:none}
+    .druck .chip.on{background:#fff;color:#000;border:1px solid #000;font-weight:700}
+    .rnb{background:#ddd}.rspur{background:#f4f4f4;border:1px solid #bbb}.rgen{background:#000}
   }
   @media (max-width:520px){ .ueb{gap:12px;padding:14px} .ueb .ico{width:50px;height:50px;font-size:28px} .ueb .tx b{font-size:18px} .slot{margin-left:6px;padding-left:8px} }
 </style>
@@ -304,7 +321,7 @@
 </div>
 
 <div id="ablage" hidden>
-  <div id="tests">
+  <div id="tests" class="druck">
     <div class="drucktitel">Tests Sprunggelenk</div>
     <div class="card tcard">
       <h2>Patient</h2>
@@ -316,6 +333,50 @@
     </div>
     <div id="t_karten"></div>
     <div class="card tcard" id="t_uebersicht"></div>
+  </div>
+  <div id="acl" class="druck">
+    <div class="drucktitel">Tests Kreuzband</div>
+    <div class="card tcard">
+      <h2>Patient</h2>
+      <div class="row"><label for="a_kuerzel">Kürzel oder Code (kein Name)</label><input type="text" id="a_kuerzel" data-at="kuerzel" maxlength="20" autocomplete="off"></div>
+      <div class="row"><label for="a_datum">Datum</label><input type="date" id="a_datum" data-at="datum" class="rdatum"></div>
+      <div class="row"><label>Verletzte Seite</label><span class="chips"><span class="chip" data-aseite="links">links</span><span class="chip" data-aseite="rechts">rechts</span></span></div>
+      <div class="row noprint"><button class="tbtn" id="a_neu">Neuer Patient (alles leeren)</button><button class="tbtn" id="a_druck">Drucken / PDF</button></div>
+      <div class="hint noprint">Gespeichert wird nur dieser eine Test auf diesem Computer, bis „Neuer Patient“. Nichts geht ins Internet.</div>
+    </div>
+    <div id="a_karten"></div>
+    <div class="card tcard" id="a_uebersicht"></div>
+  </div>
+  <div id="rumpf" class="druck">
+    <div class="drucktitel">Rumpfkrafttest (Swiss Olympic)</div>
+    <div class="card tcard">
+      <h2>Patient</h2>
+      <div class="row"><label for="r_kuerzel">Kürzel oder Code (kein Name)</label><input type="text" id="r_kuerzel" data-rt="kuerzel" maxlength="20" autocomplete="off"></div>
+      <div class="row"><label for="r_datum">Datum</label><input type="date" id="r_datum" data-rt="datum" class="rdatum"></div>
+      <div class="row"><label>Geschlecht (für die Referenzwerte)</label><span class="chips"><span class="chip" data-rg="m">männlich</span><span class="chip" data-rg="f">weiblich</span></span></div>
+      <div class="row"><label>Bewertung genügend / mittel / ungenügend</label><span class="chips"><span class="chip" data-rsp="1">ja — Sportler</span><span class="chip" data-rsp="0">nein — nur Zeiten und Verlauf</span></span></div>
+      <div class="row noprint"><button class="tbtn" id="r_neuTest">Neuer Test, gleicher Patient</button><button class="tbtn" id="r_neu">Neuer Patient (alles leeren)</button><button class="tbtn" id="r_druck">Drucken / PDF</button></div>
+      <div class="hint noprint">„Neuer Test, gleicher Patient“ merkt die heutigen Zeiten als Vortest. Gespeichert wird nur auf diesem Computer, nichts geht ins Internet.</div>
+    </div>
+    <div class="card tcard noprint">
+      <h2>Ablauf</h2>
+      <details><summary>Vorbereitung und Regeln (Swiss Olympic)</summary>
+        <ul>
+          <li>Aufwärmen etwa 10 min, dazu Übungen für den Schultergürtel und die Testübungen selbst. Beim ersten Mal den Seitstütz auf beiden Seiten probieren, um die Lieblingsseite zu finden.</li>
+          <li>Reihenfolge immer ventral → lateral → dorsal, dazwischen je 10 min Pause (die Uhr hier zählt sie nach jedem Test).</li>
+          <li>Je Kette ein Probelauf mit höchstens 5 Wiederholungen im Takt, dann die Abbruchregeln erklären.</li>
+          <li>Takt mit Ton, im Sekundentakt. Bis zur Erschöpfung. Der Patient erfährt die Zeit nicht und wird nicht angefeuert — Bildschirm wegdrehen.</li>
+          <li>Fehler: zweimal verwarnen, beim dritten Mal ist Schluss. Oder der Patient hört von selbst auf.</li>
+          <li>Notieren: Zeit, wo die Hauptbelastung zu spüren ist (höchstens zwei Stellen), bei Schmerz Ort und Stärke 1–10.</li>
+          <li>Nach Reha oder bei Defiziten frühestens nach 6 Wochen wiederholen.</li>
+        </ul>
+        <p>Das Manual stellt die Körperposition mit einem Gerät mit verstellbaren Querstangen ein. Ohne diese Vorrichtung sind die Zeiten nur ungefähr mit den Referenzwerten vergleichbar — der Verlauf beim selben Patienten bleibt aussagekräftig.</p>
+        <p style="font-size:12px">Quelle: Swiss Olympic, Manual Leistungsdiagnostik (2016), Kap. 4.5 Grundkrafttest Rumpf; Bourban et al., Tschopp et al., Marti.</p>
+      </details>
+      <div class="uhrbox" id="r_pausebox" hidden><span class="u" style="color:var(--mut)">Pause bis zur nächsten Kette</span><span class="uhr" id="r_pause">10:00</span><button class="tbtn" id="r_pauseweg">Pause beenden</button></div>
+    </div>
+    <div id="r_karten"></div>
+    <div class="card tcard" id="r_uebersicht"></div>
   </div>
 </div>
 
@@ -333,7 +394,7 @@
 
 <script>
 "use strict";
-const FASSUNG = "10.12.2026 a";
+const FASSUNG = "10.12.2026 b";
 const KEY = "motorik_v1";
 
 /* ===== Reiz-Bausteine ===== */
@@ -388,6 +449,10 @@ const MODI = [
    hint:"Ein Männchen gibt den Takt: runter, ✋ = unten bleiben, hoch — oder statt aufstehen aus der unteren Position springen. Im Ausfallschritt auch Sprung mit Beinwechsel; mit Farben in die Richtung der Farbe."},
   {id:"tests", name:"Tests Sprunggelenk", ico:"🦶", farbe:"#1d3f45", farbe2:"#3fd0c9", tag:"Testbatterie · gesund gegen verletzt",
    hint:"Single Leg Stance, SEBT, Side Hop, Figure of 8 und die Fragebögen FAAM und ALR-RSI. Beide Seiten eintragen — die App rechnet den Seitenvergleich (LSI) und zeigt eine Übersicht zum Drucken."},
+  {id:"rumpf", name:"Rumpfkrafttest", ico:"🧱", farbe:"#3d3a1c", farbe2:"#e6d14a", tag:"Swiss Olympic · ventral, lateral, dorsal",
+   hint:"Stoppuhr mit Metronom-Ton und Verwarnungs-Zähler für die drei Rumpfketten. Bewertung genügend / mittel / ungenügend nach Swiss Olympic, Vergleich mit dem Vortest und eine Übersicht zum Drucken."},
+  {id:"acl", name:"Tests Kreuzband", ico:"🦵", farbe:"#45261d", farbe2:"#ff8f5c", tag:"Return to Sport · gesund gegen verletzt",
+   hint:"Side Hop (Linien 40, 30 oder 20 cm) und Single Leg Hop auf Weite, Hände hinter dem Rücken. Beide Seiten eintragen — Seitenvergleich (LSI), Vergleich mit deinem Referenzwert und Übersicht zum Drucken."},
 ];
 const K_ARTEN = [{id:"kniebeuge", name:"Kniebeuge"}, {id:"lunge", name:"Ausfallschritt"}];
 const AUS = {farben:false,pfeile:false,zahlen:false,felder:false,rechnen:false,nogo:false};
@@ -764,6 +829,104 @@ function testAuswertung(t){
 }
 function lsiStufe(x){ return x===null ? "" : x>=90 ? "gut" : x>=80 ? "mittel" : "schwach"; }
 
+
+/* ----- Rumpfkrafttest Swiss Olympic (reine Logik) ----- */
+// Swiss Olympic, Manual Leistungsdiagnostik (2016), Kap. 4.5: Grenzen aus Tableau 4–6, Normalbereich (Mittel ± 1 SD) aus Schéma 4–18
+const RUMPF_KETTEN = [
+  {id:"ventral", name:"Ventral",        norm:"ventral"},
+  {id:"latR",    name:"Lateral rechts", norm:"lateral"},
+  {id:"latL",    name:"Lateral links",  norm:"lateral"},
+  {id:"dorsal",  name:"Dorsal",         norm:"dorsal"},
+];
+const RUMPF_NORM = {
+  ventral:{m:{gen:118, mit:99, nb:[108,235]}, f:{gen:106, mit:87, nb:[96,209]}, fehler:9},
+  lateral:{m:{gen:66,  mit:54, nb:[59,115]},  f:{gen:59,  mit:47, nb:[52,106]}, fehler:12},
+  dorsal: {m:{gen:92,  mit:73, nb:[82,136]},  f:{gen:100, mit:81, nb:[90,172]}, fehler:9},
+};
+const RUMPF_ABBRUCH = [{id:"fehler", name:"3. Fehler"}, {id:"aufgabe", name:"aufgegeben"}, {id:"schmerz", name:"Schmerz"}];
+// Grenzen, Normalbereich, Mittelwert der Athleten und Messfehler einer Kette
+function rumpfNorm(kette, g){
+  const k = RUMPF_KETTEN.find(x=>x.id===kette); if(!k) return null;
+  const n = RUMPF_NORM[k.norm], s = n[g==="f" ? "f" : "m"];
+  return {gen:s.gen, mit:s.mit, nb:s.nb, mw:(s.nb[0]+s.nb[1])/2, sd:(s.nb[1]-s.nb[0])/2, fehler:n.fehler};
+}
+function rumpfStufe(kette, g, sek){
+  const n = rumpfNorm(kette, g); if(!n || sek===null) return "";
+  return sek>=n.gen ? "genügend" : sek>=n.mit ? "mittel" : "ungenügend";
+}
+// Änderung zum Vortest in %; echt nur, wenn sie über dem Messfehler liegt
+function rumpfAenderung(kette, alt, neu){
+  const n = rumpfNorm(kette, "m"); if(!n || !alt || !neu) return null;
+  const proz = (neu-alt)/alt*100;
+  return {proz, echt: Math.abs(proz) > n.fehler};
+}
+function seitenVerhaeltnis(a, b){ return (a && b) ? Math.min(a,b)/Math.max(a,b)*100 : null; }
+const R_LEER = {zeit:"", abbruch:"", ort:"", schmerz:""};
+const R_DEF = {kuerzel:"", datum:"", geschl:"m", sportler:true,
+  k:{ventral:{...R_LEER}, latR:{...R_LEER}, latL:{...R_LEER}, dorsal:{...R_LEER}},
+  vor:{datum:"", ventral:"", latR:"", latL:"", dorsal:""}};
+function sanitizeR(r){
+  const o = JSON.parse(JSON.stringify(R_DEF));
+  if(!r || typeof r!=="object") return o;
+  const s = (v,n=12)=> typeof v==="string" ? v.slice(0,n) : (typeof v==="number" ? String(v) : "");
+  o.kuerzel = s(r.kuerzel, 20);
+  o.datum = /^\d{4}-\d{2}-\d{2}$/.test(r.datum||"") ? r.datum : "";
+  if(r.geschl==="f") o.geschl = "f";
+  if(r.sportler===false) o.sportler = false;
+  for(const k of RUMPF_KETTEN){
+    const x = r.k && r.k[k.id];
+    if(x && typeof x==="object"){
+      o.k[k.id].zeit = s(x.zeit); o.k[k.id].ort = s(x.ort, 60); o.k[k.id].schmerz = s(x.schmerz, 4);
+      if(RUMPF_ABBRUCH.some(a=>a.id===x.abbruch)) o.k[k.id].abbruch = x.abbruch;
+    }
+    if(r.vor) o.vor[k.id] = s(r.vor[k.id]);
+  }
+  if(r.vor && /^\d{4}-\d{2}-\d{2}$/.test(r.vor.datum||"")) o.vor.datum = r.vor.datum;
+  return o;
+}
+// je Kette: Zeit, Bewertung (nicht bei Abbruch wegen Schmerz), % vom Athletenmittel, Vortest und Änderung
+function rumpfAuswertung(r){
+  return RUMPF_KETTEN.map(k=>{
+    const x = r.k[k.id], zeit = zahl(x.zeit), vor = zahl(r.vor[k.id]), n = rumpfNorm(k.id, r.geschl);
+    const schmerz = x.abbruch==="schmerz";
+    return {id:k.id, name:k.name, zeit, vor, n, abbruch:x.abbruch, ort:x.ort, schmerzWert:zahl(x.schmerz),
+      stufe: schmerz ? "" : rumpfStufe(k.id, r.geschl, zeit),
+      anteil: (zeit!==null && !schmerz) ? zeit/n.mw*100 : null,
+      aend: schmerz ? null : rumpfAenderung(k.id, vor, zeit)};
+  });
+}
+
+
+/* ----- Tests Kreuzband (reine Logik) ----- */
+// Referenzwerte vom Nutzer (Side Hop 55 Sprünge bei 40 cm, Hop 150 cm), in der App änderbar
+const ACL_ABSTAND = ["40","30","20"];
+const A_DEF = {kuerzel:"", datum:"", seite:"rechts", abstand:"40", refSide:"55", refHop:"150", side:{g:"", v:""}, hop:{g:["","",""], v:["","",""]}};
+function sanitizeA(a){
+  const o = JSON.parse(JSON.stringify(A_DEF));
+  if(!a || typeof a!=="object") return o;
+  const s = v=> typeof v==="string" ? v.slice(0,12) : (typeof v==="number" ? String(v) : "");
+  o.kuerzel = typeof a.kuerzel==="string" ? a.kuerzel.slice(0,20) : "";
+  o.datum = /^\d{4}-\d{2}-\d{2}$/.test(a.datum||"") ? a.datum : "";
+  if(a.seite==="links") o.seite = "links";
+  if(ACL_ABSTAND.includes(String(a.abstand))) o.abstand = String(a.abstand);
+  for(const k of ["refSide","refHop"]) if(k in a) o[k] = s(a[k]);
+  if(a.side) for(const sd of ["g","v"]) o.side[sd] = s(a.side[sd]);
+  if(a.hop) for(const sd of ["g","v"]) if(Array.isArray(a.hop[sd])) o.hop[sd] = [0,1,2].map(i=>s(a.hop[sd][i]));
+  return o;
+}
+function refProzent(wert, ref){ const r = zahl(ref); return (wert!==null && r) ? wert/r*100 : null; }
+// Zeilen: Side Hop (Anzahl), Hop (bester Versuch); LSI verletzt/gesund; % der Referenz je Seite
+function aclAuswertung(a){
+  const sg = zahl(a.side.g), sv = zahl(a.side.v), hg = bester(a.hop.g), hv = bester(a.hop.v);
+  const refGilt = a.abstand==="40";
+  return [
+    {id:"side", test:"Side Hop", teil:`Sprünge, Linien ${a.abstand} cm`, g:sg, v:sv, einh:"", lsi:lsi(sg, sv),
+     ref: refGilt ? zahl(a.refSide) : null, rg: refGilt ? refProzent(sg, a.refSide) : null, rv: refGilt ? refProzent(sv, a.refSide) : null},
+    {id:"hop", test:"Single Leg Hop", teil:"Weite, bester Versuch", g:hg, v:hv, einh:"cm", lsi:lsi(hg, hv),
+     ref: zahl(a.refHop), rg: refProzent(hg, a.refHop), rv: refProzent(hv, a.refHop)},
+  ];
+}
+
 /* ===== Ende Logik ===== */
 
 /* ===== Speicher ===== */
@@ -814,8 +977,8 @@ function zeigen(){
   document.querySelectorAll("[data-modi]").forEach(el=>{ el.hidden = !el.dataset.modi.split(" ").includes(S.modus); });
   document.querySelectorAll("[data-m]").forEach(el=>el.classList.toggle("on", OFFEN && S.modus===el.dataset.m));
   const slot = document.querySelector(`[data-slot="${OFFEN ? S.modus : ""}"]`);
-  const panel = S.modus==="tests" ? $("tests") : $("einst"), anderes = S.modus==="tests" ? $("einst") : $("tests");
-  if(anderes.parentNode!==$("ablage")) $("ablage").appendChild(anderes);
+  const panel = $({tests:"tests", rumpf:"rumpf", acl:"acl"}[S.modus] || "einst");
+  for(const id of ["einst","tests","rumpf","acl"]) if($(id)!==panel && $(id).parentNode!==$("ablage")) $("ablage").appendChild($(id));
   if(slot){ if(panel.parentNode!==slot) slot.appendChild(panel); }
   else if(panel.parentNode!==$("ablage")) $("ablage").appendChild(panel);
   document.querySelectorAll("[data-vm]").forEach(el=>el.hidden = el.dataset.vm!==S.modus);
@@ -1357,6 +1520,251 @@ document.addEventListener("click", e=>{
   tSpeichern(); testsAktualisieren();
 });
 testKartenBauen(); testsAktualisieren();
+
+/* ===== Rumpfkrafttest: Oberfläche ===== */
+const RKEY = "motorik_rumpf_v1";
+let R = (()=>{ try{ return sanitizeR(JSON.parse(localStorage.getItem(RKEY))); }catch(e){ return sanitizeR(null); } })();
+if(!R.datum) R.datum = heuteISO();
+function rSpeichern(){ try{ localStorage.setItem(RKEY, JSON.stringify(R)); }catch(e){} }
+function rGet(p){ const [o,k] = pfad(R,p); return o[k]; }
+function rSet(p, v){ const [o,k] = pfad(R,p); o[k] = v; }
+function rFeld(p, u, breite, text){ return `<input type="text" ${text?'class="ort"':'inputmode="decimal"'} data-rp="${p}" value="${esc(rGet(p))}" autocomplete="off"${breite?` style="width:${breite}px"`:""}>${u?`<span class="u">${u}</span>`:""}`; }
+const STUFE_KL = {"genügend":"gut", "mittel":"mittel", "ungenügend":"schwach"};
+const R_ANLEITUNG = {
+  ventral:`<p>Unterarmstütz auf dünner Matte, der Scheitel berührt ein Element des Schwedenkastens. Arme senkrecht, Unterarme parallel und schulterbreit, Daumen nach oben. Eine Querstange liegt über beiden SIPS; ihre Höhe so, dass Schultergelenk, Trochanter major und Außenknöchel auf einer Linie liegen.</p>
+    <p><b>Takt:</b> die Füße abwechselnd 2–5 cm anheben, Knie gestreckt, bei jedem Ton der andere Fuß (1 s je Fuß). Die Zeit läuft ab dem ersten Anheben mit Becken an der Stange.</p>
+    <p><b>Fehler:</b> das Becken verliert deutlich den Kontakt zur Stange.</p>`,
+  lat:`<p>Seitstütz auf dünner Matte an der Wand (oder in einer Raumecke). Füße geschlossen, Fußsohlen gegen den Kasten oder die Wand, Knie gestreckt. Fersen, Gesäß und beide Schulterblätter an der Wand. Stützarm senkrecht, Ellbogen etwas von der Wand weg, die freie Hand auf dem Beckenkamm. Querstange auf Höhe Trochanter major, so dass die Körperlängsachse gerade ist.</p>
+    <p><b>Takt:</b> Becken senken, bis es den Boden leicht berührt (nicht ablegen), und wieder hoch an die Stange. Ein Zyklus 2 s: hoher Ton = oben, tiefer Ton = unten.</p>
+    <p><b>Fehler:</b> Stange nicht erreicht, Gewicht am Boden abgelegt, Kontakt zur Wand verloren.</p>
+    <p>Laut Manual wird nur die Lieblingsseite getestet (Seitenunterschiede sind meist klein). Nach einer Verletzung oder Reha kann man die andere Seite dazunehmen — dann zeigt die Übersicht das Seitenverhältnis.</p>`,
+  dorsal:`<p>Bauchlage auf einem Schwedenkasten (4 Elemente) vor der Sprossenwand, die Fersen unter einer gepolsterten Sprosse etwa 8–10 cm über dem Kasten eingehakt. Die SIAS liegen 5 cm hinter der vorderen Kastenkante. Untere Stellung 30° Rumpfbeugung (mit Goniometer auf einer Latte über Sacrum und BWS), dort berührt die untere Stange den Angulus sterni. Obere Stellung 0°, Körper waagrecht, die obere Stange an einem Dornfortsatz der BWS.</p>
+    <p><b>Takt:</b> Oberkörper zwischen 0° und 30° auf und ab, beide Stangen nur berühren. Arme vor der Brust gekreuzt, Finger auf den Schlüsselbeinen, Ellbogen bleiben vor der unteren Stange. Ein Zyklus 2 s: hoher Ton = oben, tiefer Ton = unten. Die Zeit läuft ab dem ersten Berühren der oberen Stange.</p>
+    <p><b>Fehler:</b> obere Stange nicht erreicht, auf der unteren Stange abgestützt.</p>`,
+};
+
+function rumpfKartenBauen(){
+  $("r_karten").innerHTML = RUMPF_KETTEN.map((k,i)=>`
+  <div class="card tcard"><h2>${i===0?"1":i<3?"2":"3"} · ${k.name}${k.id==="latR"?" <span class=\"u\" style=\"font-size:13px;color:var(--mut)\">(Lieblingsseite reicht)</span>":k.id==="latL"?" <span class=\"u\" style=\"font-size:13px;color:var(--mut)\">(optional, für den Seitenvergleich)</span>":""} <span id="r_erg_${k.id}" class="terg"></span></h2>
+    ${k.id!=="latL" ? `<details><summary>Durchführung</summary>${R_ANLEITUNG[k.id==="latR"?"lat":k.id]}</details>` : ""}
+    <div class="uhrbox noprint"><span class="uhr" id="ruhr_${k.id}">0</span>
+      <button class="tbtn prim" data-rstart="${k.id}">Start mit Ton</button>
+      <button class="tbtn" data-rwarn="${k.id}">Verwarnung</button>
+      <button class="tbtn" data-rstop="${k.id}" data-grund="aufgabe">Aufgegeben</button>
+      <button class="tbtn" data-rstop="${k.id}" data-grund="schmerz">Schmerz</button>
+      <span class="rwarn" id="rwarn_${k.id}"></span></div>
+    <div class="rgrid">
+      <span class="lab">Zeit</span><span class="tin">${rFeld(`k.${k.id}.zeit`,"s")}</span>
+      <span class="lab">Abbruch</span><span class="chips">${RUMPF_ABBRUCH.map(a=>`<span class="chip" data-rab="${k.id}" data-w="${a.id}">${a.name}</span>`).join("")}</span>
+      <span class="lab">Hauptbelastung</span><span class="tin">${rFeld(`k.${k.id}.ort`,"",0,true)}</span>
+      <span class="lab">Schmerz 0–10</span><span class="tin">${rFeld(`k.${k.id}.schmerz`,"",56)}</span>
+      <span class="lab">Vortest</span><span class="tin">${rFeld(`vor.${k.id}`,"s")}</span>
+    </div></div>`).join("");
+}
+
+function rumpfAktualisieren(){
+  document.querySelectorAll("[data-rg]").forEach(el=>el.classList.toggle("on", R.geschl===el.dataset.rg));
+  document.querySelectorAll("[data-rsp]").forEach(el=>el.classList.toggle("on", (R.sportler?"1":"0")===el.dataset.rsp));
+  document.querySelectorAll("[data-rab]").forEach(el=>el.classList.toggle("on", R.k[el.dataset.rab].abbruch===el.dataset.w));
+  for(const k of ["kuerzel","datum"]){ const el = $("r_"+k); if(document.activeElement!==el) el.value = R[k]; }
+  const z = rumpfAuswertung(R);
+  const stufeHtml = x=> x.abbruch==="schmerz" ? "Schmerz — nicht bewertet" : (R.sportler && x.stufe) ? `<span class="lsi ${STUFE_KL[x.stufe]}">${x.stufe}</span>` : "";
+  const aendHtml = a=> !a ? "–" : `${a.proz>0?"+":""}${Math.round(a.proz)} %${a.echt ? "" : " <span class=\"sub2\" style=\"display:inline\">(im Messfehler)</span>"}`;
+  for(const x of z){
+    const t = [];
+    if(x.zeit!==null) t.push(`<b>${x.zeit} s</b>`);
+    const s = stufeHtml(x); if(s) t.push(s);
+    if(x.aend) t.push(`zum Vortest ${aendHtml(x.aend)}`);
+    $("r_erg_"+x.id).innerHTML = t.join(" · ");
+  }
+  const da = z.filter(x=>x.zeit!==null || x.vor!==null);
+  const lat = seitenVerhaeltnis(z[1].zeit, z[2].zeit);
+  const MAX = 250, pos = s=> Math.min(100, s/MAX*100);
+  const balken = z.filter(x=>x.zeit!==null).map(x=>`<div class="rbar"><span class="rlab">${x.name}</span><div class="rspur">
+      <div class="rnb" style="left:${pos(x.n.nb[0])}%;width:${pos(x.n.nb[1])-pos(x.n.nb[0])}%"></div>
+      <div class="rgen" style="left:${pos(x.n.gen)}%"></div>
+      <div class="rres ${R.sportler && x.stufe ? STUFE_KL[x.stufe] : ""}" style="left:${pos(x.zeit)}%"></div></div></div>`).join("");
+  const g = R.geschl==="f" ? "Frauen" : "Männer";
+  $("r_uebersicht").innerHTML = `<h2>Übersicht ${R.kuerzel?"· "+esc(R.kuerzel):""} ${R.datum?"· "+R.datum.split("-").reverse().join("."):""}</h2>
+    ${da.length ? `<table class="tueb"><tr><th>Kette</th><th>Zeit</th>${R.sportler?"<th>Bewertung</th>":""}<th>Grenze genügend</th><th>Mittel Athleten</th><th>Vortest</th><th>Änderung</th></tr>
+    ${da.map(x=>`<tr><td>${x.name}${x.ort||x.schmerzWert!==null?`<span class="sub2">${esc(x.ort)}${x.schmerzWert!==null?` · Schmerz ${x.schmerzWert}/10`:""}</span>`:""}</td>
+      <td>${x.zeit!==null?x.zeit+" s":"–"}${x.abbruch?`<span class="sub2">${RUMPF_ABBRUCH.find(a=>a.id===x.abbruch).name}</span>`:""}</td>
+      ${R.sportler?`<td>${stufeHtml(x)||"–"}</td>`:""}<td>≥ ${x.n.gen} s</td><td>${Math.round(x.n.mw)} s${x.anteil!==null?`<span class="sub2">erreicht ${Math.round(x.anteil)} %</span>`:""}</td>
+      <td>${x.vor!==null?x.vor+" s":"–"}</td><td>${aendHtml(x.aend)}</td></tr>`).join("")}</table>` : `<div class="hint">Noch keine Zeiten eingetragen.</div>`}
+    ${lat!==null ? `<p class="terg">Seitenverhältnis lateral (schwächere ÷ stärkere Seite): <b>${Math.round(lat)} %</b></p>` : ""}
+    ${balken ? `<div class="rbars"><div class="hint" style="margin:10px 0 4px">Lage im Normalbereich der Athleten (${g}, Mittel ± 1 SD = graues Band, gelber Strich = Grenze genügend, Punkt = Ergebnis):</div>${balken}
+      <div class="rskala"><span></span><div><span>0 s</span><span>125 s</span><span>250 s</span></div></div></div>` : ""}
+    <div class="hint">Referenz: Swiss Olympic (Kap. 4.5), Kaderathleten aus über 20 Sportarten, ${g}. „Mittel Athleten“ = Mitte des Normalbereichs. Für Nicht-Sportler ist das kein Maßstab — dort zählen der Verlauf und das Verhältnis der Ketten zueinander.
+    Eine Änderung zum Vortest zählt erst über dem Messfehler: ventral und dorsal 9 %, lateral 12 %.${R.vor.datum?` Vortest vom ${R.vor.datum.split("-").reverse().join(".")}.`:""}
+    Ohne die Querstangen-Vorrichtung des Manuals sind die Zeiten nur ungefähr mit den Referenzwerten vergleichbar.</div>`;
+}
+
+// Metronom-Stoppuhr: 3-2-1 mit Ton, dann jede Sekunde ein Ton (ventral: Fußwechsel, sonst hoch = oben, tief = unten)
+const RL = {id:null, t0:0, takt:0, warn:{}, timer:null, pauseEnde:0, pauseTimer:null};
+function tonAn(){ if(!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(AC && AC.state==="suspended") AC.resume(); }
+function rumpfStart(id){
+  tonAn(); if(RL.id) rumpfStopp(null);
+  rPauseWeg();
+  RL.id = id; RL.warn[id] = 0; RL.t0 = performance.now() + 3000; RL.takt = -3;
+  document.querySelector(`[data-rstart="${id}"]`).textContent = "läuft …";
+  rWarnText(id);
+  RL.timer = setInterval(rumpfTick, 30); rumpfTick();
+}
+function rumpfTick(){
+  const id = RL.id; if(!id) return;
+  const t = (performance.now() - RL.t0)/1000;
+  while(RL.takt <= Math.floor(t)){
+    const n = RL.takt;
+    if(n<0) piep(520, 120);
+    else if(n===0) piep(1100, 160);
+    else if(id==="ventral") piep(n%2 ? 740 : 880, 90);
+    else piep(n%2 ? 520 : 880, 90);
+    RL.takt++;
+  }
+  $("ruhr_"+id).textContent = t<0 ? String(Math.ceil(-t)) : String(Math.floor(t));
+}
+function rumpfStopp(grund){
+  const id = RL.id; if(!id) return;
+  clearInterval(RL.timer); RL.timer = null; RL.id = null;
+  document.querySelector(`[data-rstart="${id}"]`).textContent = "Start mit Ton";
+  const sek = Math.floor((performance.now() - RL.t0)/1000);
+  if(grund && sek>0){
+    R.k[id].zeit = String(sek); R.k[id].abbruch = grund;
+    const el = document.querySelector(`[data-rp="k.${id}.zeit"]`); if(el) el.value = sek;
+    piep(330, 500);
+    if(id!=="dorsal" && id!=="latL") rPauseStart();
+    rSpeichern(); rumpfAktualisieren();
+  }
+  $("ruhr_"+id).textContent = grund && sek>0 ? String(sek) : "0";
+}
+function rWarnText(id){ const n = RL.warn[id]||0; $("rwarn_"+id).innerHTML = RL.id===id ? `Verwarnungen: <b>${n}</b> von 2` : ""; }
+function rPauseStart(){
+  RL.pauseEnde = Date.now() + 10*60*1000; $("r_pausebox").hidden = false;
+  clearInterval(RL.pauseTimer);
+  RL.pauseTimer = setInterval(()=>{
+    const rest = Math.max(0, Math.ceil((RL.pauseEnde - Date.now())/1000));
+    $("r_pause").textContent = `${Math.floor(rest/60)}:${String(rest%60).padStart(2,"0")}`;
+    if(rest===0){ clearInterval(RL.pauseTimer); RL.pauseTimer = null; piep(880,300); $("r_pause").textContent = "vorbei"; }
+  }, 250);
+}
+function rPauseWeg(){ clearInterval(RL.pauseTimer); RL.pauseTimer = null; $("r_pausebox").hidden = true; }
+
+document.addEventListener("input", e=>{
+  const p = e.target.dataset.rp, rt = e.target.dataset.rt;
+  if(p) rSet(p, e.target.value.slice(0, p.endsWith(".ort") ? 60 : 12));
+  else if(rt) R[rt] = e.target.value.slice(0, rt==="kuerzel"?20:10);
+  else return;
+  rSpeichern(); rumpfAktualisieren();
+});
+document.addEventListener("click", e=>{
+  const d = e.target.closest("[data-rg],[data-rsp],[data-rab],[data-rstart],[data-rwarn],[data-rstop],#r_neu,#r_neuTest,#r_druck,#r_pauseweg");
+  if(!d) return;
+  const x = d.dataset;
+  if(x.rg) R.geschl = x.rg;
+  else if(x.rsp) R.sportler = x.rsp==="1";
+  else if(x.rab) R.k[x.rab].abbruch = R.k[x.rab].abbruch===x.w ? "" : x.w;
+  else if(x.rstart){ if(RL.id===x.rstart) return; rumpfStart(x.rstart); return; }
+  else if(x.rwarn){
+    if(RL.id!==x.rwarn) return;
+    RL.warn[x.rwarn] = (RL.warn[x.rwarn]||0) + 1; piep(330, 150);
+    if(RL.warn[x.rwarn]>=3) rumpfStopp("fehler"); else rWarnText(x.rwarn);
+    return;
+  }
+  else if(x.rstop){ if(RL.id!==x.rstop) return; const id = x.rstop; rumpfStopp(x.grund); rWarnText(id); return; }
+  else if(d.id==="r_pauseweg"){ rPauseWeg(); return; }
+  else if(d.id==="r_neu"){ if(!confirm("Alle Werte löschen und mit einem neuen Patienten beginnen?")) return; R = sanitizeR(null); R.datum = heuteISO(); rumpfKartenBauen(); }
+  else if(d.id==="r_neuTest"){
+    if(!RUMPF_KETTEN.some(k=>zahl(R.k[k.id].zeit)!==null)){ alert("Noch keine Zeiten — nichts als Vortest zu merken."); return; }
+    if(!confirm("Heutige Zeiten als Vortest merken und für den neuen Test leeren?")) return;
+    const alt = R; R = sanitizeR({kuerzel:alt.kuerzel, geschl:alt.geschl, sportler:alt.sportler, datum:heuteISO(),
+      vor:{datum:alt.datum, ...Object.fromEntries(RUMPF_KETTEN.map(k=>[k.id, alt.k[k.id].zeit]))}});
+    rumpfKartenBauen();
+  }
+  else if(d.id==="r_druck"){ window.print(); return; }
+  rSpeichern(); rumpfAktualisieren();
+});
+rumpfKartenBauen(); rumpfAktualisieren();
+
+/* ===== Tests Kreuzband: Oberfläche ===== */
+const AKEY = "motorik_acl_v1";
+let A = (()=>{ try{ return sanitizeA(JSON.parse(localStorage.getItem(AKEY))); }catch(e){ return sanitizeA(null); } })();
+if(!A.datum) A.datum = heuteISO();
+function aSpeichern(){ try{ localStorage.setItem(AKEY, JSON.stringify(A)); }catch(e){} }
+function aGet(p){ const [o,k] = pfad(A,p); return o[k]; }
+function aSet(p, v){ const [o,k] = pfad(A,p); o[k] = v; }
+function aFeld(p, u, breite){ return `<input type="text" inputmode="decimal" data-ap="${p}" value="${esc(aGet(p))}" autocomplete="off"${breite?` style="width:${breite}px"`:""}>${u?`<span class="u">${u}</span>`:""}`; }
+const aSeiteG = ()=> A.seite==="links" ? "rechts" : "links";
+function aclKartenBauen(){
+  $("a_karten").innerHTML = `
+  <div class="card tcard"><h2>1 · Side Hop <span id="a_erg_side" class="terg"></span></h2>
+    <details><summary>Durchführung</summary>
+      <p>Einbeinig seitlich über zwei parallele Linien hin und her springen, so oft wie möglich, Hände hinter dem Rücken. Gezählt werden die Sprünge über die Linien. Linienabstand normal 40 cm; geht das noch nicht, 30 oder 20 cm.</p>
+      <p>Die Uhr unten zählt 30 s mit Ton bei Start und Ende — bei Bedarf anders stoppen. Die Referenz gilt nur für 40 cm.</p></details>
+    <div class="row"><label>Linienabstand</label><span class="chips">${ACL_ABSTAND.map(x=>`<span class="chip" data-aab="${x}">${x} cm</span>`).join("")}</span></div>
+    <div class="uhrbox noprint"><span class="uhr" id="a_uhr">30</span><button class="tbtn prim" id="a_30">30 s starten</button><span class="u" style="color:var(--mut)">Ton bei Start und Ende</span></div>
+    <div class="tgrid"><span></span><span class="kopf">gesund (<span class="ahg"></span>)</span><span class="kopf v">verletzt (<span class="ahv"></span>)</span>
+      <span class="lab">Sprünge</span>${["g","v"].map(sd=>`<span class="tin"><button data-aplus="side.${sd}" data-d="-1">−</button>${aFeld(`side.${sd}`,"",56)}<button data-aplus="side.${sd}" data-d="1">+1</button></span>`).join("")}</div>
+    <div class="row"><label>Referenz bei 40 cm</label><span class="tin">${aFeld("refSide","Sprünge",56)}</span></div></div>
+
+  <div class="card tcard"><h2>2 · Single Leg Hop auf Weite <span id="a_erg_hop" class="terg"></span></h2>
+    <details><summary>Durchführung</summary>
+      <p>Einbeinig so weit wie möglich nach vorn springen und auf demselben Bein stabil landen, Hände hinter dem Rücken. Gemessen von der Fußspitze beim Absprung bis zur Ferse bei der Landung. Landung muss gehalten werden, sonst wiederholen.</p>
+      <p>Drei gewertete Versuche je Seite, der beste zählt.</p></details>
+    <div class="tgrid"><span></span><span class="kopf">gesund (<span class="ahg"></span>)</span><span class="kopf v">verletzt (<span class="ahv"></span>)</span>
+      <span class="lab">3 Versuche, cm</span>${["g","v"].map(sd=>`<span class="tin">${[0,1,2].map(i=>aFeld(`hop.${sd}.${i}`,"",58)).join("")}</span>`).join("")}</div>
+    <div class="row"><label>Referenz</label><span class="tin">${aFeld("refHop","cm",64)}</span></div></div>`;
+}
+function aclAktualisieren(){
+  document.querySelectorAll(".ahg").forEach(el=>el.textContent = aSeiteG());
+  document.querySelectorAll(".ahv").forEach(el=>el.textContent = A.seite);
+  document.querySelectorAll("[data-aseite]").forEach(el=>el.classList.toggle("on", A.seite===el.dataset.aseite));
+  document.querySelectorAll("[data-aab]").forEach(el=>el.classList.toggle("on", A.abstand===el.dataset.aab));
+  for(const k of ["kuerzel","datum"]){ const el = $("a_"+k); if(document.activeElement!==el) el.value = A[k]; }
+  const z = aclAuswertung(A);
+  for(const x of z) $("a_erg_"+x.id).innerHTML = x.lsi!==null ? `LSI ${lsiHtml(x.lsi)}` : "";
+  const w = (x, v)=> v===null ? "–" : `${x.einh==="cm" ? zf(v,0) : v}${x.einh ? " "+x.einh : ""}`;
+  const refH = p=> p===null ? "" : `<span class="sub2">${lsiHtml(p)} der Referenz</span>`;
+  $("a_uebersicht").innerHTML = `<h2>Übersicht ${A.kuerzel?"· "+esc(A.kuerzel):""} ${A.datum?"· "+A.datum.split("-").reverse().join("."):""}</h2>
+    <table class="tueb"><tr><th>Test</th><th>gesund (${aSeiteG()})</th><th>verletzt (${A.seite})</th><th>Seitenvergleich</th><th>Referenz</th></tr>
+    ${z.map(x=>`<tr class="haupt"><td>${x.test}<span class="sub2">${x.teil}</span></td><td>${w(x,x.g)}${refH(x.rg)}</td><td>${w(x,x.v)}${refH(x.rv)}</td>
+      <td>${lsiHtml(x.lsi)}</td><td>${x.ref!==null ? w(x,x.ref) : (x.id==="side" ? "nur bei 40 cm" : "–")}</td></tr>`).join("")}</table>
+    <div class="hint">Seitenvergleich (LSI) = verletzt im Verhältnis zu gesund, 100 % = gleich gut. Farben: grün ab 90 %, gelb 80–89 %, rot darunter, auch für „% der Referenz“ — 90 % ist eine verbreitete Faustregel für die Rückkehr zum Sport.
+    Referenzwerte: eigene Vorgabe der Praxis (Side Hop ${esc(A.refSide)} Sprünge bei 40 cm, Hop ${esc(A.refHop)} cm). Beide Tests mit den Händen hinter dem Rücken.
+    Ein guter LSI kann täuschen, wenn auch das gesunde Bein schwächer geworden ist — darum auch die Referenz ansehen.</div>`;
+}
+let A30 = null;
+function a30(){
+  tonAn(); clearInterval(A30); const t0 = Date.now(); piep(880,200);
+  $("a_30").textContent = "läuft …";
+  A30 = setInterval(()=>{
+    const rest = Math.max(0, 30 - Math.floor((Date.now()-t0)/1000));
+    $("a_uhr").textContent = rest;
+    if(rest===0){ clearInterval(A30); A30 = null; piep(660,500); $("a_30").textContent = "30 s starten"; }
+  }, 200);
+}
+document.addEventListener("input", e=>{
+  const p = e.target.dataset.ap, at = e.target.dataset.at;
+  if(p) aSet(p, e.target.value.slice(0,12));
+  else if(at) A[at] = e.target.value.slice(0, at==="kuerzel"?20:10);
+  else return;
+  aSpeichern(); aclAktualisieren();
+});
+document.addEventListener("click", e=>{
+  const d = e.target.closest("[data-aseite],[data-aab],[data-aplus],#a_neu,#a_druck,#a_30");
+  if(!d) return;
+  const x = d.dataset;
+  if(x.aseite) A.seite = x.aseite;
+  else if(x.aab) A.abstand = x.aab;
+  else if(x.aplus){
+    const n = Math.max(0, (zahl(aGet(x.aplus))||0) + Number(x.d));
+    aSet(x.aplus, String(n)); document.querySelector(`[data-ap="${x.aplus}"]`).value = n;
+  }
+  else if(d.id==="a_neu"){ if(!confirm("Alle Testwerte löschen und mit einem neuen Patienten beginnen?")) return; A = sanitizeA(null); A.datum = heuteISO(); aclKartenBauen(); }
+  else if(d.id==="a_druck"){ window.print(); return; }
+  else if(d.id==="a_30"){ a30(); return; }
+  aSpeichern(); aclAktualisieren();
+});
+aclKartenBauen(); aclAktualisieren();
 
 let OFFEN = false;   // beim Öffnen sind alle Übungen zugeklappt (vom Nutzer)
 chipsBauen(); zeigen();

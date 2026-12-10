@@ -2,7 +2,7 @@
 import fs from "node:fs";
 const html = fs.readFileSync(new URL("../motorik.html", import.meta.url), "utf8");
 const a = html.indexOf("/* ===== Reiz-Bausteine"), b = html.indexOf("/* ===== Ende Logik");
-const code = html.slice(a, b) + "\nreturn {SYMBOLE, FARBEN, sanitize, pool, naechsterReiz, nbackNaechster, istZiel, legende, regeln, pruefen, VORLAGEN, VORLAGE_BASIS, AUS, folgeNeu, folgeLaenge, folgeEreignisse, sprungEreignisse, kniebeugePlan, kniebeugeEreignisse, zahl, mittel, bester, sebtSeite, lsi, faamProzent, rsiProzent, slsStufe, sanitizeT, testAuswertung, lsiStufe};";
+const code = html.slice(a, b) + "\nreturn {SYMBOLE, FARBEN, sanitize, pool, naechsterReiz, nbackNaechster, istZiel, legende, regeln, pruefen, VORLAGEN, VORLAGE_BASIS, AUS, folgeNeu, folgeLaenge, folgeEreignisse, sprungEreignisse, kniebeugePlan, kniebeugeEreignisse, zahl, mittel, bester, sebtSeite, lsi, faamProzent, rsiProzent, slsStufe, sanitizeT, testAuswertung, lsiStufe, RUMPF_KETTEN, rumpfNorm, rumpfStufe, rumpfAenderung, seitenVerhaeltnis, sanitizeR, rumpfAuswertung, sanitizeA, aclAuswertung, refProzent};";
 const M = new Function(code)();
 let fehler = 0;
 const ok = (b, t)=>{ if(!b){ fehler++; console.log("✗", t); } };
@@ -256,6 +256,41 @@ for(const v of M.VORLAGEN){
   const s2 = M.sanitizeT({seite:"oben", sebtArt:"x", kuerzel:"A".repeat(50), datum:"gestern", sls:{inst:"vielleicht"}, side:{g:"kaputt"}});
   ok(s2.seite==="rechts" && s2.sebtArt==="mittel" && s2.kuerzel.length===20 && s2.datum==="" && s2.sls.inst==="" && s2.side.g.length===2, "Tests: sanitizeT");
   ok(JSON.stringify(M.sanitizeT(JSON.parse(JSON.stringify(t))))===JSON.stringify(t), "Tests: sanitizeT bleibt stabil");
+}
+
+// Rumpfkrafttest: Grenzen aus Tableau 4–6, Mittel aus Schéma 4–18
+{
+  const nah = (a,b)=> a!==null && Math.abs(a-b)<1e-9;
+  ok(M.rumpfStufe("ventral","m",118)==="genügend" && M.rumpfStufe("ventral","m",117)==="mittel" && M.rumpfStufe("ventral","m",99)==="mittel" && M.rumpfStufe("ventral","m",98)==="ungenügend", "Rumpf: ventral Männer");
+  ok(M.rumpfStufe("ventral","f",106)==="genügend" && M.rumpfStufe("ventral","f",86)==="ungenügend", "Rumpf: ventral Frauen");
+  ok(M.rumpfStufe("latR","m",66)==="genügend" && M.rumpfStufe("latL","f",58)==="mittel" && M.rumpfStufe("latL","f",46)==="ungenügend", "Rumpf: lateral");
+  ok(M.rumpfStufe("dorsal","m",92)==="genügend" && M.rumpfStufe("dorsal","f",92)==="mittel" && M.rumpfStufe("dorsal","f",100)==="genügend" && M.rumpfStufe("dorsal","m",72)==="ungenügend", "Rumpf: dorsal (Frauen höher)");
+  ok(M.rumpfStufe("ventral","m",null)==="", "Rumpf: ohne Zeit keine Stufe");
+  ok(M.rumpfNorm("ventral","m").mw===171.5 && M.rumpfNorm("dorsal","f").mw===131 && M.rumpfNorm("latL","f").mw===79, "Rumpf: Mittel der Athleten");
+  const a = M.rumpfAenderung("ventral", 100, 110), b = M.rumpfAenderung("ventral", 100, 108), c = M.rumpfAenderung("latR", 50, 56);
+  ok(nah(a.proz,10) && a.echt && nah(b.proz,8) && !b.echt && !c.echt && M.rumpfAenderung("dorsal", null, 50)===null, "Rumpf: Änderung und Messfehler");
+  ok(nah(M.seitenVerhaeltnis(60,48),80) && M.seitenVerhaeltnis(60,null)===null, "Rumpf: Seitenverhältnis");
+  const r = M.sanitizeR({geschl:"f", k:{ventral:{zeit:"120", abbruch:"fehler"}, dorsal:{zeit:"95", abbruch:"schmerz", schmerz:"6"}}, vor:{ventral:"100"}});
+  const z = M.rumpfAuswertung(r), v = z.find(x=>x.id==="ventral"), d = z.find(x=>x.id==="dorsal");
+  ok(v.stufe==="genügend" && nah(v.anteil,120/152.5*100) && nah(v.aend.proz,20) && v.aend.echt, "Rumpf: Auswertung ventral");
+  ok(d.stufe==="" && d.anteil===null && d.aend===null && d.schmerzWert===6, "Rumpf: Abbruch wegen Schmerz nicht bewertet");
+  const s2 = M.sanitizeR({geschl:"x", sportler:"nein", k:{ventral:{abbruch:"weg", ort:"A".repeat(99)}}, vor:{datum:"gestern"}});
+  ok(s2.geschl==="m" && s2.sportler===true && s2.k.ventral.abbruch==="" && s2.k.ventral.ort.length===60 && s2.vor.datum==="", "Rumpf: sanitizeR");
+  ok(JSON.stringify(M.sanitizeR(JSON.parse(JSON.stringify(r))))===JSON.stringify(r), "Rumpf: sanitizeR bleibt stabil");
+}
+
+// Tests Kreuzband
+{
+  const nah = (a,b)=> a!==null && a!==undefined && Math.abs(a-b)<1e-9;
+  const a = M.sanitizeA({seite:"links", side:{g:"55", v:"44"}, hop:{g:["150","160",""], v:["120","128","124"]}});
+  const z = M.aclAuswertung(a), sh = z.find(x=>x.id==="side"), hp = z.find(x=>x.id==="hop");
+  ok(nah(sh.lsi,80) && nah(sh.rg,100) && nah(sh.rv,80) && sh.ref===55, "Kreuzband: Side Hop LSI und Referenz");
+  ok(hp.g===160 && hp.v===128 && nah(hp.lsi,80) && nah(hp.rv,128/150*100), "Kreuzband: Hop bester Versuch");
+  const b = M.aclAuswertung(M.sanitizeA({...a, abstand:"30"})).find(x=>x.id==="side");
+  ok(b.ref===null && b.rg===null && nah(b.lsi,80), "Kreuzband: Referenz nur bei 40 cm");
+  const c = M.sanitizeA({abstand:"35", seite:"oben", hop:{g:"x"}, refHop:150});
+  ok(c.abstand==="40" && c.seite==="rechts" && c.hop.g.length===3 && c.refHop==="150", "Kreuzband: sanitizeA");
+  ok(JSON.stringify(M.sanitizeA(JSON.parse(JSON.stringify(a))))===JSON.stringify(a), "Kreuzband: sanitizeA bleibt stabil");
 }
 
 console.log(fehler ? `${fehler} Fehler` : "motorik: alles grün");

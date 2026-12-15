@@ -75,6 +75,18 @@ Abteilung. Unbekannter Code: einmal benennen, die App merkt ihn sich. Lohnt vor 
 **Bewusst nicht:** Preise je Laden (pflegt niemand), Angebote/Prospekte, Rezepte (vorerst),
 Werbung, Konten.
 
+## Erweiterung: Listen-App, nicht nur Einkauf (vom Nutzer, 15.12.2026)
+
+Beispiel des Nutzers: 2 Restaurants und 1 Telefonnummer für die Ferien nächstes Jahr.
+Vorschlag (noch nicht bestätigt): **wenige feste Listenarten**, die Art bestimmt die Funktionen —
+**Einkauf** (Läden, Abteilungen, Dringlichkeit, Karten, Scannen), **Pack** (wiederverwendbar,
+„→ in den Einkauf“), **Merken** (Eintrag + optional Notiz/Telefon/Adresse/Link → Anruf-Knopf,
+„in Karten öffnen“; abhaken = erledigt/besucht). Keine freien Notizen mit Fließtext/Bildern
+(das kann Apple Notizen besser). **Erinnerung nach Ort geht nicht** (Web-App, kein Standort im
+Hintergrund auf iOS); **nach Zeit** ja: Liste bekommt ein Datum → Kalender-Export (einfach) oder
+Mitteilung über den Server (nur installierte App). **Reihenfolge: Einkauf zuerst bauen**, Pack und
+Merken nutzen dieselbe Grundlage.
+
 ## Design (Entwürfe)
 
 A „Klar“ (hell, Abteilungen, Laden-Chips oben), B „Kacheln“ (dunkel, wie Bring! ohne Bilder),

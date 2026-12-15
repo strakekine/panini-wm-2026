@@ -1,0 +1,89 @@
+# Einkaufsapp — Planstand (noch nichts gebaut)
+
+Stand 15.12.2026, mit dem Nutzer besprochen. **Noch in Planung, vom Nutzer: „Bau noch nichts.“**
+Designvorschläge (Entwürfe, nicht klickbar): https://claude.ai/artifact/JsWpUvC2AGkHEBwLit9pdw
+
+## Ausgangslage: was die großen Apps können und wo sie scheitern
+
+Durchgesehen: Bring!, AnyList, OurGroceries, Listonic, Apple Erinnerungen (Listentyp Einkauf).
+Viele „Bestenlisten“ stammen von den Herstellern selbst (Listonic kürt sich überall zum Sieger).
+
+- Gewertet wird nach drei Dingen: wie schnell man einträgt, ob die Liste im Laden in der richtigen
+  Reihenfolge steht, ob das Teilen zuverlässig klappt.
+- Beschwert wird sich fast nur über Werbung, Abos, Kontozwang, Überladung (Bring!: Rezepte,
+  Prospekte, Angebote) und **hängenden Abgleich** (häufigste Klage; „Liste löschen, neu teilen“).
+- Apple Erinnerungen: gratis, sortiert nach Abteilung, aber doppelte Kategorien in geteilten
+  Listen, keine Reihenfolge je Laden, keine Mengen.
+
+## Entscheidungen bisher
+
+**Gemeinsam** — die Familie schreibt mit, mehrere Handys. Braucht einen Server:
+Cloudflare-Worker + D1 im Konto des Nutzers (wie beim Fußball). Jedes Handy hat eine Kopie und
+geht offline (Laden ohne Netz), Abgleich sobald Netz da. Zugang per Familien-Link mit langem
+Geheimcode, kein Konto. **Jede Änderung einzeln schicken** („Milch abgehakt“), nicht die ganze
+Liste — sonst geht bei gleichzeitigem Tippen etwas verloren. Offen: wie viele Leute, Android dabei?
+Soll man sehen, wer etwas eingetragen hat?
+
+**Läden** (Cactus, Leclerc, Delhaize, Aldi, Lidl, DM …): der Laden steht nicht vorher fest, er ergibt
+sich aus der Liste. Darum:
+- **eine** Liste ohne Laden beim Aufschreiben;
+- Artikel wissen, wo es sie gibt (meist überall; manche nur bei DM o. ä.) — gelernt daraus, wo
+  abgehakt wurde, selten von Hand;
+- „Ich bin bei …“ zeigt, was es hier gibt, darunter grau „gibt es nicht bei Lidl → DM, Cactus“;
+  nicht Gekauftes bleibt auf der Liste;
+- „Wohin heute?“ zählt nur („Lidl: 11 von 14, fehlt …“), **keine Rangliste**, keine Empfehlung.
+
+**Reihenfolge im Laden: NICHT aus der Abhak-Reihenfolge lernen** — vom Nutzer: er hakt oft viele
+auf einmal ab. Stattdessen **feste Abteilungen** (Obst & Gemüse, Brot, Kühlregal, Fleisch/Fisch,
+Tiefkühl, Vorrat, Getränke, Drogerie, Haushalt); Reihenfolge der Abteilungen je Laden einmal von
+Hand verschiebbar. Laden lernen beim Sammel-Abhaken: im Modus „Ich bin bei …“ automatisch, sonst
+einmal „Wo eingekauft?“ für alle zusammen (überspringbar).
+
+**Artikel:** allgemein („Joghurt“) **und** bestimmtes Produkt („Danone Nature 4×125 g“), beides in
+derselben Zeile; Menge und Zusatz („2×“, „Bio“). Vervollständigen aus dem eigenen Verlauf,
+„Oft gekauft“ zum Antippen.
+
+**Dringlichkeit:** drei Stufen, Vorgabe normal — 🔴 dringend (immer oben, rot), normal,
+⏳ irgendwann (im Laden unten zugeklappt). Dazu „bis …“: wird am Tag davor von selbst dringend.
+Kein Verfall. Optional Knopf „Familie benachrichtigen“ beim Eintragen (Web Push, nur installierte
+App, wie beim Fußball) — nie automatisch.
+
+**Listen, drei Arten:**
+- Einkaufslisten (Einkauf = Hauptliste, dazu Baumarkt, Geschenke, Ferien einkaufen). Im Laden zeigt
+  „Ich bin bei …“ **alles aus allen offenen Listen**, mit Hinweis, aus welcher.
+- Vorlagen (Wocheneinkauf, Grillabend, Raclette, Kindergeburtstag): antippen, auswählen was fehlt,
+  nur das wandert in den Einkauf. Vorlage bleibt unverändert.
+- Packlisten (Ferien): einpacken statt kaufen, wiederverwendbar, ohne Laden/Abteilung; „leer“ →
+  mit einem Tipp in den Einkauf. „Ferienliste“ = beides (vom Nutzer).
+
+**Kundenkarten:** speichern (Laden, Name, Nummer), als Strichcode/QR zeigen, für die ganze Familie.
+Eintragen per Abtippen (sicher) oder Scannen. Händler-Apps (Lidl Plus): nur wenn der Code fest ist —
+mit echten Karten ausprobieren.
+**Helligkeit:** eine Web-App kann sie nicht hochdrehen (keine Schnittstelle, auch nicht vom
+Home-Bildschirm). Entschieden (Nutzer: „Ja“): erst ohne Trick — groß, rein weißer Grund, breiter
+Rand, Wake Lock, Hinweis aufs Kontrollzentrum; an den Kassen ausprobieren. Liest eine Kasse nicht:
+iPhone-Kurzbefehl (Helligkeit 100 % + URL öffnen; öffnet Safari mit getrenntem Speicher). Apple
+Wallet (wird automatisch hell) braucht Entwicklerkonto + Signatur-Server — nur, wenn es wirklich nervt.
+
+**Scannen von Artikeln:** zweite Stufe, nicht am Anfang. Safari kann Strichcodes nicht selbst lesen →
+Lesemodul in die Datei (derselbe Baustein wie Karte scannen). iOS fragt vermutlich bei jedem Start
+nach der Kamera. Datenbank: **Open Food Facts** (frei, kein Konto; gut für Markenware, lückenhaft
+bei Eigenmarken, nichts für lose Ware; Drogerie: Open Beauty Facts). Liefert auch die Kategorie →
+Abteilung. Unbekannter Code: einmal benennen, die App merkt ihn sich. Lohnt vor allem für
+„Packung leer → genau das wieder“.
+
+**Bewusst nicht:** Preise je Laden (pflegt niemand), Angebote/Prospekte, Rezepte (vorerst),
+Werbung, Konten.
+
+## Design (Entwürfe)
+
+A „Klar“ (hell, Abteilungen, Laden-Chips oben), B „Kacheln“ (dunkel, wie Bring! ohne Bilder),
+C „Großschrift“ (Laden-Ansicht mit Fortschritt, Karte-Knopf, „Fertig – Rest bleibt“).
+Claudes Vorschlag: **A als Grundlage, C als Laden-Ansicht**, aus B höchstens „Oft gekauft“.
+Noch nicht entschieden.
+
+## Offen
+
+- Wie viele schreiben mit, alle iPhone oder auch Android? Wer-hat's-eingetragen anzeigen?
+- Designrichtung.
+- Rezepte-Anbindung (Zutaten aus Pizza-/Brotplaner auf die Liste)?

@@ -112,6 +112,9 @@ man durch drei Listen blättern. Lösung:
 - **Schalter je Liste „beim Einkaufen anzeigen“**, Vorgabe an (z. B. Weihnachtsgeschenke aus) —
   vom Nutzer bestätigt.
 - „Fertig“ sortiert vor: „In die Westende-Tasche: …, Für die Putzfrau: …“.
+- **Dringendes geht nie unter** (16.12.2026): Laden-Blöcke zeigen „(3 · 1 dringend)“ rot, und dringende
+  Artikel stehen **zusätzlich** oben unter „Dringend“ mit kleinem „bei DM“. Kein automatisches
+  Aufklappen per Standort (wäre wieder eine Frage beim Öffnen).
 Ersetzt die frühere Idee „Artikel wissen, wo es sie gibt“ (gelernt) und „gibt es nicht bei Lidl“.
 
 ## Katalog, Sprachen, Abteilung (16.12.2026)

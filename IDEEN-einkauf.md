@@ -114,6 +114,20 @@ man durch drei Listen blättern. Lösung:
 - „Fertig“ sortiert vor: „In die Westende-Tasche: …, Für die Putzfrau: …“.
 Ersetzt die frühere Idee „Artikel wissen, wo es sie gibt“ (gelernt) und „gibt es nicht bei Lidl“.
 
+## Katalog, Sprachen, Abteilung (16.12.2026)
+
+Quellen: (1) **eigener Grundkatalog** in der App (ca. 600–1000 Alltagsartikel, je mit Abteilung,
+offline), von Claude zusammengestellt — nicht akafs Katalog; (2) **Open Food Facts nur beim Scannen**
+(Marke + Kategorie → Abteilung; zum Tippen ungeeignet, Millionen Einträge); (3) **eigene Einträge**
+des Haushalts (nach ein paar Wochen die wichtigste Quelle: Laden, Sorte, Menge, Abteilung).
+Abteilung für Unbekanntes: Katalog → Wortteile („…käse“ → Kühlregal) → sonst „Sonstiges“; einmal
+verschoben, gilt es für den ganzen Haushalt. **Keine KI** zum Zuordnen (bezahlter Zugang, Netz).
+**Sprachen durcheinander** (vom Nutzer: „wenn einem das Wort nicht einfällt“): Katalog kennt DE/FR/LB
+je Produkt als dasselbe (Kartoffeln = pommes de terre = Gromperen). Auf der Liste steht, **was getippt
+wurde**; Doppelte werden trotzdem erkannt („Steht schon drauf: Gromperen“). Eigene Wörter einmal
+zuordnen → gilt für alle. Akzente/Groß-klein egal. **Luxemburgisch:** Claude schreibt nur sichere
+Wörter, markiert unsichere; die Familie sieht die Tabelle einmal durch.
+
 ## Konten und Haushalt (vom Nutzer, 16.12.2026)
 
 Wunsch: einloggen und seine Listen haben; einem **Haushalt** beitreten per generiertem Code oder

@@ -136,6 +136,16 @@ wurde**; Doppelte werden trotzdem erkannt („Steht schon drauf: Gromperen“). 
 zuordnen → gilt für alle. Akzente/Groß-klein egal. **Luxemburgisch:** Claude schreibt nur sichere
 Wörter, markiert unsichere; die Familie sieht die Tabelle einmal durch.
 
+## Antworten Fragebogen (16.12.2026)
+
+- **2–5 Leute, alle iPhone** (kein Android nötig; Rückfall „Gerät verbinden“ bleibt trotzdem).
+- **Artikel-Blatt: Reihenfolge Menge · Sorte · Laden · Eile passt**, kein weiteres Feld (kein Foto, kein Preis).
+- **Rezepte: erst mal nicht.**
+- **Technik bestätigt:** Passkey (Face ID) statt Passwort, Cloudflare-Worker + D1 im Konto des Nutzers,
+  **eigenes Repo** für die App.
+- Noch offen: Erinnerung bei Merklisten — Datum je Liste genug?
+- Nächster Schritt: Bauplan (Aufbau, Datenmodell, Server, Reihenfolge, Tests), dann alles auf einmal bauen.
+
 ## Konten und Haushalt (vom Nutzer, 16.12.2026)
 
 Wunsch: einloggen und seine Listen haben; einem **Haushalt** beitreten per generiertem Code oder

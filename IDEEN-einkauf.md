@@ -87,6 +87,30 @@ Hintergrund auf iOS); **nach Zeit** ja: Liste bekommt ein Datum → Kalender-Exp
 Mitteilung über den Server (nur installierte App). **Reihenfolge: Einkauf zuerst bauen**, Pack und
 Merken nutzen dieselbe Grundlage.
 
+## Grundregel Einfachheit (vom Nutzer, 16.12.2026)
+
+„Wenn es zu komplex wird, wird es meine Frau nicht nutzen.“ → **Der Grundweg ist: App auf, eintippen,
+abhaken.** Kein Pflichtschritt, keine Frage vorher, kein „Wohin gehst du?“. Alles andere ist nur da,
+wenn man es sucht. Prüffrage für jede Idee: Merkt jemand davon etwas, der es nicht nutzt?
+Damit **gestrichen**: „Ich bin bei …“ als Ladenwahl, Lernen des Ladens aus dem Abhaken, „Wohin
+heute?“. Optional bleibt ein Knopf „Ich gehe einkaufen“ (ohne Laden) für die Mitteilung an den
+Haushalt; Mitbringen = gemeinsame Liste + „für Leo“ am Artikel.
+
+## Einkaufsansicht über alle Listen (vom Nutzer, 16.12.2026)
+
+Problem aus Bring!: Listen dienen als Merkzettel (Westende, Putzfrau, nur DM), beim Einkaufen muss
+man durch drei Listen blättern. Lösung:
+- **Listen bleiben** wie gewohnt, jede mit Farbe.
+- **Einkaufen** zeigt alles aus allen Listen in einer Ansicht, nach Abteilungen sortiert.
+- **Je Liste eine Einstellung „Nur in einem Laden?“** (beim Anlegen, sonst nie):
+  ohne Laden = „wofür/für wen“ → Artikel mischen sich unter, mit farbigem Punkt (● Westende);
+  Hauptliste ohne Punkt. Mit Laden (z. B. DM) → Artikel im zugeklappten Block „Nur bei DM“ unten.
+- Sonderfall: am einzelnen Artikel „Nur bei DM“ setzbar → steht im DM-Block **und** behält ● Westende.
+- **Schalter je Liste „beim Einkaufen anzeigen“**, Vorgabe an (z. B. Weihnachtsgeschenke aus) —
+  vom Nutzer bestätigt.
+- „Fertig“ sortiert vor: „In die Westende-Tasche: …, Für die Putzfrau: …“.
+Ersetzt die frühere Idee „Artikel wissen, wo es sie gibt“ (gelernt) und „gibt es nicht bei Lidl“.
+
 ## Konten und Haushalt (vom Nutzer, 16.12.2026)
 
 Wunsch: einloggen und seine Listen haben; einem **Haushalt** beitreten per generiertem Code oder

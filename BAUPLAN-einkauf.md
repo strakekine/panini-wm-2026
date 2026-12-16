@@ -25,9 +25,10 @@ Namen anmelden?“). Name allein wäre unsicher (Namen sind nicht geheim), darum
 - **Haushalt**: anlegen (Name) oder beitreten mit **Einladungscode** (8 Zeichen, 48 h) bzw. Link;
   alle gleich, wer anlegt, kann entfernen. Austreten: private Listen gehen mit. Konto löschen mit klarer Ansage.
 - **Neues/gelöschtes Handy**: ein Mitglied tippt „Handy für Laurent verbinden“ → 6-stelliger Code (5 min)
-  → auf dem neuen Gerät eingeben, alles wieder da.
-- **Rettungscode**: einmal beim Anlegen des Haushalts angezeigt („in die Notizen legen“), falls kein
-  Gerät mehr da ist.
+  → auf dem neuen Gerät eingeben, **alles** wieder da (auch private Listen).
+- **Kein Rettungscode** (vom Nutzer, 16.12.2026: „Es ist eine Einkaufsliste … keine Atomcodes“).
+  **Privat heißt nur: die anderen sehen die Liste nicht in ihrer App** — kein Schutz gegen Familienmitglieder.
+  Alle Handys auf einmal weg: Sicherung als Datei (Einstellungen).
 - Hinweis beim ersten Öffnen: in Safari löscht iOS den Speicher nach 7 Tagen ohne Besuch → App auf den
   Home-Bildschirm legen.
 - Passkey/Face ID: bewusst nicht (vom Nutzer); später nachrüstbar.
@@ -37,7 +38,7 @@ Namen anmelden?“). Name allein wäre unsicher (Namen sind nicht geheim), darum
 ```
 users        id, name, created
 sessions     token_hash, user_id, device, created, last_seen
-households   id, name, created_by, rescue_hash
+households   id, name, created_by
 members      household_id, user_id, joined
 invites      code, household_id, expires
 lists        id, household_id, owner_id, name, kind (einkauf|vorlage|pack|merken), color,
@@ -80,7 +81,7 @@ zuletzt offener Bildschirm.
    Liste · Abteilung · entfernen.
 6. **Kundenkarten**: Liste, groß zeigen (weiß, Wake Lock, Hinweis Kontrollzentrum), eintippen/scannen, nur für mich.
 7. **Haushalt & Einstellungen**: Mitglieder, einladen, Gerät verbinden, Mitteilungen, Sicherung, Konto löschen.
-8. **Erster Start**: Name → Haushalt anlegen (Rettungscode zeigen) oder Einladungscode eingeben.
+8. **Erster Start**: Name → Haushalt anlegen oder Einladungscode eingeben.
 
 ## 6. Mitteilungen (Web Push, nur installierte App)
 

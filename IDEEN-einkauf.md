@@ -109,11 +109,13 @@ man durch drei Listen blättern. Lösung:
   Eine „DM-Liste“ braucht es nicht mehr.
 - Einkaufsansicht: „egal“-Artikel nach Abteilungen mit Listenpunkt; Artikel mit Laden im zugeklappten
   Block „Bei DM (n)“ unten, mit ihrem Listenpunkt (● Westende).
-- **Listen an/aus direkt in der Einkaufsansicht** (vom Nutzer, 16.12.2026; ersetzt den Schalter
-  „beim Einkaufen anzeigen“ in den Einstellungen): die Farbleiste oben sind Schalter, ein Tipp = an/aus.
-  Aus = grau mit Zahl („Putzfrau · aus 2“). **Gilt nur auf dem eigenen Handy**, bleibt bis zur nächsten
-  Änderung; neue Listen an; auch die Hauptliste abschaltbar. Dringendes aus ausgeschalteten Listen
-  steht trotzdem oben.
+- **Zwei Stufen** (vom Nutzer, 16.12.2026):
+  1. **In der Liste: „In der Einkaufsansicht“ ja/nein** — Eigenschaft der Liste, gilt für den ganzen
+     Haushalt, Vorgabe ja. Nein = eigenständige Liste (z. B. Weihnachten), erscheint in der
+     Einkaufsansicht gar nicht, auch nicht als Schalter; geöffnet über „Listen“.
+  2. **In der Einkaufsansicht: Schalter** für die Listen auf „ja“, ein Tipp = an/aus, **nur auf dem
+     eigenen Handy**, bleibt bis zur nächsten Änderung. Aus = grau mit Zahl („Putzfrau · aus 2“);
+     auch die Hauptliste abschaltbar; Dringendes aus ausgeschalteten Listen steht trotzdem oben.
 - „Fertig“ sortiert vor: „In die Westende-Tasche: …, Für die Putzfrau: …“.
 - **Dringendes geht nie unter** (16.12.2026): Laden-Blöcke zeigen „(3 · 1 dringend)“ rot, und dringende
   Artikel stehen **zusätzlich** oben unter „Dringend“ mit kleinem „bei DM“. Kein automatisches

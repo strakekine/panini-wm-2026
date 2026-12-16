@@ -87,6 +87,31 @@ Hintergrund auf iOS); **nach Zeit** ja: Liste bekommt ein Datum → Kalender-Exp
 Mitteilung über den Server (nur installierte App). **Reihenfolge: Einkauf zuerst bauen**, Pack und
 Merken nutzen dieselbe Grundlage.
 
+## Konten und Haushalt (vom Nutzer, 16.12.2026)
+
+Wunsch: einloggen und seine Listen haben; einem **Haushalt** beitreten per generiertem Code oder
+Einladung; **je Liste wählbar, ob privat** oder für den Haushalt.
+Vorschlag Claude (offen):
+- Anmelden mit **Passkey** (Face ID, kein Passwort, über iCloud-Schlüsselbund auf allen Geräten;
+  geht in Safari und in Home-Bildschirm-Apps). Rückfall: **Gerät verbinden** per 6-stelligem Code,
+  den ein angemeldetes Gerät anzeigt. Bewusst nicht: E-Mail-Link (öffnet Safari, nicht die
+  Home-Bildschirm-App — getrennte Speicher), Passwort, „Mit Apple anmelden“ (Entwicklerkonto).
+- Haushalt: Beitritt per Code (z. B. 8 Zeichen, 48 h gültig) oder Einladungslink. Alle Mitglieder
+  gleich, wer den Haushalt angelegt hat, kann jemanden entfernen. Austreten: private Listen gehen mit.
+- Liste: privat / Haushalt; einzelne Liste mit jemandem außerhalb teilen (Ferien mit Freunden) —
+  zu klären.
+- **Eigenes Repo** (wie Einmaleins), nicht hier: Konten, Worker und Daten gehören nicht in ein
+  Repo namens panini-wm-2026.
+
+## Brainstorm „was fehlt“ (16.12.2026, Vorschläge, nichts entschieden)
+
+Siehe Chat; Kurzliste: „Ich gehe einkaufen“-Signal an den Haushalt, Wer-hat-was (Verlauf,
+rückgängig), mehrere Artikel auf einmal eintragen/einfügen („Milch, Eier, 2 Butter“, Text aus
+WhatsApp), Siri über Kurzbefehl (diktieren → Worker), Wiederkehrendes/„müsste mal wieder“,
+Vorschläge der Kinder (Wunsch → Eltern bestätigen), Suche über alle Listen, Archiv, Sicherung/
+Export, Konto löschen. Nicht möglich als Web-App: Home-Bildschirm-Widget, Apple Watch,
+Erinnerung nach Ort.
+
 ## Design (Entwürfe)
 
 A „Klar“ (hell, Abteilungen, Laden-Chips oben), B „Kacheln“ (dunkel, wie Bring! ohne Bilder),

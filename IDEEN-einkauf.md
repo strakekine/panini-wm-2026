@@ -102,10 +102,13 @@ Problem aus Bring!: Listen dienen als Merkzettel (Westende, Putzfrau, nur DM), b
 man durch drei Listen blättern. Lösung:
 - **Listen bleiben** wie gewohnt, jede mit Farbe.
 - **Einkaufen** zeigt alles aus allen Listen in einer Ansicht, nach Abteilungen sortiert.
-- **Je Liste eine Einstellung „Nur in einem Laden?“** (beim Anlegen, sonst nie):
-  ohne Laden = „wofür/für wen“ → Artikel mischen sich unter, mit farbigem Punkt (● Westende);
-  Hauptliste ohne Punkt. Mit Laden (z. B. DM) → Artikel im zugeklappten Block „Nur bei DM“ unten.
-- Sonderfall: am einzelnen Artikel „Nur bei DM“ setzbar → steht im DM-Block **und** behält ● Westende.
+- **Laden am Artikel, nicht an der Liste** (vom Nutzer, 16.12.2026; ersetzt „Nur in einem Laden?“ je
+  Liste): Listen sagen nur noch **wofür** (Westende, Putzfrau; farbiger Punkt, Hauptliste ohne),
+  der Artikel sagt **wo**. Vorgabe „egal“; die App **merkt sich den Laden je Produkt** (einmal DM →
+  nächstes Mal von selbst DM). Einstellen über Tippen auf den Artikel, beim Eintippen erscheint nichts.
+  Eine „DM-Liste“ braucht es nicht mehr.
+- Einkaufsansicht: „egal“-Artikel nach Abteilungen mit Listenpunkt; Artikel mit Laden im zugeklappten
+  Block „Bei DM (n)“ unten, mit ihrem Listenpunkt (● Westende).
 - **Schalter je Liste „beim Einkaufen anzeigen“**, Vorgabe an (z. B. Weihnachtsgeschenke aus) —
   vom Nutzer bestätigt.
 - „Fertig“ sortiert vor: „In die Westende-Tasche: …, Für die Putzfrau: …“.

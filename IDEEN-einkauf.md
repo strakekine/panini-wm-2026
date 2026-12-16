@@ -143,8 +143,8 @@ Wörter, markiert unsichere; die Familie sieht die Tabelle einmal durch.
 - **Rezepte: erst mal nicht.**
 - **Technik bestätigt:** Passkey (Face ID) statt Passwort, Cloudflare-Worker + D1 im Konto des Nutzers,
   **eigenes Repo** für die App.
-- Noch offen: Erinnerung bei Merklisten — Datum je Liste genug?
-- Nächster Schritt: Bauplan (Aufbau, Datenmodell, Server, Reihenfolge, Tests), dann alles auf einmal bauen.
+- **Merklisten: Datum je Liste reicht** (vom Nutzer).
+- Bauplan: `BAUPLAN-einkauf.md`.
 
 ## Konten und Haushalt (vom Nutzer, 16.12.2026)
 

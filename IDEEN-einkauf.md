@@ -112,6 +112,32 @@ Vorschläge der Kinder (Wunsch → Eltern bestätigen), Suche über alle Listen,
 Export, Konto löschen. Nicht möglich als Web-App: Home-Bildschirm-Widget, Apple Watch,
 Erinnerung nach Ort.
 
+## Vorbild akaf.lu (vom Nutzer gezeigt, 16.12.2026)
+
+Gelesen: Code und alle Texte (nicht die laufende App). Web-App aus Luxemburg, Firebase (Google),
+Sprachen lb/fr/de/en/pt, gratis 2 Personen je Haushalt, Premium „gratis während der Testphase“.
+Anmelden: Google oder E-Mail+Passwort; Haushalt per Einladungscode (7 Tage gültig).
+Bemerkenswert, Kandidaten zum Übernehmen (nur Ideen, kein Code/Katalog):
+- **„Jedem seine Liste“**: jeder schreibt auf eigene Liste; wer einkaufen geht, sieht, was die anderen
+  in diesem Laden brauchen → „Mitbringen“, die anderen sehen „X bringt es mit“. **Grundsatzfrage
+  an den Nutzer offen** (Claude neigt dazu, plus gemeinsame Haushaltsliste).
+- Einkauf als Vorgang: „Einkaufen gehen“ → „Wohin?“ → „Einkauf fertig (n)“ räumt Abgehaktes weg;
+  Abhaken ohne Einkauf fragt „Sind Sie einkaufen?“. Mitteilungen „X kauft gerade bei Lidl ein“,
+  „während deines Einkaufs kam etwas für dich dazu“, „X hat Milch für dich mitgebracht“.
+- Produktkatalog mehrsprachig (Gromperen = pommes de terre = Kartoffeln), Suche in jeder Sprache,
+  eigene Produkte übersetzen lassen.
+- Mengen beim Tippen („2 l Milch“, „Milch x2“, „1,5 kg …“), ＋/−, Standardmenge je Produkt.
+- Laden je Produkt: **Überall / Lieblingsladen (vorgeschlagen) / Nur in diesem Laden** — einfacher als
+  unser Lernen aus dem Abhaken.
+- Doppelte über Listen hinweg („steht schon auf der Liste von X“).
+- Scannen: Open Food Facts, sonst **Etikett fotografieren** (KI liest, Tageslimit), Code wird gemerkt.
+- Kundenkarten: Karte „nur für mich“; an der Kasse automatisch die Karte des aktuellen Ladens, offline.
+  Helligkeit auch dort nur als Hinweis.
+- Auswählen + in andere Liste verschieben; „Was ihr sonst kauft“ aus dem Kaufverlauf; Statuszeile
+  (live / nicht erreichbar, Änderungen folgen / nur auf diesem Gerät); Konto löschen mit klarer
+  Folge für geteilte Listen; Weiterempfehlen getrennt von Einladen.
+Fehlt bei akaf: Dringlichkeit, Pack-/Merklisten, Vorlagen, Zählung je Laden, Datum/Erinnerung.
+
 ## Design (Entwürfe)
 
 A „Klar“ (hell, Abteilungen, Laden-Chips oben), B „Kacheln“ (dunkel, wie Bring! ohne Bilder),

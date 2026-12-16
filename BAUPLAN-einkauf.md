@@ -14,23 +14,30 @@ Noch nichts gebaut. Zieht mit der App ins eigene Repo um, sobald es das gibt.
 
 Die App fragt den Worker per `fetch` mit **Token im Kopf** (keine Cookies: Safari sperrt sie zwischen
 github.io und workers.dev). Token im Speicher der App; Safari und Home-Bildschirm haben getrennte Speicher
-→ je einmal mit Face ID anmelden.
+→ je einmal verbinden (Code von einem angemeldeten Gerät).
 
 ## 2. Anmelden und Haushalt
 
-- **Passkey (WebAuthn)**: Konto anlegen = Name + Face ID. Prüfung der Signatur im Worker (ES256), `rpId` =
-  Adresse der App (GitHub Pages). **Vor allem anderen am iPhone ausprobieren** (siehe Risiken).
-- **Gerät verbinden**: angemeldetes Handy zeigt 6-stelligen Code (5 min gültig), neues Gerät tippt ihn ein.
-- **Haushalt**: anlegen (Name), beitreten per Code (8 Zeichen, 48 h) oder Link; alle gleich, wer anlegt,
-  kann entfernen. Austreten: private Listen gehen mit. Konto löschen mit klarer Ansage, was bleibt.
+**Ohne Passwort und ohne Face ID** (vom Nutzer, 16.12.2026: „Kann man sich nicht einfach mit seinem
+Namen anmelden?“). Name allein wäre unsicher (Namen sind nicht geheim), darum:
+- **Erstes Öffnen: Name eintippen** → Server gibt dem Gerät einen langen geheimen Schlüssel (Token),
+  das Gerät bleibt **dauerhaft angemeldet**.
+- **Haushalt**: anlegen (Name) oder beitreten mit **Einladungscode** (8 Zeichen, 48 h) bzw. Link;
+  alle gleich, wer anlegt, kann entfernen. Austreten: private Listen gehen mit. Konto löschen mit klarer Ansage.
+- **Neues/gelöschtes Handy**: ein Mitglied tippt „Handy für Laurent verbinden“ → 6-stelliger Code (5 min)
+  → auf dem neuen Gerät eingeben, alles wieder da.
+- **Rettungscode**: einmal beim Anlegen des Haushalts angezeigt („in die Notizen legen“), falls kein
+  Gerät mehr da ist.
+- Hinweis beim ersten Öffnen: in Safari löscht iOS den Speicher nach 7 Tagen ohne Besuch → App auf den
+  Home-Bildschirm legen.
+- Passkey/Face ID: bewusst nicht (vom Nutzer); später nachrüstbar.
 
 ## 3. Daten (D1)
 
 ```
 users        id, name, created
-passkeys     cred_id, user_id, public_key, sign_count
 sessions     token_hash, user_id, device, created, last_seen
-households   id, name, created_by
+households   id, name, created_by, rescue_hash
 members      household_id, user_id, joined
 invites      code, household_id, expires
 lists        id, household_id, owner_id, name, kind (einkauf|vorlage|pack|merken), color,
@@ -73,7 +80,7 @@ zuletzt offener Bildschirm.
    Liste · Abteilung · entfernen.
 6. **Kundenkarten**: Liste, groß zeigen (weiß, Wake Lock, Hinweis Kontrollzentrum), eintippen/scannen, nur für mich.
 7. **Haushalt & Einstellungen**: Mitglieder, einladen, Gerät verbinden, Mitteilungen, Sicherung, Konto löschen.
-8. **Erster Start**: Name + Face ID → Haushalt anlegen oder Code eingeben.
+8. **Erster Start**: Name → Haushalt anlegen (Rettungscode zeigen) oder Einladungscode eingeben.
 
 ## 6. Mitteilungen (Web Push, nur installierte App)
 
@@ -83,14 +90,13 @@ Datum einer Liste, „bis …“-Artikel am Vortag. Verschlüsselung RFC 8291/82
 
 ## 7. Reihenfolge
 
-1. **Passkey-Probe** am iPhone (kleine Testseite + Worker), bevor irgendetwas anderes gebaut wird.
-2. Worker: Schema, Anmelden, Haushalt, Abgleich — mit Tests gegen nachgebaute D1.
-3. App-Logik ohne DOM (Abgleich, Mengen erkennen, Suche über Sprachen, Einkaufsansicht sortieren) — Tests.
-4. Oberfläche 1–8.
-5. Katalog DE/FR, LB nur sichere Wörter + Prüftabelle für die Familie.
-6. Scannen (Artikel, Karten), Open Food Facts, Strichcode/QR zeichnen.
-7. Mitteilungen.
-8. Browser-Tests (Playwright, 390 px, zwei Handys gleichzeitig + offline), dann iPhone durch die Familie.
+1. Worker: Schema, Anmelden, Haushalt, Abgleich — mit Tests gegen nachgebaute D1.
+2. App-Logik ohne DOM (Abgleich, Mengen erkennen, Suche über Sprachen, Einkaufsansicht sortieren) — Tests.
+3. Oberfläche 1–8.
+4. Katalog DE/FR, LB nur sichere Wörter + Prüftabelle für die Familie.
+5. Scannen (Artikel, Karten), Open Food Facts, Strichcode/QR zeichnen.
+6. Mitteilungen.
+7. Browser-Tests (Playwright, 390 px, zwei Handys gleichzeitig + offline), dann iPhone durch die Familie.
 
 ## 8. Tests
 
@@ -101,16 +107,14 @@ Datum einer Liste, „bis …“-Artikel am Vortag. Verschlüsselung RFC 8291/82
 
 ## 9. Risiken / vorher klären
 
-- **Passkey auf github.io**: muss am iPhone in Safari **und** Home-Bildschirm gehen. Wenn nicht: eigene
-  Domain (z. B. die App auch über den Worker ausliefern) — darum Schritt 1.
 - **Etikett-Foto lesen** (Rückfall beim Scannen) braucht einen KI-Zugang mit Schlüssel und kostet je Foto
   — offen, ob überhaupt. Ohne: unbekannter Code → Namen eintippen, wird gemerkt.
 - Cloudflare gratis: 100 000 Abfragen/Tag; 5 Handys × alle 15 s nur bei offener App — weit darunter.
 - Safari (nicht Home-Bildschirm) löscht Speicher nach 7 Tagen ohne Besuch → Daten liegen auf dem
-  Server, nur Face ID erneut.
+  Server, Gerät per Code neu verbinden.
 
 ## 10. Vom Nutzer gebraucht
 
 - Name und Anlegen des **neuen Repos** (privat; Vorschlag `listen`) — erst auf Zuruf.
 - Am Ende: Worker in Cloudflare einfügen + D1 anlegen (Anleitung kommt mit).
-- Passkey-Probe am iPhone (Schritt 1), Luxemburgisch-Tabelle durchsehen, Familie testen lassen.
+- Luxemburgisch-Tabelle durchsehen, Familie testen lassen.

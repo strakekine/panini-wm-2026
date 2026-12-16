@@ -141,7 +141,8 @@ Wörter, markiert unsichere; die Familie sieht die Tabelle einmal durch.
 - **2–5 Leute, alle iPhone** (kein Android nötig; Rückfall „Gerät verbinden“ bleibt trotzdem).
 - **Artikel-Blatt: Reihenfolge Menge · Sorte · Laden · Eile passt**, kein weiteres Feld (kein Foto, kein Preis).
 - **Rezepte: erst mal nicht.**
-- **Technik bestätigt:** Passkey (Face ID) statt Passwort, Cloudflare-Worker + D1 im Konto des Nutzers,
+- **Technik bestätigt:** ~~Passkey (Face ID)~~ → **geändert (16.12.): Anmelden nur mit Name, Gerät bleibt per
+  geheimem Schlüssel angemeldet, neue Geräte per Code, Rettungscode** (siehe Bauplan). Cloudflare-Worker + D1 im Konto des Nutzers,
   **eigenes Repo** für die App.
 - **Merklisten: Datum je Liste reicht** (vom Nutzer).
 - Bauplan: `BAUPLAN-einkauf.md`.

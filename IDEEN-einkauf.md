@@ -119,8 +119,10 @@ Sprachen lb/fr/de/en/pt, gratis 2 Personen je Haushalt, Premium „gratis währe
 Anmelden: Google oder E-Mail+Passwort; Haushalt per Einladungscode (7 Tage gültig).
 Bemerkenswert, Kandidaten zum Übernehmen (nur Ideen, kein Code/Katalog):
 - **„Jedem seine Liste“**: jeder schreibt auf eigene Liste; wer einkaufen geht, sieht, was die anderen
-  in diesem Laden brauchen → „Mitbringen“, die anderen sehen „X bringt es mit“. **Grundsatzfrage
-  an den Nutzer offen** (Claude neigt dazu, plus gemeinsame Haushaltsliste).
+  in diesem Laden brauchen → „Mitbringen“, die anderen sehen „X bringt es mit“. **Geklärt (Nutzer,
+  16.12.): keine eigene Listenart nötig** — unser Modell (private + gemeinsame Listen) reicht, wenn jeder
+  Artikel weiß, **für wen** er ist (= wer ihn eingetragen hat). Übernommen wird der Ablauf: beim
+  Einkaufen „X braucht bei Lidl noch …“ → Mitbringen; private Listen erscheinen dort nie.
 - Einkauf als Vorgang: „Einkaufen gehen“ → „Wohin?“ → „Einkauf fertig (n)“ räumt Abgehaktes weg;
   Abhaken ohne Einkauf fragt „Sind Sie einkaufen?“. Mitteilungen „X kauft gerade bei Lidl ein“,
   „während deines Einkaufs kam etwas für dich dazu“, „X hat Milch für dich mitgebracht“.
